@@ -487,3 +487,9 @@ Phone check for Day 1:
 - Fix: `KeepBackInApp` (lib/app/back_button.dart) keeps telling Android that AURIX handles back. AURIX's own rules then apply: a screen on top closes, another tab goes Home, Home asks "press back again to close".
 - New test: Android is never told "false" while moving between tabs and pressing back.
 - Status: Built (tests). Needs checking on a phone.
+
+## Fix 3 — tab bar changed but the page stayed (12 Dec 2026)
+- Seen in the user's phone video: after visiting Study or More, tapping Home/Chat/Planner moved the highlight, but the old page stayed on screen.
+- Cause: `AnimatedBranchContainer` put the fade-out inside `TickerMode(enabled: active)`. A tab being left had its clock stopped at the same moment, so its fade never ran and it stayed painted above the tab underneath it.
+- Fix: the fade and slide now run outside TickerMode; only the tab's own content is paused when hidden.
+- New test replays the video (Home → Study → More → Home → Study) and checks the old tabs end fully faded out.

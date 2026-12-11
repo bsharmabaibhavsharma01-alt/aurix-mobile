@@ -40,18 +40,18 @@ class _Branch extends StatelessWidget {
       ignoring: !active,
       child: ExcludeSemantics(
         excluding: !active,
-        child: TickerMode(
-          enabled: active,
-          child: AnimatedOpacity(
-            opacity: active ? 1 : 0,
+        // The fade must run outside TickerMode: a hidden tab's clock is
+        // stopped, and a stopped fade left the old tab painted on top of
+        // the new one (the tab bar changed but the page did not).
+        child: AnimatedOpacity(
+          opacity: active ? 1 : 0,
+          duration: AurixDurations.normal,
+          curve: Curves.easeOut,
+          child: AnimatedSlide(
+            offset: active ? Offset.zero : const Offset(0, 0.02),
             duration: AurixDurations.normal,
             curve: Curves.easeOut,
-            child: AnimatedSlide(
-              offset: active ? Offset.zero : const Offset(0, 0.02),
-              duration: AurixDurations.normal,
-              curve: Curves.easeOut,
-              child: child,
-            ),
+            child: TickerMode(enabled: active, child: child),
           ),
         ),
       ),

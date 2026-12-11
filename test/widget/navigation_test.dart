@@ -1,5 +1,8 @@
 import 'package:aurix/features/design_system/design_system_screen.dart';
+import 'package:aurix/features/home/home_screen.dart';
+import 'package:aurix/features/more/more_screen.dart';
 import 'package:aurix/features/shell/aurix_tab_bar.dart';
+import 'package:aurix/features/study/study_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -191,5 +194,40 @@ void main() {
     expect(handlesBack, isNotEmpty);
     expect(handlesBack, everyElement(isTrue));
     expect(_selectedTab(tester), 0);
+  });
+
+  testWidgets('The page changes with the tab: old tabs fade out fully',
+      (tester) async {
+    double opacityOf(Type screen) {
+      final fades = tester.widgetList<FadeTransition>(find.ancestor(
+        of: find.byType(screen, skipOffstage: false),
+        matching: find.byType(FadeTransition),
+      ));
+      return fades.fold(1.0, (o, f) => o * f.opacity.value);
+    }
+
+    await pumpAurixApp(tester);
+    // Home → Study → More → Home → Study, as in the phone video.
+    await tester.tap(find.byKey(const Key('tab-study')));
+    await settle(tester);
+    expect(opacityOf(StudyScreen), 1);
+    expect(opacityOf(HomeScreen), 0);
+
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await settle(tester);
+    expect(opacityOf(MoreScreen), 1);
+    expect(opacityOf(StudyScreen), 0);
+
+    await tester.tap(find.byKey(const Key('tab-home')));
+    await settle(tester);
+    expect(opacityOf(HomeScreen), 1);
+    expect(opacityOf(MoreScreen), 0);
+    expect(opacityOf(StudyScreen), 0);
+
+    await tester.tap(find.byKey(const Key('tab-study')));
+    await settle(tester);
+    expect(opacityOf(StudyScreen), 1);
+    expect(opacityOf(MoreScreen), 0);
+    expect(opacityOf(HomeScreen), 0);
   });
 }
