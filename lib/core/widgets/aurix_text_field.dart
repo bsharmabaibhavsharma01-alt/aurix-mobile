@@ -81,9 +81,8 @@ class AurixTextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
-        prefixIcon: icon == null
-            ? null
-            : Icon(icon, color: AurixColors.textSecondary),
+        prefixIcon:
+            icon == null ? null : Icon(icon, color: AurixColors.textSecondary),
         suffixIcon: suffix,
         counterStyle: const TextStyle(color: AurixColors.textSecondary),
         filled: true,

@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('Copied answers have no Markdown signs', () {
     expect(
-      plainText('## Plan\n- **Geography** first\n1. Use `for` loops\nDone *today*'),
+      plainText(
+          '## Plan\n- **Geography** first\n1. Use `for` loops\nDone *today*'),
       'Plan\n• Geography first\n1. Use for loops\nDone today',
     );
     expect(plainText('5 * 3 = 15'), '5 * 3 = 15');

@@ -61,13 +61,15 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
-    await scrollTo(tester, find.byKey(const Key('key-field-gemini')), scrollable: list);
+    await scrollTo(tester, find.byKey(const Key('key-field-gemini')),
+        scrollable: list);
     await tester.enterText(
       find.byKey(const Key('key-field-gemini')),
       'AIzaJOURNEYKEY00000000000',
     );
     await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await settle(tester);
     expect(secrets.values['ai.key.gemini'], 'AIzaJOURNEYKEY00000000000');
     await pressBack(tester);
@@ -77,9 +79,11 @@ void main() {
     await settle(tester);
     expect(find.text('Kya madad karun, Baibhav?'), findsOneWidget);
     await tester.tap(find.byKey(const Key('suggestion-1')));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await settle(tester);
-    expect(find.textContaining('GST ek tax hai', findRichText: true), findsOneWidget);
+    expect(find.textContaining('GST ek tax hai', findRichText: true),
+        findsOneWidget);
 
     // History, then a safe delete.
     await tester.tap(find.byKey(const Key('chat-history')));

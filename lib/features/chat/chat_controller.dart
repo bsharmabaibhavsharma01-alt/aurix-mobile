@@ -219,7 +219,8 @@ class ChatController extends Notifier<ChatState> {
     if (last != null && last.isStreaming) {
       _update(
         last.id,
-        (m) => m.copyWith(text: m.text.trimRight(), state: MessageState.stopped),
+        (m) =>
+            m.copyWith(text: m.text.trimRight(), state: MessageState.stopped),
       );
       _saveAnswer(last.id);
     }

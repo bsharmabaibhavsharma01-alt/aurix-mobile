@@ -16,7 +16,8 @@ Future<MemoryChatRepository> _seeded() async {
   await repo.createConversation('c1', 'Study plan', t);
   await repo.saveMessage(
     'c1',
-    ChatMessage(id: 'u1', author: ChatAuthor.user, text: 'Plan my study', createdAt: t),
+    ChatMessage(
+        id: 'u1', author: ChatAuthor.user, text: 'Plan my study', createdAt: t),
   );
   await repo.saveMessage(
     'c1',
@@ -28,7 +29,8 @@ Future<MemoryChatRepository> _seeded() async {
       engine: AiEngine.gemini,
     ),
   );
-  await repo.createConversation('c2', 'GST question', t.add(const Duration(hours: 1)));
+  await repo.createConversation(
+      'c2', 'GST question', t.add(const Duration(hours: 1)));
   await repo.saveMessage(
     'c2',
     ChatMessage(
@@ -76,7 +78,8 @@ void main() {
       chats: repo,
     );
     await settle(tester);
-    await tester.enterText(find.byKey(const Key('history-search')), 'geography');
+    await tester.enterText(
+        find.byKey(const Key('history-search')), 'geography');
     await settle(tester);
     expect(find.text('Study plan'), findsOneWidget);
     expect(find.text('GST question'), findsNothing);
@@ -133,7 +136,8 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
-    await scrollTo(tester, find.byKey(const Key('settings-delete-chats')), scrollable: list);
+    await scrollTo(tester, find.byKey(const Key('settings-delete-chats')),
+        scrollable: list);
     expect(find.text('2 saved chats'), findsOneWidget);
     await tester.tap(find.byKey(const Key('settings-delete-chats')));
     await settle(tester);

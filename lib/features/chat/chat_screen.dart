@@ -14,6 +14,8 @@ import 'chat_controller.dart';
 import 'chat_message.dart';
 import 'chat_suggestions.dart';
 import '../home/greeting.dart';
+import '../../core/voice/voice.dart';
+import '../voice/listening_sheet.dart';
 import 'widgets/chat_input.dart';
 import 'widgets/markdown_lite.dart';
 import 'widgets/message_bubble.dart';
@@ -36,6 +38,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     duration: const Duration(milliseconds: 1000),
   );
   bool _showJump = false;
+
+  /// The answer being read aloud, if any.
+  String? _speakingId;
 
   @override
   void initState() {
@@ -62,6 +67,39 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       duration: AurixDurations.slow,
       curve: Curves.easeOutCubic,
     );
+  }
+
+  Future<void> _listen() async {
+    ref.read(voiceOutputProvider).stop();
+    final heard = await showListeningSheet(context);
+    if (!mounted || heard == null || heard.isEmpty) return;
+    if (ref.read(voiceSettingsProvider).autoSend) {
+      _send(heard);
+    } else {
+      _input.text = heard;
+      _input.selection = TextSelection.collapsed(offset: heard.length);
+      _focus.requestFocus();
+    }
+  }
+
+  Future<void> _speak(ChatMessage message) async {
+    final out = ref.read(voiceOutputProvider);
+    if (_speakingId == message.id) {
+      await out.stop();
+      if (mounted) setState(() => _speakingId = null);
+      return;
+    }
+    setState(() => _speakingId = message.id);
+    final voice = ref.read(voiceSettingsProvider);
+    await out.speak(
+      message.text,
+      localeId: ref.read(voiceLocaleProvider),
+      rate: voice.rate,
+      pitch: voice.pitch,
+    );
+    if (mounted && _speakingId == message.id && !out.speaking.value) {
+      setState(() => _speakingId = null);
+    }
   }
 
   void _send(String text) {
@@ -153,6 +191,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     final status = ref.watch(aiStatusProvider);
     final messages = chat.messages;
 
+    // Read finished answers aloud when the user asked for that.
+    ref.listen(chatProvider, (previous, next) {
+      final before = previous?.messages.lastOrNull;
+      final after = next.messages.lastOrNull;
+      if (before != null &&
+          after != null &&
+          before.id == after.id &&
+          before.isStreaming &&
+          after.state == MessageState.done &&
+          !after.isUser &&
+          ref.read(voiceSettingsProvider).readAloud) {
+        _speak(after);
+      }
+    });
+
     if (chat.isReplying && !_cursor.isAnimating) {
       _cursor.repeat();
     } else if (!chat.isReplying && _cursor.isAnimating) {
@@ -234,6 +287,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                                 : null,
                                         onOpenSettings: () =>
                                             context.push(AurixRoutes.settings),
+                                        onSpeak: () => _speak(message),
+                                        speaking: _speakingId == message.id,
                                       ),
                                     ),
                                   ],
@@ -267,7 +322,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                 hint: chatHint(settings.language),
                 onSend: _send,
                 onStop: ref.read(chatProvider.notifier).stop,
-                onMic: () => _snack('Voice chat arrives in Month 2.'),
+                onMic: _listen,
               ),
             ],
           ),

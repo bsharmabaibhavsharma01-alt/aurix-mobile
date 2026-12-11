@@ -57,7 +57,10 @@ String titleFrom(String text) {
 }
 
 String _preview(String text) {
-  final flat = text.replaceAll(RegExp(r'[#*`>_]'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
+  final flat = text
+      .replaceAll(RegExp(r'[#*`>_]'), '')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
   return flat.length <= 80 ? flat : '${flat.substring(0, 80)}…';
 }
 
@@ -95,7 +98,8 @@ FROM conversations c''';
   Future<List<ConversationSummary>> search(String query) async {
     final q = query.trim();
     if (q.isEmpty) return watchConversations().first;
-    final like = '%${q.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_')}%';
+    final like =
+        '%${q.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_')}%';
     final rows = await db.customSelect(
       '$_summarySql WHERE c.title LIKE ?1 ESCAPE \'\\\' OR EXISTS ('
       'SELECT 1 FROM messages m WHERE m.conversation_id = c.id '
@@ -208,23 +212,26 @@ class MemoryChatRepository implements ChatRepository {
 
   List<ConversationSummary> _list([String query = '']) {
     final q = query.trim().toLowerCase();
-    final list = _conversations.values.map((c) {
-      final msgs = _messages[c.id] ?? const [];
-      return ConversationSummary(
-        id: c.id,
-        title: c.title,
-        updatedAt: c.updatedAt,
-        pinned: c.pinned,
-        preview: msgs.isEmpty ? '' : _preview(msgs.last.$2.text),
-        messageCount: msgs.length,
-      );
-    }).where(
-      (c) =>
-          q.isEmpty ||
-          c.title.toLowerCase().contains(q) ||
-          (_messages[c.id] ?? const [])
-              .any((m) => m.$2.text.toLowerCase().contains(q)),
-    ).toList()
+    final list = _conversations.values
+        .map((c) {
+          final msgs = _messages[c.id] ?? const [];
+          return ConversationSummary(
+            id: c.id,
+            title: c.title,
+            updatedAt: c.updatedAt,
+            pinned: c.pinned,
+            preview: msgs.isEmpty ? '' : _preview(msgs.last.$2.text),
+            messageCount: msgs.length,
+          );
+        })
+        .where(
+          (c) =>
+              q.isEmpty ||
+              c.title.toLowerCase().contains(q) ||
+              (_messages[c.id] ?? const [])
+                  .any((m) => m.$2.text.toLowerCase().contains(q)),
+        )
+        .toList()
       ..sort((a, b) {
         if (a.pinned != b.pinned) return a.pinned ? -1 : 1;
         return b.updatedAt.compareTo(a.updatedAt);
@@ -251,7 +258,8 @@ class MemoryChatRepository implements ChatRepository {
 
   @override
   Future<void> createConversation(String id, String title, DateTime at) async {
-    _conversations[id] = ConversationSummary(id: id, title: title, updatedAt: at);
+    _conversations[id] =
+        ConversationSummary(id: id, title: title, updatedAt: at);
     _changed();
   }
 

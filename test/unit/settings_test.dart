@@ -98,7 +98,8 @@ void main() {
   });
 
   test('Key warnings catch spaces, wrong prefix and short keys', () {
-    expect(keyWarnings(AiService.gemini, 'AIzaSyABCDEFGHIJKLMNOPQRSTU'), isEmpty);
+    expect(
+        keyWarnings(AiService.gemini, 'AIzaSyABCDEFGHIJKLMNOPQRSTU'), isEmpty);
     expect(keyWarnings(AiService.groq, 'gsk_abc def'), hasLength(2));
     expect(
       keyWarnings(AiService.groq, 'AIzaSyABCDEFGHIJKLMNOPQRSTU').single,

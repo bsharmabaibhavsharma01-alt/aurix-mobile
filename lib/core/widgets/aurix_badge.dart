@@ -7,7 +7,8 @@ enum AurixTone { info, accent, success, warning, danger }
 
 /// Small pill label, for example "Day 2" or "Coming soon".
 class AurixBadge extends StatelessWidget {
-  const AurixBadge({super.key, required this.label, this.tone = AurixTone.info});
+  const AurixBadge(
+      {super.key, required this.label, this.tone = AurixTone.info});
 
   final String label;
   final AurixTone tone;

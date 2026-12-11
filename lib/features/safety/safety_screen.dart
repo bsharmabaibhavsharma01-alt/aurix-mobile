@@ -147,7 +147,9 @@ class _EmergencyStopCard extends StatelessWidget {
                       ? 'ON: AURIX answers nothing and does nothing.'
                       : 'Stops all AI answers and actions at once.',
                   style: textTheme.bodySmall?.copyWith(
-                    color: on ? AurixColors.textPrimary : AurixColors.textSecondary,
+                    color: on
+                        ? AurixColors.textPrimary
+                        : AurixColors.textSecondary,
                   ),
                 ),
               ],
@@ -211,7 +213,8 @@ class _LevelPicker extends StatelessWidget {
                         ? _color(level).withValues(alpha: 0.18)
                         : AurixColors.surfaceHigh,
                     border: Border.all(
-                      color: level == value ? _color(level) : AurixColors.outline,
+                      color:
+                          level == value ? _color(level) : AurixColors.outline,
                     ),
                   ),
                   child: Row(
@@ -227,12 +230,13 @@ class _LevelPicker extends StatelessWidget {
                           level.label,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                                color: level == value
-                                    ? _color(level)
-                                    : AurixColors.textSecondary,
-                                fontWeight: FontWeight.w600,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.labelMedium?.copyWith(
+                                    color: level == value
+                                        ? _color(level)
+                                        : AurixColors.textSecondary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                         ),
                       ),
                     ],

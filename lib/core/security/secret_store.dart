@@ -27,8 +27,7 @@ class DeviceSecretStore implements SecretStore {
 
 /// Keeps secrets in memory only. Used by tests.
 class MemorySecretStore implements SecretStore {
-  MemorySecretStore([Map<String, String>? initial])
-      : _values = {...?initial};
+  MemorySecretStore([Map<String, String>? initial]) : _values = {...?initial};
 
   final Map<String, String> _values;
 

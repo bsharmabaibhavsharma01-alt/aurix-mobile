@@ -20,6 +20,7 @@ import '../chat/chat_repository.dart';
 import 'api_key_card.dart';
 import 'language_picker.dart';
 import 'personality_section.dart';
+import 'voice_section.dart';
 
 /// Settings: your name, language, AI keys, privacy and app details.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -165,6 +166,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 const SizedBox(height: AurixSpacing.xxl),
                 const PersonalitySection(),
                 const SizedBox(height: AurixSpacing.xxl),
+                const VoiceSection(),
+                const SizedBox(height: AurixSpacing.xxl),
                 const AurixSectionHeader(
                   title: 'AI keys',
                   subtitle: 'Both are free. Gemini answers first; Groq takes '
@@ -287,7 +290,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('AURIX Life Assistant', style: textTheme.titleMedium),
+                      Text('AURIX Life Assistant',
+                          style: textTheme.titleMedium),
                       const SizedBox(height: 4),
                       Text(
                         'Version ${BuildInfo.version} · build '

@@ -70,7 +70,8 @@ String? errorMessageFrom(String body) {
 AiException errorForStatus(String service, int status, String body) {
   final detail = errorMessageFrom(body) ?? '';
   final lower = detail.toLowerCase();
-  if (status == 400 && (lower.contains('api key') || lower.contains('api_key'))) {
+  if (status == 400 &&
+      (lower.contains('api key') || lower.contains('api_key'))) {
     return AiException(
       AiErrorKind.badKey,
       '$service says the API key is not valid. Check it in Settings.',

@@ -9,10 +9,12 @@ import 'package:http/testing.dart';
 
 import '../support/app_harness.dart';
 
-final Finder _list = find.descendant(
-  of: find.byKey(const Key('settings-list')),
-  matching: find.byType(Scrollable),
-).first;
+final Finder _list = find
+    .descendant(
+      of: find.byKey(const Key('settings-list')),
+      matching: find.byType(Scrollable),
+    )
+    .first;
 
 Future<void> _openSettings(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('home-settings')));
@@ -26,7 +28,8 @@ void main() {
     await pumpAurixApp(tester, prefs: const {});
     expect(find.byKey(const Key('screen-welcome')), findsOneWidget);
 
-    await tester.enterText(find.byKey(const Key('welcome-name')), 'Baibhav Sharma');
+    await tester.enterText(
+        find.byKey(const Key('welcome-name')), 'Baibhav Sharma');
     await scrollTo(tester, find.byKey(const Key('language-hinglish')));
     await tester.tap(find.byKey(const Key('language-hinglish')));
     await tester.pump();
@@ -36,7 +39,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(find.byKey(const Key('home-screen')), findsOneWidget);
-    final greeting = tester.widget<Text>(find.byKey(const Key('home-greeting')));
+    final greeting =
+        tester.widget<Text>(find.byKey(const Key('home-greeting')));
     expect(greeting.data, endsWith(', Baibhav'));
     expect(
       ['Suprabhat', 'Namaste', 'Shubh sandhya', 'Shubh ratri']
@@ -65,7 +69,8 @@ void main() {
     expect(find.text('Nice to meet you, Baibhav!'), findsOneWidget);
 
     await pressBack(tester);
-    final greeting = tester.widget<Text>(find.byKey(const Key('home-greeting')));
+    final greeting =
+        tester.widget<Text>(find.byKey(const Key('home-greeting')));
     expect(greeting.data, endsWith(', Baibhav'));
   });
 
@@ -76,7 +81,8 @@ void main() {
     await settle(tester);
     await pressBack(tester);
 
-    final greeting = tester.widget<Text>(find.byKey(const Key('home-greeting')));
+    final greeting =
+        tester.widget<Text>(find.byKey(const Key('home-greeting')));
     expect(
       ['सुप्रभात', 'नमस्ते', 'शुभ संध्या', 'शुभ रात्रि'],
       contains(greeting.data),
@@ -164,9 +170,11 @@ void main() {
       extra: [httpClientProvider.overrideWithValue(client)],
     );
     await _openSettings(tester);
-    await scrollTo(tester, find.byKey(const Key('key-test-gemini')), scrollable: _list);
+    await scrollTo(tester, find.byKey(const Key('key-test-gemini')),
+        scrollable: _list);
     await tester.tap(find.byKey(const Key('key-test-gemini')));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await settle(tester);
     expect(find.text('Key works'), findsOneWidget);
     expect(find.textContaining('gemini-flash-latest'), findsOneWidget);

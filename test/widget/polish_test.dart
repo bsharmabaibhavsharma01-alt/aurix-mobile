@@ -13,7 +13,11 @@ void main() {
       await repo.createConversation('c1', 'Preboard plan', t);
       await repo.saveMessage(
         'c1',
-        ChatMessage(id: 'm1', author: ChatAuthor.user, text: 'Plan please', createdAt: t),
+        ChatMessage(
+            id: 'm1',
+            author: ChatAuthor.user,
+            text: 'Plan please',
+            createdAt: t),
       );
     });
     await pumpAurixApp(tester, chats: repo);
@@ -22,8 +26,10 @@ void main() {
     await tester.tap(find.byKey(const Key('home-recent-chat')));
     await settle(tester);
     final chat = find.byKey(const Key('screen-chat'));
-    expect(find.descendant(of: chat, matching: find.text('Plan please')), findsOneWidget);
-    expect(find.descendant(of: chat, matching: find.text('Today')), findsOneWidget);
+    expect(find.descendant(of: chat, matching: find.text('Plan please')),
+        findsOneWidget);
+    expect(find.descendant(of: chat, matching: find.text('Today')),
+        findsOneWidget);
   });
 
   testWidgets('Very large phone text is capped at 1.4x', (tester) async {

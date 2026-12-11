@@ -78,7 +78,8 @@ void main() {
     await settle(tester);
     await tester.tap(find.byKey(const Key('history-rename')));
     await settle(tester);
-    await tester.enterText(find.byKey(const Key('history-rename-field')), 'New name');
+    await tester.enterText(
+        find.byKey(const Key('history-rename-field')), 'New name');
     await tester.tap(find.byKey(const Key('history-rename-save')));
     await settle(tester);
     expect(find.text('New name'), findsOneWidget);
@@ -117,7 +118,8 @@ void main() {
   });
 
   testWidgets('Declining the safety question keeps the key', (tester) async {
-    final secrets = MemorySecretStore({'ai.key.groq': 'gsk_existing_key_123456'});
+    final secrets =
+        MemorySecretStore({'ai.key.groq': 'gsk_existing_key_123456'});
     await pumpScreen(tester, const SettingsScreen(), secrets: secrets);
     await settle(tester);
     final list = find
@@ -126,7 +128,8 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
-    await scrollTo(tester, find.byKey(const Key('key-remove-groq')), scrollable: list);
+    await scrollTo(tester, find.byKey(const Key('key-remove-groq')),
+        scrollable: list);
     await tester.tap(find.byKey(const Key('key-remove-groq')));
     await settle(tester);
     await tester.tap(find.byKey(const Key('gate-cancel')));

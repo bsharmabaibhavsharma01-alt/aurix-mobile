@@ -40,9 +40,7 @@ String buildSystemPrompt({
     'Style: ${persona.personality.instruction}',
     'Length: ${persona.length.instruction}',
     'Language: $language',
-    persona.emojis
-        ? 'You may use a few fitting emojis.'
-        : 'Do not use emojis.',
+    persona.emojis ? 'You may use a few fitting emojis.' : 'Do not use emojis.',
     '',
     'Rules:',
     '- Format for a phone screen: short paragraphs, bullet points and '

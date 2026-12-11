@@ -38,7 +38,8 @@ Map<String, Object?> _chunk(String text, {bool thought = false}) => {
       ],
     };
 
-MockClient _streaming(int status, String body, {void Function(http.BaseRequest)? seen}) =>
+MockClient _streaming(int status, String body,
+        {void Function(http.BaseRequest)? seen}) =>
     MockClient.streaming((request, bodyStream) async {
       seen?.call(request);
       return http.StreamedResponse(
@@ -112,7 +113,11 @@ void main() {
       final client = GeminiClient(
         _streaming(
           200,
-          _sse([_chunk('Namaste '), _chunk('hmm', thought: true), _chunk('Baibhav')]),
+          _sse([
+            _chunk('Namaste '),
+            _chunk('hmm', thought: true),
+            _chunk('Baibhav')
+          ]),
           seen: (r) => sent = r,
         ),
       );
@@ -120,7 +125,8 @@ void main() {
       expect(pieces, ['Namaste ', 'Baibhav']);
       expect(sent.headers['x-goog-api-key'], 'AIzaKEY');
       expect(sent.url.toString(), isNot(contains('AIzaKEY')));
-      expect(sent.url.path, endsWith('gemini-flash-latest:streamGenerateContent'));
+      expect(
+          sent.url.path, endsWith('gemini-flash-latest:streamGenerateContent'));
       expect(sent.url.queryParameters['alt'], 'sse');
     });
 
@@ -165,7 +171,8 @@ void main() {
       );
       expect(
         () => client.stream(_request, 'k').toList(),
-        throwsA(isA<AiException>().having((e) => e.kind, 'kind', AiErrorKind.network)),
+        throwsA(isA<AiException>()
+            .having((e) => e.kind, 'kind', AiErrorKind.network)),
       );
     });
   });
@@ -187,7 +194,8 @@ void main() {
       );
       expect(
         () => gateway.reply(_request).toList(),
-        throwsA(isA<AiException>().having((e) => e.kind, 'kind', AiErrorKind.noKey)),
+        throwsA(isA<AiException>()
+            .having((e) => e.kind, 'kind', AiErrorKind.noKey)),
       );
     });
 
@@ -279,7 +287,8 @@ void main() {
     final bad = await checkGeminiKey(
       GeminiClient(
         MockClient(
-          (_) async => http.Response('{"error":{"message":"API key not valid"}}', 400),
+          (_) async =>
+              http.Response('{"error":{"message":"API key not valid"}}', 400),
         ),
       ),
       'nope',

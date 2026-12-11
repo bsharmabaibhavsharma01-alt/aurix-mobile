@@ -71,12 +71,14 @@ class _SplashScreenState extends State<SplashScreen>
                 animation: Listenable.merge([_intro, _spin]),
                 builder: (context, _) {
                   final t = _intro.value;
-                  final logo = const Interval(0.0, 0.55, curve: Curves.easeOutBack)
+                  final logo =
+                      const Interval(0.0, 0.55, curve: Curves.easeOutBack)
+                          .transform(t);
+                  final title = const Interval(0.3, 0.75, curve: Curves.easeOut)
                       .transform(t);
-                  final title =
-                      const Interval(0.3, 0.75, curve: Curves.easeOut).transform(t);
                   final tagline =
-                      const Interval(0.5, 0.95, curve: Curves.easeOut).transform(t);
+                      const Interval(0.5, 0.95, curve: Curves.easeOut)
+                          .transform(t);
                   final logoOpacity = logo.clamp(0.0, 1.0).toDouble();
 
                   return Column(

@@ -113,7 +113,8 @@ class DesignSystemScreen extends StatelessWidget {
                     variant: AurixButtonVariant.danger,
                     onPressed: () {},
                   ),
-                  const AurixButton(label: 'Loading', loading: true, onPressed: null),
+                  const AurixButton(
+                      label: 'Loading', loading: true, onPressed: null),
                   const AurixButton(label: 'Disabled', onPressed: null),
                 ],
               ),

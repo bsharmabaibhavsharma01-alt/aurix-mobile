@@ -40,7 +40,8 @@ void main() {
     expect(find.text('Hindi in English letters'), findsOneWidget);
     await _tap(tester, 'persona-emojis');
 
-    await scrollTo(tester, find.byKey(const Key('persona-about')), scrollable: _list);
+    await scrollTo(tester, find.byKey(const Key('persona-about')),
+        scrollable: _list);
     await tester.enterText(
       find.byKey(const Key('persona-about')),
       'I study ICSE Class 10.',

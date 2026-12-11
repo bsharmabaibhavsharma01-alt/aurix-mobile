@@ -177,8 +177,18 @@ class GeminiClient {
   /// skipping image, speech, live, embedding and preview models.
   static List<String> rankModels(List<String> names) {
     const skip = [
-      'image', 'tts', 'live', 'embed', 'audio', 'vision', 'transcribe',
-      'robotics', 'computer-use', 'aqa', 'banana', 'omni',
+      'image',
+      'tts',
+      'live',
+      'embed',
+      'audio',
+      'vision',
+      'transcribe',
+      'robotics',
+      'computer-use',
+      'aqa',
+      'banana',
+      'omni',
     ];
     final chat = names
         .where((n) => n.startsWith('gemini'))

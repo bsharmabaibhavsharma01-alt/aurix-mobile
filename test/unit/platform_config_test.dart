@@ -21,4 +21,13 @@ void main() {
     final plist = File('ios/Runner/Info.plist').readAsStringSync();
     expect(plist, contains('<string>AURIX</string>'));
   });
+
+  test('Voice permissions are declared on Android and iPhone', () {
+    expect(manifest, contains('android.permission.RECORD_AUDIO'));
+    expect(manifest, contains('android.speech.RecognitionService'));
+    expect(manifest, contains('android.intent.action.TTS_SERVICE'));
+    final plist = File('ios/Runner/Info.plist').readAsStringSync();
+    expect(plist, contains('NSMicrophoneUsageDescription'));
+    expect(plist, contains('NSSpeechRecognitionUsageDescription'));
+  });
 }

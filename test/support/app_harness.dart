@@ -4,6 +4,7 @@ import 'package:aurix/app/theme/aurix_theme.dart';
 import 'package:aurix/core/safety/safety.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
+import 'package:aurix/core/voice/voice.dart';
 import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fake_voice.dart';
 
 /// Saved settings for a user who finished the welcome screen.
 const Map<String, Object> onboardedPrefs = {'settings.onboarded': true};
@@ -22,6 +25,8 @@ Future<List<Override>> testOverrides({
   SecretStore? secrets,
   ChatRepository? chats,
   AuditLog? audit,
+  VoiceInput? mic,
+  VoiceOutput? speaker,
   List<Override> extra = const [],
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -31,6 +36,8 @@ Future<List<Override>> testOverrides({
     secretStoreProvider.overrideWithValue(secrets ?? MemorySecretStore()),
     chatRepositoryProvider.overrideWithValue(chats ?? MemoryChatRepository()),
     auditLogProvider.overrideWithValue(audit ?? MemoryAuditLog()),
+    voiceInputProvider.overrideWithValue(mic ?? FakeVoiceInput()),
+    voiceOutputProvider.overrideWithValue(speaker ?? FakeVoiceOutput()),
     ...extra,
   ];
 }
@@ -43,6 +50,8 @@ Future<void> pumpScreen(
   SecretStore? secrets,
   ChatRepository? chats,
   AuditLog? audit,
+  VoiceInput? mic,
+  VoiceOutput? speaker,
   List<Override> extra = const [],
   TransitionBuilder? builder,
 }) async {
@@ -52,6 +61,8 @@ Future<void> pumpScreen(
       secrets: secrets,
       chats: chats,
       audit: audit,
+      mic: mic,
+      speaker: speaker,
       extra: extra,
     ),
   );
@@ -76,6 +87,8 @@ Future<void> pumpAurixApp(
   SecretStore? secrets,
   ChatRepository? chats,
   AuditLog? audit,
+  VoiceInput? mic,
+  VoiceOutput? speaker,
   List<Override> extra = const [],
 }) async {
   final overrides = await tester.runAsync(
@@ -84,6 +97,8 @@ Future<void> pumpAurixApp(
       secrets: secrets,
       chats: chats,
       audit: audit,
+      mic: mic,
+      speaker: speaker,
       extra: extra,
     ),
   );

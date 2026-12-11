@@ -24,7 +24,8 @@ Future<bool> gateAction(
               context: context,
               builder: (context) => AlertDialog(
                 backgroundColor: AurixColors.surfaceHigh,
-                icon: const Icon(Icons.shield_outlined, color: AurixColors.cyan),
+                icon:
+                    const Icon(Icons.shield_outlined, color: AurixColors.cyan),
                 title: Text(title),
                 content: Text(detail),
                 actions: [

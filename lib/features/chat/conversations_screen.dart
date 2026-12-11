@@ -22,8 +22,18 @@ String whenLabel(DateTime at, DateTime now) {
   if (diff == 0) return formatTime(at);
   if (diff == 1) return 'Yesterday';
   const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   final base = '${at.day} ${months[at.month - 1]}';
   return at.year == now.year ? base : '$base ${at.year}';
@@ -78,7 +88,8 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
           children: [
             ListTile(
               key: const Key('history-pin'),
-              leading: Icon(c.pinned ? Icons.push_pin_outlined : Icons.push_pin),
+              leading:
+                  Icon(c.pinned ? Icons.push_pin_outlined : Icons.push_pin),
               title: Text(c.pinned ? 'Unpin' : 'Pin to top'),
               onTap: () => Navigator.pop(context, 'pin'),
             ),
@@ -90,7 +101,8 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
             ),
             ListTile(
               key: const Key('history-delete'),
-              leading: const Icon(Icons.delete_outline, color: AurixColors.danger),
+              leading:
+                  const Icon(Icons.delete_outline, color: AurixColors.danger),
               title: const Text('Delete chat'),
               onTap: () => Navigator.pop(context, 'delete'),
             ),
@@ -252,7 +264,9 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                             vertical: 4,
                           ),
                           leading: Icon(
-                            c.pinned ? Icons.push_pin : Icons.chat_bubble_outline,
+                            c.pinned
+                                ? Icons.push_pin
+                                : Icons.chat_bubble_outline,
                             color: c.pinned
                                 ? AurixColors.cyan
                                 : AurixColors.textSecondary,

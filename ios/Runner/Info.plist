@@ -47,6 +47,10 @@
 				</array>
 			</dict>
 		</dict>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>AURIX listens when you tap the mic, so you can talk instead of typing.</string>
+		<key>NSSpeechRecognitionUsageDescription</key>
+		<string>AURIX turns your speech into text so you can talk to it in Hindi or English.</string>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UILaunchStoryboardName</key>

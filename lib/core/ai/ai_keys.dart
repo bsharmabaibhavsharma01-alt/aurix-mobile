@@ -51,17 +51,16 @@ class AiKeys {
   final String? gemini;
   final String? groq;
 
-  String? of(AiService service) =>
-      service == AiService.gemini ? gemini : groq;
+  String? of(AiService service) => service == AiService.gemini ? gemini : groq;
 
   bool has(AiService service) => (of(service) ?? '').isNotEmpty;
 
   bool get any => has(AiService.gemini) || has(AiService.groq);
 
-  AiKeys withKey(AiService service, String? value) => service ==
-          AiService.gemini
-      ? AiKeys(gemini: value, groq: groq)
-      : AiKeys(gemini: gemini, groq: value);
+  AiKeys withKey(AiService service, String? value) =>
+      service == AiService.gemini
+          ? AiKeys(gemini: value, groq: groq)
+          : AiKeys(gemini: gemini, groq: value);
 
   @override
   bool operator ==(Object other) =>

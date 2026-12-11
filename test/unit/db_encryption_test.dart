@@ -41,7 +41,8 @@ void main() {
     // Right key: reads back.
     final again = sqlite3.open(path);
     unlockDatabase(again, key);
-    expect(again.select('SELECT secret FROM t').single['secret'], 'my private chat');
+    expect(again.select('SELECT secret FROM t').single['secret'],
+        'my private chat');
     again.close();
   });
 }

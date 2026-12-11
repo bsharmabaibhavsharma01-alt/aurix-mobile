@@ -30,10 +30,12 @@ class AiRequest {
   final double temperature;
   final int maxOutputTokens;
 
-  String get lastUserText => turns.lastWhere(
+  String get lastUserText => turns
+      .lastWhere(
         (t) => t.role == AiRole.user,
         orElse: () => const AiTurn(AiRole.user, ''),
-      ).text;
+      )
+      .text;
 }
 
 /// Which brain answered.

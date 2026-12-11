@@ -6,8 +6,10 @@ double? calculate(String input) {
   var text = input.toLowerCase().trim();
   // "what is", "calculate", "kitna hai", "=" and "?" are not part of the sum.
   text = text
-      .replaceAll(RegExp(r'^(what is|what\x27s|calculate|solve|compute)\s+'), '')
-      .replaceAll(RegExp(r'\s*(kitna|kitne|kya)\s*(hai|hota hai|hoga)?\s*$'), '')
+      .replaceAll(
+          RegExp(r'^(what is|what\x27s|calculate|solve|compute)\s+'), '')
+      .replaceAll(
+          RegExp(r'\s*(kitna|kitne|kya)\s*(hai|hota hai|hoga)?\s*$'), '')
       .replaceAll(RegExp(r'[=?]+\s*$'), '')
       .trim();
   final percentOf = RegExp(r'^([\d.]+)\s*%\s*of\s*([\d.]+)$').firstMatch(text);

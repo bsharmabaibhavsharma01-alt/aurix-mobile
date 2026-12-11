@@ -2,6 +2,21 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 31–35 — 2026-12-11 (Month 2 starts: voice)
+
+Built:
+- Mic button in Chat: a listening sheet shows the words live as you speak, with a moving orb. When you stop, the question is sent (or put in the message box, if you turn auto-send off).
+- Voice language: Auto (follows the app language), English (India) or Hindi. Speech recognition is the phone's own free service, no key needed.
+- Read aloud: a speaker button on every AURIX answer, and an option to read every answer aloud. Markdown, emojis and links are left out of the spoken text.
+- Voice settings: language, auto-send, read aloud, speaking speed and pitch, and a "Hear a sample" button.
+- Clear messages when the microphone is not allowed or speech is not available on the phone.
+- Android: microphone permission and the speech and text-to-speech service queries Android 11+ needs. iPhone: microphone and speech recognition descriptions.
+- Tests with a fake microphone and speaker: speaking sends, auto-send off fills the box, a microphone problem, read aloud by tap and automatically, settings saved.
+
+Status: waiting for CI.
+
+Phone check: tap the mic in Chat, allow the microphone, say "aaj ka plan batao", and check that the words appear and AURIX answers. Then tap the speaker on the answer. Hindi speech needs the phone's Google voice typing with Hindi downloaded.
+
 ## Days 29–30 — 2026-12-11 (Month 1 milestone)
 
 Fixed:
@@ -15,7 +30,7 @@ Month 1 summary (Days 1–30): project, CI and APK pipeline; design system; navi
 
 Known: Flutter 3.50 marks `package:flutter/material.dart` as deprecated in favour of the separate `material_ui` package. Moving now would mix two copies of Material widgets with go_router's, so it stays an analyzer note until the packages AURIX uses have moved.
 
-Status: waiting for CI.
+Status: Built. CI build 16 published AURIX-0.1.16.apk (139 tests, coverage 94.8%). Not yet verified on a phone.
 
 Phone check for Month 1 (most important):
 1. Install the newest APK, add a free Gemini key, Test it, and ask one question. This is the first build that can reach the internet in release mode.

@@ -19,28 +19,27 @@ AiRequest _ask(String q) =>
 http.StreamedResponse _res(int status, String body) =>
     http.StreamedResponse(Stream.value(utf8.encode(body)), status);
 
-String _geminiSse(String text) =>
-    'data: ${jsonEncode({
-      'candidates': [
-        {
-          'content': {
-            'parts': [
-              {'text': text},
-            ],
-          },
-        },
-      ],
-    })}\n\n';
+String _geminiSse(String text) => 'data: ${jsonEncode({
+          'candidates': [
+            {
+              'content': {
+                'parts': [
+                  {'text': text},
+                ],
+              },
+            },
+          ],
+        })}\n\n';
 
 String _groqSse(List<String> pieces) => [
       for (final p in pieces)
         'data: ${jsonEncode({
-          'choices': [
-            {
-              'delta': {'content': p},
-            },
-          ],
-        })}\n\n',
+              'choices': [
+                {
+                  'delta': {'content': p},
+                },
+              ],
+            })}\n\n',
       'data: [DONE]\n\n',
     ].join();
 
@@ -81,7 +80,8 @@ void main() {
 
     test('Time, date, sums, greetings and thanks', () {
       expect(brain.answer('what time is it'), contains('9:05 PM'));
-      expect(brain.answer("what's the date"), contains('Friday, 11 December 2026'));
+      expect(brain.answer("what's the date"),
+          contains('Friday, 11 December 2026'));
       expect(brain.answer('25 * 4'), contains('**100**'));
       expect(brain.answer('hello'), startsWith('Good night, Baibhav!'));
       expect(brain.answer('thanks'), contains('welcome'));
@@ -102,7 +102,8 @@ void main() {
     });
 
     test('Long questions and unknown ones are left to the real AI', () {
-      expect(brain.answer('Give me a time table for my study week please'), isNull);
+      expect(brain.answer('Give me a time table for my study week please'),
+          isNull);
       expect(brain.answer('Explain GST'), isNull);
       expect(brain.answer(''), isNull);
     });
@@ -132,7 +133,8 @@ void main() {
     test('Wrong key and retired model are recognised', () async {
       Future<AiException> fail(int status, String body) async {
         try {
-          await GroqClient(MockClient.streaming((_, __) async => _res(status, body)))
+          await GroqClient(
+                  MockClient.streaming((_, __) async => _res(status, body)))
               .stream(_ask('Hi'), 'k')
               .toList();
         } on AiException catch (e) {
@@ -144,7 +146,8 @@ void main() {
       expect((await fail(401, '{"error":{"message":"Invalid API Key"}}')).kind,
           AiErrorKind.badKey);
       expect(
-        (await fail(400, '{"error":{"code":"model_decommissioned"}}')).statusCode,
+        (await fail(400, '{"error":{"code":"model_decommissioned"}}'))
+            .statusCode,
         404,
       );
     });
@@ -207,7 +210,8 @@ void main() {
       expect((events.first as AiStarted).engine, AiEngine.groq);
       expect(events.whereType<AiNotice>().single.message,
           'Gemini could not answer, so Groq did.');
-      expect(events.whereType<AiText>().map((e) => e.delta).join(), 'Groq here');
+      expect(
+          events.whereType<AiText>().map((e) => e.delta).join(), 'Groq here');
     });
 
     test('Gemini fine: Groq is never called', () async {
@@ -236,7 +240,8 @@ void main() {
       );
       final events = await g.reply(_ask('12*12')).toList();
       expect((events.first as AiStarted).engine, AiEngine.offline);
-      expect(events.whereType<AiNotice>().single.message, contains('No internet'));
+      expect(
+          events.whereType<AiNotice>().single.message, contains('No internet'));
       expect(events.whereType<AiText>().single.delta, contains('144'));
     });
 
@@ -263,7 +268,8 @@ void main() {
       expect((events.first as AiStarted).engine, AiEngine.offline);
       expect(
         () => g.reply(_ask('Explain GST')).toList(),
-        throwsA(isA<AiException>().having((e) => e.kind, 'kind', AiErrorKind.noKey)),
+        throwsA(isA<AiException>()
+            .having((e) => e.kind, 'kind', AiErrorKind.noKey)),
       );
     });
 
@@ -284,7 +290,8 @@ void main() {
       );
       await expectLater(
         g.reply(_ask('something')).toList(),
-        throwsA(isA<AiException>().having((e) => e.kind, 'kind', AiErrorKind.blocked)),
+        throwsA(isA<AiException>()
+            .having((e) => e.kind, 'kind', AiErrorKind.blocked)),
       );
       expect(groqCalls, 0);
     });
@@ -296,12 +303,14 @@ void main() {
     final groq = GroqClient(
       MockClient.streaming((request, _) async {
         if (request.method == 'GET') {
-          return _res(200, jsonEncode({
-            'data': [
-              {'id': 'llama-3.3-70b-versatile'},
-              {'id': 'openai/gpt-oss-120b'},
-            ],
-          }));
+          return _res(
+              200,
+              jsonEncode({
+                'data': [
+                  {'id': 'llama-3.3-70b-versatile'},
+                  {'id': 'openai/gpt-oss-120b'},
+                ],
+              }));
         }
         final body = jsonDecode((request as http.Request).body) as Map;
         if (body['model'] == 'llama-3.3-70b-versatile') {

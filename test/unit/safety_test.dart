@@ -44,15 +44,20 @@ void main() {
   test('Levels can be raised but never set below the minimum', () async {
     final (c, log) = await _setup();
     final ctrl = c.read(safetyProvider.notifier);
-    expect(await ctrl.setLevel(ActionKind.sendMessage, SafetyLevel.safe), isFalse);
-    expect(await ctrl.setLevel(ActionKind.openLink, SafetyLevel.blocked), isTrue);
-    expect(c.read(safetyProvider).levelOf(ActionKind.openLink), SafetyLevel.blocked);
+    expect(
+        await ctrl.setLevel(ActionKind.sendMessage, SafetyLevel.safe), isFalse);
+    expect(
+        await ctrl.setLevel(ActionKind.openLink, SafetyLevel.blocked), isTrue);
+    expect(c.read(safetyProvider).levelOf(ActionKind.openLink),
+        SafetyLevel.blocked);
     expect(log.records.first.action, 'policy');
     await ctrl.resetLevels();
-    expect(c.read(safetyProvider).levelOf(ActionKind.openLink), SafetyLevel.askFirst);
+    expect(c.read(safetyProvider).levelOf(ActionKind.openLink),
+        SafetyLevel.askFirst);
   });
 
-  test('Safe passes, Ask first asks, Blocked refuses; all are logged', () async {
+  test('Safe passes, Ask first asks, Blocked refuses; all are logged',
+      () async {
     final (c, log) = await _setup();
     final ctrl = c.read(safetyProvider.notifier);
     var asked = 0;
@@ -61,15 +66,18 @@ void main() {
       return true;
     }
 
-    expect(await ctrl.check(ActionKind.createReminder, ask: yes), GateDecision.allowed);
+    expect(await ctrl.check(ActionKind.createReminder, ask: yes),
+        GateDecision.allowed);
     expect(asked, 0);
-    expect(await ctrl.check(ActionKind.sendMessage, ask: yes), GateDecision.approved);
+    expect(await ctrl.check(ActionKind.sendMessage, ask: yes),
+        GateDecision.approved);
     expect(asked, 1);
     expect(
       await ctrl.check(ActionKind.sendMessage, ask: (_, __) async => false),
       GateDecision.declined,
     );
-    expect(await ctrl.check(ActionKind.payment, ask: yes), GateDecision.blocked);
+    expect(
+        await ctrl.check(ActionKind.payment, ask: yes), GateDecision.blocked);
     expect(asked, 1);
     // No way to ask means no.
     expect(await ctrl.check(ActionKind.makeCall), GateDecision.declined);

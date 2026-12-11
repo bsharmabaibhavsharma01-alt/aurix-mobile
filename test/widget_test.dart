@@ -27,8 +27,7 @@ void main() {
     expect(find.byType(SplashScreen), findsNothing);
   });
 
-  testWidgets('Home greets by time of day and shows progress',
-      (tester) async {
+  testWidgets('Home greets by time of day and shows progress', (tester) async {
     await pumpScreen(
       tester,
       HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 5)),

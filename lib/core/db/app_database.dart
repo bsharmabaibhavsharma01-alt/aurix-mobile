@@ -15,7 +15,8 @@ class Conversations extends Table {
 }
 
 /// One chat bubble.
-@TableIndex(name: 'messages_by_conversation', columns: {#conversationId, #createdAt})
+@TableIndex(
+    name: 'messages_by_conversation', columns: {#conversationId, #createdAt})
 class Messages extends Table {
   TextColumn get id => text()();
   TextColumn get conversationId =>

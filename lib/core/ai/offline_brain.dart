@@ -24,8 +24,8 @@ class OfflineBrain {
 
   String get _name => name.isEmpty ? '' : ' $name';
 
-  bool _has(String text, List<String> words) =>
-      words.any((w) => RegExp('(^|\\W)${RegExp.escape(w)}(\\W|\$)').hasMatch(text));
+  bool _has(String text, List<String> words) => words
+      .any((w) => RegExp('(^|\\W)${RegExp.escape(w)}(\\W|\$)').hasMatch(text));
 
   String? answer(String question) {
     final q = question.toLowerCase().trim();
@@ -54,8 +54,17 @@ class OfflineBrain {
       );
     }
 
-    if (_has(q, ['date', 'tarikh', 'tareekh', 'what day', 'which day',
-        'kaunsa din', 'kaun sa din', 'तारीख', 'कौन सा दिन'])) {
+    if (_has(q, [
+      'date',
+      'tarikh',
+      'tareekh',
+      'what day',
+      'which day',
+      'kaunsa din',
+      'kaun sa din',
+      'तारीख',
+      'कौन सा दिन'
+    ])) {
       final d = '${formatLongDate(now, language: language)} ${now.year}';
       return _pick(
         'Today is **$d**.',
@@ -64,8 +73,19 @@ class OfflineBrain {
       );
     }
 
-    if (_has(q, ['hi', 'hello', 'hey', 'hii', 'namaste', 'namaskar',
-        'नमस्ते', 'हेलो', 'good morning', 'good evening', 'suprabhat'])) {
+    if (_has(q, [
+      'hi',
+      'hello',
+      'hey',
+      'hii',
+      'namaste',
+      'namaskar',
+      'नमस्ते',
+      'हेलो',
+      'good morning',
+      'good evening',
+      'suprabhat'
+    ])) {
       final g = greetingFor(now, language: language, name: name);
       return _pick(
         '$g! I\'m offline right now, but I can still tell the time, '
@@ -76,8 +96,16 @@ class OfflineBrain {
       );
     }
 
-    if (_has(q, ['thanks', 'thank', 'thx', 'dhanyavad', 'dhanyawad',
-        'shukriya', 'धन्यवाद', 'शुक्रिया'])) {
+    if (_has(q, [
+      'thanks',
+      'thank',
+      'thx',
+      'dhanyavad',
+      'dhanyawad',
+      'shukriya',
+      'धन्यवाद',
+      'शुक्रिया'
+    ])) {
       return _pick(
         'You\'re welcome$_name!',
         'आपका स्वागत है$_name!',
@@ -85,8 +113,15 @@ class OfflineBrain {
       );
     }
 
-    if (_has(q, ['who are you', 'what can you do', 'help', 'kaun ho',
-        'kya kar sakte', 'तुम कौन', 'क्या कर सकते'])) {
+    if (_has(q, [
+      'who are you',
+      'what can you do',
+      'help',
+      'kaun ho',
+      'kya kar sakte',
+      'तुम कौन',
+      'क्या कर सकते'
+    ])) {
       return _pick(
         'I\'m **AURIX**, your personal AI life assistant. Online I answer '
             'anything with Gemini (and Groq as backup). Offline I can still '

@@ -69,12 +69,18 @@ enum Personality {
 }
 
 enum ReplyLength {
-  short('Short', 'Answer in 1–4 sentences or up to 5 short bullets unless the '
-      'user asks for more.'),
-  balanced('Balanced', 'Keep answers medium length: complete but not long. '
-      'Use bullets or short steps when they help.'),
-  detailed('Detailed', 'Give thorough, well-structured answers with headings, '
-      'steps and examples where useful.');
+  short(
+      'Short',
+      'Answer in 1–4 sentences or up to 5 short bullets unless the '
+          'user asks for more.'),
+  balanced(
+      'Balanced',
+      'Keep answers medium length: complete but not long. '
+          'Use bullets or short steps when they help.'),
+  detailed(
+      'Detailed',
+      'Give thorough, well-structured answers with headings, '
+          'steps and examples where useful.');
 
   const ReplyLength(this.label, this.instruction);
 
@@ -140,7 +146,8 @@ class Persona {
       other.aboutMe == aboutMe;
 
   @override
-  int get hashCode => Object.hash(personality, length, language, emojis, aboutMe);
+  int get hashCode =>
+      Object.hash(personality, length, language, emojis, aboutMe);
 }
 
 /// Longest "about me" note, in characters.
@@ -168,7 +175,8 @@ class PersonaController extends Notifier<Persona> {
         p.getString(_kPersonality),
         Personality.dost,
       ),
-      length: _byName(ReplyLength.values, p.getString(_kLength), ReplyLength.balanced),
+      length: _byName(
+          ReplyLength.values, p.getString(_kLength), ReplyLength.balanced),
       language: _byName(
         ReplyLanguage.values,
         p.getString(_kLanguage),

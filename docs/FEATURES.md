@@ -21,8 +21,10 @@
 | Safety gate v1: levels, emergency stop, audit log | Days 21–22 | Built (CI passed, awaiting phone check) |
 | Polish: text size cap, Continue chat, day separators, clean copy | Days 23–25 | Built (CI passed, awaiting phone check) |
 | Test suite: journey test, coverage in CI report | Days 26–28 | Built (CI passed) |
-| Fixes: internet permission in release builds, no cloud backup, longer AI wait | Days 29–30 | Built (CI pending) |
-| Voice, memory | Month 2 | Planned |
+| Fixes: internet permission in release builds, no cloud backup, longer AI wait | Days 29–30 | Built (CI passed, awaiting phone check) |
+| Voice input (Hindi, English), read answers aloud, voice settings | Days 31–35 | Built (CI pending) |
+| Voice mode (hands-free talk) | Days 36–40 | Planned |
+| Memory: remember, forget, memory screen | Days 41–60 | Planned |
 | Reminders, alarms, calendar, study | Month 3 | Planned |
 | Files, documents, research, news | Month 4 | Planned |
 | AI agent, phone integrations | Month 5 | Planned |

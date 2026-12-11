@@ -23,7 +23,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('safety-stop')));
     await settle(tester);
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await settle(tester);
     expect(find.textContaining('ON: AURIX answers nothing'), findsOneWidget);
 
@@ -50,12 +51,14 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
-    await scrollTo(tester, find.byKey(const Key('level-openLink-blocked')), scrollable: list);
+    await scrollTo(tester, find.byKey(const Key('level-openLink-blocked')),
+        scrollable: list);
     await tester.tap(find.byKey(const Key('level-openLink-blocked')));
     await settle(tester);
     expect(audit.records.first.detail, 'openLink');
 
-    await scrollTo(tester, find.byKey(const Key('level-payment-safe')), scrollable: list);
+    await scrollTo(tester, find.byKey(const Key('level-payment-safe')),
+        scrollable: list);
     await tester.tap(find.byKey(const Key('level-payment-safe')));
     await settle(tester);
     expect(audit.records, hasLength(1));

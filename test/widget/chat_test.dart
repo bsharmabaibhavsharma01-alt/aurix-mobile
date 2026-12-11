@@ -218,9 +218,11 @@ void main() {
     expect(find.byKey(const Key('chat-status')), findsOneWidget);
     expect(find.text('Online · Gemini'), findsWidgets);
     await tester.tap(find.byKey(const Key('suggestion-1')));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await settle(tester);
-    expect(find.textContaining('Gemini here!', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Gemini here!', findRichText: true),
+        findsOneWidget);
   });
 
   testWidgets('With no key, simple questions get an offline answer',
@@ -231,7 +233,8 @@ void main() {
     await tester.enterText(find.byKey(const Key('chat-input')), '12 x 12');
     await tester.pump();
     await tester.tap(find.byKey(const Key('chat-send')));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await settle(tester);
     expect(find.textContaining('144', findRichText: true), findsOneWidget);
     expect(find.textContaining('Offline answer'), findsOneWidget);

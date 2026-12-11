@@ -68,7 +68,8 @@ void main() {
     test('Messages are saved and read back exactly', () async {
       final t = DateTime(2026, 12, 11, 10);
       await repo.createConversation('c1', 'GST', t);
-      await repo.saveMessage('c1', _msg('m1', ChatAuthor.user, 'Explain GST', t));
+      await repo.saveMessage(
+          'c1', _msg('m1', ChatAuthor.user, 'Explain GST', t));
       await repo.saveMessage(
         'c1',
         _msg(
@@ -103,10 +104,12 @@ void main() {
     test('The list is pinned first, then newest, with a preview', () async {
       final t = DateTime(2026, 12, 11, 10);
       await repo.createConversation('old', 'Old chat', t);
-      await repo.createConversation('new', 'New chat', t.add(const Duration(hours: 1)));
+      await repo.createConversation(
+          'new', 'New chat', t.add(const Duration(hours: 1)));
       await repo.saveMessage(
         'old',
-        _msg('a', ChatAuthor.aurix, '**Bold** answer here', t.add(const Duration(minutes: 1))),
+        _msg('a', ChatAuthor.aurix, '**Bold** answer here',
+            t.add(const Duration(minutes: 1))),
       );
       var list = await repo.watchConversations().first;
       expect(list.map((c) => c.id), ['new', 'old']);
@@ -123,7 +126,8 @@ void main() {
       final t = DateTime(2026, 12, 11);
       await repo.createConversation('a', 'Study plan', t);
       await repo.createConversation('b', 'Shopping', t);
-      await repo.saveMessage('b', _msg('x', ChatAuthor.user, 'buy 50% off shoes', t));
+      await repo.saveMessage(
+          'b', _msg('x', ChatAuthor.user, 'buy 50% off shoes', t));
       expect((await repo.search('study')).map((c) => c.id), ['a']);
       expect((await repo.search('SHOES')).map((c) => c.id), ['b']);
       expect((await repo.search('50%')).map((c) => c.id), ['b']);
@@ -140,7 +144,10 @@ void main() {
       await repo.rename('a', 'Greetings');
       await repo.deleteMessage('2');
       expect((await repo.messages('a')).map((m) => m.id), ['1']);
-      expect((await repo.watchConversations().first).firstWhere((c) => c.id == 'a').title,
+      expect(
+          (await repo.watchConversations().first)
+              .firstWhere((c) => c.id == 'a')
+              .title,
           'Greetings');
       await repo.deleteConversation('a');
       expect(await repo.messages('a'), isEmpty);
@@ -221,7 +228,8 @@ void main() {
           ['First question', 'First answer', 'Follow up']);
     });
 
-    test('Retry replaces the saved answer; stop saves what was written', () async {
+    test('Retry replaces the saved answer; stop saves what was written',
+        () async {
       final chat = c.read(chatProvider.notifier)..send('Tell a story');
       gateway.last.add(const AiText('Once upon'));
       await Future<void>.delayed(Duration.zero);

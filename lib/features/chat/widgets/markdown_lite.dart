@@ -119,7 +119,8 @@ class _CodeBlock extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.fromLTRB(12, 12, 40, 12),
             child: Text.rich(
-              TextSpan(children: [TextSpan(text: code), if (tail != null) tail!]),
+              TextSpan(
+                  children: [TextSpan(text: code), if (tail != null) tail!]),
               style: base.copyWith(
                 fontFamily: AurixTheme.monoFont,
                 fontSize: 13,

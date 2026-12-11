@@ -111,8 +111,7 @@ class _AurixLogoPainter extends CustomPainter {
 
     // Orbit dot on the ring.
     final angle = rotation * 2 * math.pi - math.pi / 2;
-    final dot =
-        center + Offset(math.cos(angle), math.sin(angle)) * ringRadius;
+    final dot = center + Offset(math.cos(angle), math.sin(angle)) * ringRadius;
     canvas.drawCircle(
       dot,
       r * 0.13,

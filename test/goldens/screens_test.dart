@@ -41,7 +41,8 @@ const _sampleAnswer = '''Here is a simple plan for today, Baibhav:
 // images back for review (see .github/workflows/build.yml).
 
 class _Device {
-  const _Device(this.name, this.size, {required this.top, required this.bottom});
+  const _Device(this.name, this.size,
+      {required this.top, required this.bottom});
 
   final String name;
 
@@ -68,7 +69,8 @@ Future<void> _loadAppFonts() async {
   ) as List<dynamic>;
   for (final family in manifest.cast<Map<String, dynamic>>()) {
     final loader = FontLoader(family['family'] as String);
-    final fonts = (family['fonts'] as List<dynamic>).cast<Map<String, dynamic>>();
+    final fonts =
+        (family['fonts'] as List<dynamic>).cast<Map<String, dynamic>>();
     for (final font in fonts) {
       loader.addFont(rootBundle.load(font['asset'] as String));
     }
@@ -253,7 +255,10 @@ void main() {
         final base = DateTime(2026, 12, 11, 18);
         const chats = [
           ('Preboard study plan', 'Start with Geography: Climate and Soil…'),
-          ('Explain GST in simple words', 'GST is one tax on goods and services…'),
+          (
+            'Explain GST in simple words',
+            'GST is one tax on goods and services…'
+          ),
           ('YouTube Shorts ideas', '1. Phone shortcut you did not know…'),
         ];
         for (var i = 0; i < chats.length; i++) {

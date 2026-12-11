@@ -18,6 +18,8 @@ class MessageBubble extends StatelessWidget {
     this.onLongPress,
     this.onRetry,
     this.onOpenSettings,
+    this.onSpeak,
+    this.speaking = false,
     this.cursorVisible = true,
   });
 
@@ -29,6 +31,10 @@ class MessageBubble extends StatelessWidget {
 
   /// Shown instead of Retry when the problem is a missing or wrong key.
   final VoidCallback? onOpenSettings;
+
+  /// Read this answer aloud (or stop, when [speaking]).
+  final VoidCallback? onSpeak;
+  final bool speaking;
 
   /// Blinking cursor state while streaming.
   final bool cursorVisible;
@@ -59,9 +65,7 @@ class MessageBubble extends StatelessWidget {
             ? TextSpan(
                 text: ' ▍',
                 style: TextStyle(
-                  color: cursorVisible
-                      ? AurixColors.cyan
-                      : Colors.transparent,
+                  color: cursorVisible ? AurixColors.cyan : Colors.transparent,
                 ),
               )
             : null,
@@ -89,7 +93,8 @@ class MessageBubble extends StatelessWidget {
         border: user
             ? null
             : Border.all(color: AurixColors.cyan.withValues(alpha: 0.25)),
-        boxShadow: user ? AurixShadows.glow(AurixColors.purple, strength: 0.5) : null,
+        boxShadow:
+            user ? AurixShadows.glow(AurixColors.purple, strength: 0.5) : null,
       ),
       child: content,
     );
@@ -102,7 +107,8 @@ class MessageBubble extends StatelessWidget {
     ].join(' · ');
 
     final column = Column(
-      crossAxisAlignment: user ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      crossAxisAlignment:
+          user ? CrossAxisAlignment.end : CrossAxisAlignment.start,
       children: [
         GestureDetector(
           key: Key('bubble-${message.id}'),
@@ -129,11 +135,40 @@ class MessageBubble extends StatelessWidget {
         else
           Padding(
             padding: const EdgeInsets.only(top: 4, left: 4, right: 4),
-            child: Text(
-              meta,
-              style: textTheme.labelSmall?.copyWith(
-                color: AurixColors.textSecondary.withValues(alpha: 0.7),
-              ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  meta,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: AurixColors.textSecondary.withValues(alpha: 0.7),
+                  ),
+                ),
+                if (!user &&
+                    onSpeak != null &&
+                    !message.isStreaming &&
+                    message.text.isNotEmpty) ...[
+                  const SizedBox(width: 6),
+                  InkWell(
+                    key: Key('speak-${message.id}'),
+                    customBorder: const CircleBorder(),
+                    onTap: onSpeak,
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: Icon(
+                        speaking
+                            ? Icons.stop_circle_outlined
+                            : Icons.volume_up_outlined,
+                        size: 16,
+                        color: speaking
+                            ? AurixColors.cyan
+                            : AurixColors.textSecondary,
+                        semanticLabel: speaking ? 'Stop reading' : 'Read aloud',
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         if (message.state == MessageState.stopped && onRetry != null)
@@ -182,7 +217,8 @@ class _ErrorLine extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 16, color: AurixColors.danger),
+            const Icon(Icons.error_outline,
+                size: 16, color: AurixColors.danger),
             const SizedBox(width: 6),
             Flexible(
               child: Text(

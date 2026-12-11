@@ -12,7 +12,8 @@ void main() {
   const me = AppSettings(name: 'Baibhav Sharma');
 
   test('The prompt names the user, the date and the default style', () {
-    final p = buildSystemPrompt(settings: me, persona: const Persona(), now: now);
+    final p =
+        buildSystemPrompt(settings: me, persona: const Persona(), now: now);
     expect(p, contains('You are AURIX'));
     expect(p, contains('The user\'s name is Baibhav'));
     expect(p, contains('Friday, 11 December 2026, 9:05 PM'));
@@ -32,7 +33,8 @@ void main() {
         );
     expect(langOf(ReplyLanguage.hindi), contains('Devanagari'));
     expect(langOf(ReplyLanguage.hinglish), contains('Roman'));
-    expect(langOf(ReplyLanguage.english), contains('Always reply in simple, clear English'));
+    expect(langOf(ReplyLanguage.english),
+        contains('Always reply in simple, clear English'));
     final auto = buildSystemPrompt(
       settings: const AppSettings(language: AppLanguage.hinglish),
       persona: const Persona(),
