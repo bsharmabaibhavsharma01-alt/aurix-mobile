@@ -12,9 +12,9 @@ Built:
 - "About you" notes (up to 600 characters), like "I study ICSE Class 10, explain maths step by step". AURIX uses them to personalise every answer, and they cannot override its safety rules.
 - One prompt builder gives Gemini, Groq and any future brain the same instructions: your name, the date and time on your phone, the style, length and language, phone-friendly formatting, and honesty rules (say when unsure; never invent facts, numbers or links; for health, legal or money decisions suggest a qualified person).
 
-Tests: prompt builder for every language, length, personality and notes; saving and loading choices; unknown saved values; a full flow from Settings to the instructions the AI receives. Screenshots of the personality settings.
+Tests: prompt builder for every language, length, personality and notes; saving and loading choices; unknown saved values; a full flow from Settings to the instructions the AI receives. Screenshots of the personality settings. 116 tests and 48 screenshots in total, all passing on the first CI run.
 
-Status: waiting for CI.
+Status: Built. CI build 12 published AURIX-0.1.12.apk. Not yet verified on a phone.
 
 Phone check for Days 19–20:
 1. Settings → AURIX personality → Coach, Short, Hinglish. Ask "Mujhe padhai mein focus kaise karna chahiye?": the reply is short, direct and in Hinglish.
