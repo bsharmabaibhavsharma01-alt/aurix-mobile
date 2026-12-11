@@ -1,6 +1,7 @@
 import 'package:aurix/features/design_system/design_system_screen.dart';
 import 'package:aurix/features/shell/aurix_tab_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/app_harness.dart';
@@ -124,5 +125,44 @@ void main() {
     await tester.tap(find.byKey(const Key('today-open-planner')));
     await settle(tester);
     expect(_selectedTab(tester), 2);
+  });
+
+  testWidgets('Back closes a screen opened on top instead of closing the app',
+      (tester) async {
+    // Record platform calls, to see whether the app asked Android to close.
+    final platformCalls = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      platformCalls.add(call.method);
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    await pumpAurixApp(tester);
+    final studyIndex = aurixTabs.indexWhere((t) => t.id == 'study');
+    await tester.tap(find.byKey(const Key('tab-study')));
+    await settle(tester);
+
+    // Study decks, quizzes and documents open like this.
+    final root = tester.state<NavigatorState>(find.byType(Navigator).first);
+    root.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(key: Key('pushed-page')),
+      ),
+    );
+    await settle(tester);
+    expect(find.byKey(const Key('pushed-page')), findsOneWidget);
+
+    await pressBack(tester);
+    expect(find.byKey(const Key('pushed-page')), findsNothing);
+    expect(_selectedTab(tester), studyIndex);
+    expect(platformCalls, isNot(contains('SystemNavigator.pop')));
+
+    // Back again from the Study tab goes Home, still without closing.
+    await pressBack(tester);
+    expect(_selectedTab(tester), 0);
+    expect(platformCalls, isNot(contains('SystemNavigator.pop')));
   });
 }

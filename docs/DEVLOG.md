@@ -2,6 +2,13 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Fix — 2026-12-11: back button closed the app
+
+- Problem: after opening a screen inside Study (decks, quizzes) or other screens opened on top (documents, dialogs, sheets), the phone's back button closed the whole app instead of going back. The app then had to be opened again.
+- Cause: those screens open with Navigator.push on the root navigator, which go_router's back handling does not track.
+- Fix: an app-wide back button handler (lib/app/back_button.dart) first closes whatever is open on top, then lets go_router handle tabs, Home and "press back again to close".
+- Test: opening a screen on top of Study, then back, returns to Study and then Home without closing the app.
+
 ## Days 151–160 — 2026-12-11 (Month 6 starts: goals, habits, app lock)
 
 Built (goals and habits, Days 151–155):
