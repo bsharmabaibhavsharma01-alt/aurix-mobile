@@ -821,11 +821,348 @@ class MessagesCompanion extends UpdateCompanion<Message> {
   }
 }
 
+class $AuditEntriesTable extends AuditEntries
+    with TableInfo<$AuditEntriesTable, AuditEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AuditEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+      'at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _actionMeta = const VerificationMeta('action');
+  @override
+  late final GeneratedColumn<String> action = GeneratedColumn<String>(
+      'action', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<String> level = GeneratedColumn<String>(
+      'level', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _decisionMeta =
+      const VerificationMeta('decision');
+  @override
+  late final GeneratedColumn<String> decision = GeneratedColumn<String>(
+      'decision', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _detailMeta = const VerificationMeta('detail');
+  @override
+  late final GeneratedColumn<String> detail = GeneratedColumn<String>(
+      'detail', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(''));
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, at, action, level, decision, detail];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'audit_entries';
+  @override
+  VerificationContext validateIntegrity(Insertable<AuditEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    if (data.containsKey('action')) {
+      context.handle(_actionMeta,
+          action.isAcceptableOrUnknown(data['action']!, _actionMeta));
+    } else if (isInserting) {
+      context.missing(_actionMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+          _levelMeta, level.isAcceptableOrUnknown(data['level']!, _levelMeta));
+    } else if (isInserting) {
+      context.missing(_levelMeta);
+    }
+    if (data.containsKey('decision')) {
+      context.handle(_decisionMeta,
+          decision.isAcceptableOrUnknown(data['decision']!, _decisionMeta));
+    } else if (isInserting) {
+      context.missing(_decisionMeta);
+    }
+    if (data.containsKey('detail')) {
+      context.handle(_detailMeta,
+          detail.isAcceptableOrUnknown(data['detail']!, _detailMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AuditEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AuditEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      at: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
+      action: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}action'])!,
+      level: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}level'])!,
+      decision: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}decision'])!,
+      detail: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}detail'])!,
+    );
+  }
+
+  @override
+  $AuditEntriesTable createAlias(String alias) {
+    return $AuditEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class AuditEntry extends DataClass implements Insertable<AuditEntry> {
+  final int id;
+  final DateTime at;
+
+  /// ActionKind name, or a system event such as "emergencyStop".
+  final String action;
+
+  /// "safe", "askFirst" or "blocked".
+  final String level;
+
+  /// "allowed", "approved", "declined" or "blocked".
+  final String decision;
+  final String detail;
+  const AuditEntry(
+      {required this.id,
+      required this.at,
+      required this.action,
+      required this.level,
+      required this.decision,
+      required this.detail});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['at'] = Variable<DateTime>(at);
+    map['action'] = Variable<String>(action);
+    map['level'] = Variable<String>(level);
+    map['decision'] = Variable<String>(decision);
+    map['detail'] = Variable<String>(detail);
+    return map;
+  }
+
+  AuditEntriesCompanion toCompanion(bool nullToAbsent) {
+    return AuditEntriesCompanion(
+      id: Value(id),
+      at: Value(at),
+      action: Value(action),
+      level: Value(level),
+      decision: Value(decision),
+      detail: Value(detail),
+    );
+  }
+
+  factory AuditEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AuditEntry(
+      id: serializer.fromJson<int>(json['id']),
+      at: serializer.fromJson<DateTime>(json['at']),
+      action: serializer.fromJson<String>(json['action']),
+      level: serializer.fromJson<String>(json['level']),
+      decision: serializer.fromJson<String>(json['decision']),
+      detail: serializer.fromJson<String>(json['detail']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'at': serializer.toJson<DateTime>(at),
+      'action': serializer.toJson<String>(action),
+      'level': serializer.toJson<String>(level),
+      'decision': serializer.toJson<String>(decision),
+      'detail': serializer.toJson<String>(detail),
+    };
+  }
+
+  AuditEntry copyWith(
+          {int? id,
+          DateTime? at,
+          String? action,
+          String? level,
+          String? decision,
+          String? detail}) =>
+      AuditEntry(
+        id: id ?? this.id,
+        at: at ?? this.at,
+        action: action ?? this.action,
+        level: level ?? this.level,
+        decision: decision ?? this.decision,
+        detail: detail ?? this.detail,
+      );
+  AuditEntry copyWithCompanion(AuditEntriesCompanion data) {
+    return AuditEntry(
+      id: data.id.present ? data.id.value : this.id,
+      at: data.at.present ? data.at.value : this.at,
+      action: data.action.present ? data.action.value : this.action,
+      level: data.level.present ? data.level.value : this.level,
+      decision: data.decision.present ? data.decision.value : this.decision,
+      detail: data.detail.present ? data.detail.value : this.detail,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AuditEntry(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('action: $action, ')
+          ..write('level: $level, ')
+          ..write('decision: $decision, ')
+          ..write('detail: $detail')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, at, action, level, decision, detail);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AuditEntry &&
+          other.id == this.id &&
+          other.at == this.at &&
+          other.action == this.action &&
+          other.level == this.level &&
+          other.decision == this.decision &&
+          other.detail == this.detail);
+}
+
+class AuditEntriesCompanion extends UpdateCompanion<AuditEntry> {
+  final Value<int> id;
+  final Value<DateTime> at;
+  final Value<String> action;
+  final Value<String> level;
+  final Value<String> decision;
+  final Value<String> detail;
+  const AuditEntriesCompanion({
+    this.id = const Value.absent(),
+    this.at = const Value.absent(),
+    this.action = const Value.absent(),
+    this.level = const Value.absent(),
+    this.decision = const Value.absent(),
+    this.detail = const Value.absent(),
+  });
+  AuditEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime at,
+    required String action,
+    required String level,
+    required String decision,
+    this.detail = const Value.absent(),
+  })  : at = Value(at),
+        action = Value(action),
+        level = Value(level),
+        decision = Value(decision);
+  static Insertable<AuditEntry> custom({
+    Expression<int>? id,
+    Expression<DateTime>? at,
+    Expression<String>? action,
+    Expression<String>? level,
+    Expression<String>? decision,
+    Expression<String>? detail,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (at != null) 'at': at,
+      if (action != null) 'action': action,
+      if (level != null) 'level': level,
+      if (decision != null) 'decision': decision,
+      if (detail != null) 'detail': detail,
+    });
+  }
+
+  AuditEntriesCompanion copyWith(
+      {Value<int>? id,
+      Value<DateTime>? at,
+      Value<String>? action,
+      Value<String>? level,
+      Value<String>? decision,
+      Value<String>? detail}) {
+    return AuditEntriesCompanion(
+      id: id ?? this.id,
+      at: at ?? this.at,
+      action: action ?? this.action,
+      level: level ?? this.level,
+      decision: decision ?? this.decision,
+      detail: detail ?? this.detail,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    if (action.present) {
+      map['action'] = Variable<String>(action.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<String>(level.value);
+    }
+    if (decision.present) {
+      map['decision'] = Variable<String>(decision.value);
+    }
+    if (detail.present) {
+      map['detail'] = Variable<String>(detail.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AuditEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('action: $action, ')
+          ..write('level: $level, ')
+          ..write('decision: $decision, ')
+          ..write('detail: $detail')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ConversationsTable conversations = $ConversationsTable(this);
   late final $MessagesTable messages = $MessagesTable(this);
+  late final $AuditEntriesTable auditEntries = $AuditEntriesTable(this);
   late final Index messagesByConversation = Index('messages_by_conversation',
       'CREATE INDEX messages_by_conversation ON messages (conversation_id, created_at)');
   @override
@@ -833,7 +1170,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [conversations, messages, messagesByConversation];
+      [conversations, messages, auditEntries, messagesByConversation];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
         [
@@ -1450,6 +1787,186 @@ typedef $$MessagesTableProcessedTableManager = ProcessedTableManager<
     (Message, $$MessagesTableReferences),
     Message,
     PrefetchHooks Function({bool conversationId})>;
+typedef $$AuditEntriesTableCreateCompanionBuilder = AuditEntriesCompanion
+    Function({
+  Value<int> id,
+  required DateTime at,
+  required String action,
+  required String level,
+  required String decision,
+  Value<String> detail,
+});
+typedef $$AuditEntriesTableUpdateCompanionBuilder = AuditEntriesCompanion
+    Function({
+  Value<int> id,
+  Value<DateTime> at,
+  Value<String> action,
+  Value<String> level,
+  Value<String> decision,
+  Value<String> detail,
+});
+
+class $$AuditEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $AuditEntriesTable> {
+  $$AuditEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get at => $composableBuilder(
+      column: $table.at, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get action => $composableBuilder(
+      column: $table.action, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get level => $composableBuilder(
+      column: $table.level, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get decision => $composableBuilder(
+      column: $table.decision, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get detail => $composableBuilder(
+      column: $table.detail, builder: (column) => ColumnFilters(column));
+}
+
+class $$AuditEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AuditEntriesTable> {
+  $$AuditEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get at => $composableBuilder(
+      column: $table.at, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get action => $composableBuilder(
+      column: $table.action, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get level => $composableBuilder(
+      column: $table.level, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get decision => $composableBuilder(
+      column: $table.decision, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get detail => $composableBuilder(
+      column: $table.detail, builder: (column) => ColumnOrderings(column));
+}
+
+class $$AuditEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AuditEntriesTable> {
+  $$AuditEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+
+  GeneratedColumn<String> get action =>
+      $composableBuilder(column: $table.action, builder: (column) => column);
+
+  GeneratedColumn<String> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+
+  GeneratedColumn<String> get decision =>
+      $composableBuilder(column: $table.decision, builder: (column) => column);
+
+  GeneratedColumn<String> get detail =>
+      $composableBuilder(column: $table.detail, builder: (column) => column);
+}
+
+class $$AuditEntriesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $AuditEntriesTable,
+    AuditEntry,
+    $$AuditEntriesTableFilterComposer,
+    $$AuditEntriesTableOrderingComposer,
+    $$AuditEntriesTableAnnotationComposer,
+    $$AuditEntriesTableCreateCompanionBuilder,
+    $$AuditEntriesTableUpdateCompanionBuilder,
+    (AuditEntry, BaseReferences<_$AppDatabase, $AuditEntriesTable, AuditEntry>),
+    AuditEntry,
+    PrefetchHooks Function()> {
+  $$AuditEntriesTableTableManager(_$AppDatabase db, $AuditEntriesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AuditEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AuditEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AuditEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<DateTime> at = const Value.absent(),
+            Value<String> action = const Value.absent(),
+            Value<String> level = const Value.absent(),
+            Value<String> decision = const Value.absent(),
+            Value<String> detail = const Value.absent(),
+          }) =>
+              AuditEntriesCompanion(
+            id: id,
+            at: at,
+            action: action,
+            level: level,
+            decision: decision,
+            detail: detail,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required DateTime at,
+            required String action,
+            required String level,
+            required String decision,
+            Value<String> detail = const Value.absent(),
+          }) =>
+              AuditEntriesCompanion.insert(
+            id: id,
+            at: at,
+            action: action,
+            level: level,
+            decision: decision,
+            detail: detail,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$AuditEntriesTable, AuditEntry>(table),
+                    BaseReferences<_$AppDatabase, $AuditEntriesTable,
+                        AuditEntry>(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$AuditEntriesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $AuditEntriesTable,
+    AuditEntry,
+    $$AuditEntriesTableFilterComposer,
+    $$AuditEntriesTableOrderingComposer,
+    $$AuditEntriesTableAnnotationComposer,
+    $$AuditEntriesTableCreateCompanionBuilder,
+    $$AuditEntriesTableUpdateCompanionBuilder,
+    (AuditEntry, BaseReferences<_$AppDatabase, $AuditEntriesTable, AuditEntry>),
+    AuditEntry,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1458,4 +1975,6 @@ class $AppDatabaseManager {
       $$ConversationsTableTableManager(_db, _db.conversations);
   $$MessagesTableTableManager get messages =>
       $$MessagesTableTableManager(_db, _db.messages);
+  $$AuditEntriesTableTableManager get auditEntries =>
+      $$AuditEntriesTableTableManager(_db, _db.auditEntries);
 }

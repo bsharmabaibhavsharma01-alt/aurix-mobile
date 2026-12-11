@@ -7,6 +7,7 @@ import '../../core/ai/ai_gateway.dart';
 import '../../core/ai/ai_types.dart';
 import '../../core/ai/persona.dart';
 import '../../core/ai/prompt_builder.dart';
+import '../../core/safety/safety.dart';
 import '../../core/settings/settings_controller.dart';
 import 'chat_message.dart';
 import 'chat_repository.dart';
@@ -61,6 +62,9 @@ class ChatController extends Notifier<ChatState> {
   @override
   ChatState build() {
     ref.onDispose(() => _reply?.cancel());
+    ref.listen(safetyProvider, (previous, next) {
+      if (next.emergencyStop) stop();
+    });
     return const ChatState();
   }
 
@@ -103,6 +107,20 @@ class ChatController extends Notifier<ChatState> {
     final conversation = id;
     state = ChatState(conversationId: id, messages: [...state.messages, user]);
     _queue(() => _repo.saveMessage(conversation, user));
+    if (ref.read(safetyProvider).emergencyStop) {
+      final blocked = ChatMessage(
+        id: _newId(),
+        author: ChatAuthor.aurix,
+        text: '',
+        createdAt: _now(),
+        state: MessageState.failed,
+        error: 'Emergency stop is on, so AURIX is not answering. Turn it off '
+            'in Settings → Safety.',
+        errorKind: AiErrorKind.blocked,
+      );
+      state = _with([...state.messages, blocked]);
+      return;
+    }
     _startReply();
   }
 

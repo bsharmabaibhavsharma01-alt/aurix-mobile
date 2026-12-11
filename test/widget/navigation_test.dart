@@ -57,6 +57,7 @@ void main() {
     await pumpAurixApp(tester);
     await tester.tap(find.byKey(const Key('tab-more')));
     await settle(tester);
+    await scrollTo(tester, find.byKey(const Key('more-design')));
     await tester.tap(find.byKey(const Key('more-design')));
     await settle(tester);
     expect(find.byType(DesignSystemScreen), findsOneWidget);

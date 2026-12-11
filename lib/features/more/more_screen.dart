@@ -40,6 +40,20 @@ const List<_MoreItem> _items = [
     route: AurixRoutes.settings,
   ),
   _MoreItem(
+    id: 'safety',
+    title: 'Safety',
+    subtitle: 'Emergency stop, action rules and audit log',
+    icon: Icons.shield_outlined,
+    route: AurixRoutes.safety,
+  ),
+  _MoreItem(
+    id: 'history',
+    title: 'Chat history',
+    subtitle: 'Your saved, encrypted conversations',
+    icon: Icons.history,
+    route: AurixRoutes.chats,
+  ),
+  _MoreItem(
     id: 'files',
     title: 'Files and documents',
     subtitle: 'PDF, Word, Excel and PowerPoint help',

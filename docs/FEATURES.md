@@ -18,7 +18,7 @@
 | Groq backup, offline brain (time, date, sums), AI status on Home | Days 14–15 | Built (CI passed, awaiting phone check) |
 | Encrypted chat history (search, pin, rename, delete, continue) | Days 16–18 | Built (CI passed, awaiting phone check) |
 | Personality, reply length and language, emojis, About you | Days 19–20 | Built (CI passed, awaiting phone check) |
-| Safety gate v1 | Days 21–22 | Planned |
+| Safety gate v1: levels, emergency stop, audit log | Days 21–22 | Built (CI pending) |
 | Voice, memory | Month 2 | Planned |
 | Reminders, alarms, calendar, study | Month 3 | Planned |
 | Files, documents, research, news | Month 4 | Planned |

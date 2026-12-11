@@ -1,6 +1,7 @@
 import 'package:aurix/app/app.dart';
 import 'package:aurix/app/router.dart';
 import 'package:aurix/app/theme/aurix_theme.dart';
+import 'package:aurix/core/safety/safety.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
 import 'package:aurix/features/chat/chat_repository.dart';
@@ -20,6 +21,7 @@ Future<List<Override>> testOverrides({
   Map<String, Object> prefs = onboardedPrefs,
   SecretStore? secrets,
   ChatRepository? chats,
+  AuditLog? audit,
   List<Override> extra = const [],
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -28,6 +30,7 @@ Future<List<Override>> testOverrides({
     sharedPreferencesProvider.overrideWithValue(instance),
     secretStoreProvider.overrideWithValue(secrets ?? MemorySecretStore()),
     chatRepositoryProvider.overrideWithValue(chats ?? MemoryChatRepository()),
+    auditLogProvider.overrideWithValue(audit ?? MemoryAuditLog()),
     ...extra,
   ];
 }
@@ -39,6 +42,7 @@ Future<void> pumpScreen(
   Map<String, Object> prefs = onboardedPrefs,
   SecretStore? secrets,
   ChatRepository? chats,
+  AuditLog? audit,
   List<Override> extra = const [],
   TransitionBuilder? builder,
 }) async {
@@ -47,6 +51,7 @@ Future<void> pumpScreen(
       prefs: prefs,
       secrets: secrets,
       chats: chats,
+      audit: audit,
       extra: extra,
     ),
   );
@@ -70,6 +75,7 @@ Future<void> pumpAurixApp(
   Map<String, Object> prefs = onboardedPrefs,
   SecretStore? secrets,
   ChatRepository? chats,
+  AuditLog? audit,
   List<Override> extra = const [],
 }) async {
   final overrides = await tester.runAsync(
@@ -77,6 +83,7 @@ Future<void> pumpAurixApp(
       prefs: prefs,
       secrets: secrets,
       chats: chats,
+      audit: audit,
       extra: extra,
     ),
   );

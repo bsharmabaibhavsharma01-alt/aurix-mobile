@@ -2,6 +2,24 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 21–22 — 2026-12-11
+
+Built:
+- Safety gate v1 (Settings → Safety, or More → Safety). Every kind of action has a level: Safe (does it), Ask first (asks every time) or Blocked (never). Twelve action kinds, from reading info and reminders (Safe) to sending messages, calls, deleting data and sharing (Ask first) and payments (Blocked, locked forever). Some actions can never be set to Safe; a saved level below the minimum is ignored.
+- Emergency stop: one switch stops all AI answers and blocks every action. It stops an answer being written at once, survives a restart, and Home shows a red banner while it is on.
+- Audit log (receipt icon on the Safety screen): every check, approval, refusal, setting change and emergency stop, stored in the encrypted database (schema version 2, with a migration). Clearing the log is itself logged.
+- Existing risky steps now go through the gate: deleting all chats, deleting one chat, removing an AI key and resetting settings.
+- More now lists Safety and Chat history.
+
+Tests: levels and minimums, decisions for each level, emergency stop, audit log in the database and in memory, the safety screen, locked levels, the audit screen, emergency stop pausing the chat. Screenshot of the Safety screen.
+
+Status: waiting for CI.
+
+Phone check for Days 21–22:
+1. Settings → Safety → turn on Emergency stop. Home shows a red banner; Chat says AURIX is paused.
+2. Turn it off; try "Pay or spend money" → Safe: it stays locked.
+3. Delete a chat from History: the safety question appears. Then open the audit log: the entry is there.
+
 ## Days 19–20 — 2026-12-11
 
 Built:

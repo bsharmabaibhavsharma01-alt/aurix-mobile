@@ -98,6 +98,8 @@ void main() {
     await settle(tester);
     await tester.tap(find.byKey(const Key('history-delete')));
     await settle(tester);
+    await tester.tap(find.byKey(const Key('gate-confirm')));
+    await settle(tester);
     expect(find.text('GST question'), findsNothing);
     expect(find.text('Study plan'), findsOneWidget);
   });
@@ -135,7 +137,7 @@ void main() {
     expect(find.text('2 saved chats'), findsOneWidget);
     await tester.tap(find.byKey(const Key('settings-delete-chats')));
     await settle(tester);
-    await tester.tap(find.byKey(const Key('confirm-delete-chats')));
+    await tester.tap(find.byKey(const Key('gate-confirm')));
     await settle(tester);
     expect(find.text('0 saved chats'), findsOneWidget);
   });

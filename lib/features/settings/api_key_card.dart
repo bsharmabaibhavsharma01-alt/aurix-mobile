@@ -5,6 +5,8 @@ import '../../app/theme/aurix_colors.dart';
 import '../../core/ai/ai_keys.dart';
 import '../../core/ai/key_test.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/safety/safety.dart';
+import '../../core/safety/safety_ui.dart';
 import '../../core/widgets/aurix_badge.dart';
 import '../../core/widgets/aurix_button.dart';
 import '../../core/widgets/aurix_card.dart';
@@ -65,31 +67,16 @@ class _ApiKeyCardState extends ConsumerState<ApiKeyCard> {
   }
 
   Future<void> _remove() async {
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AurixColors.surfaceHigh,
-        title: Text('Remove the ${_service.label} key?'),
-        content: Text(
+    final yes = await gateAction(
+      context,
+      ref,
+      ActionKind.changeSettings,
+      title: 'Remove the ${_service.label} key?',
+      detail:
           'AURIX will stop using ${_service.label} until you add a key again.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            key: const Key('confirm-remove-key'),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text(
-              'Remove',
-              style: TextStyle(color: AurixColors.danger),
-            ),
-          ),
-        ],
-      ),
+      confirmLabel: 'Remove',
     );
-    if (yes != true) return;
+    if (!yes) return;
     await ref.read(aiKeysProvider.notifier).remove(_service);
     if (mounted) _snack('${_service.label} key removed.');
   }

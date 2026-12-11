@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/build_info.dart';
 import '../../app/theme/aurix_colors.dart';
@@ -11,6 +12,9 @@ import '../../core/widgets/aurix_button.dart';
 import '../../core/widgets/aurix_card.dart';
 import '../../core/widgets/aurix_section_header.dart';
 import '../../core/widgets/aurix_text_field.dart';
+import '../../app/router.dart';
+import '../../core/safety/safety.dart';
+import '../../core/safety/safety_ui.dart';
 import '../chat/chat_controller.dart';
 import '../chat/chat_repository.dart';
 import 'api_key_card.dart';
@@ -59,32 +63,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _reset() async {
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AurixColors.surfaceHigh,
-        title: const Text('Reset settings?'),
-        content: const Text(
-          'Your name and language go back to the start, and the welcome '
-          'screen shows again next time. Your AI keys stay saved.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            key: const Key('confirm-reset'),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text(
-              'Reset',
-              style: TextStyle(color: AurixColors.danger),
-            ),
-          ),
-        ],
-      ),
+    final yes = await gateAction(
+      context,
+      ref,
+      ActionKind.changeSettings,
+      title: 'Reset settings?',
+      detail: 'Your name and language go back to the start, and the welcome '
+          'screen shows again next time. Your AI keys and chats stay saved.',
+      confirmLabel: 'Reset',
     );
-    if (yes != true) return;
+    if (!yes) return;
     await ref.read(settingsProvider.notifier).reset();
     if (!mounted) return;
     _name.clear();
@@ -92,32 +80,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _deleteAllChats() async {
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AurixColors.surfaceHigh,
-        title: const Text('Delete all chats?'),
-        content: const Text(
-          'Every saved conversation is deleted from this phone. This cannot '
-          'be undone.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            key: const Key('confirm-delete-chats'),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text(
-              'Delete all',
-              style: TextStyle(color: AurixColors.danger),
-            ),
-          ),
-        ],
-      ),
+    final count = ref.read(conversationsProvider).value?.length ?? 0;
+    final yes = await gateAction(
+      context,
+      ref,
+      ActionKind.deleteData,
+      title: 'Delete all chats?',
+      detail: 'All $count saved conversations are deleted from this phone. '
+          'This cannot be undone.',
+      confirmLabel: 'Delete all',
     );
-    if (yes != true) return;
+    if (!yes) return;
     await ref.read(chatRepositoryProvider).deleteAll();
     ref.read(chatProvider.notifier).forget(null);
     if (!mounted) return;
@@ -208,6 +181,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   service: AiService.groq,
                   role: 'Backup brain, very fast',
                   canTest: true,
+                ),
+                const SizedBox(height: AurixSpacing.xxl),
+                const AurixSectionHeader(
+                  title: 'Safety',
+                  subtitle: 'What AURIX may do, the audit log, and the '
+                      'emergency stop.',
+                ),
+                const SizedBox(height: AurixSpacing.md),
+                AurixCard(
+                  key: const Key('settings-safety'),
+                  onTap: () => context.push(AurixRoutes.safety),
+                  child: Row(
+                    children: [
+                      Icon(
+                        ref.watch(safetyProvider).emergencyStop
+                            ? Icons.front_hand
+                            : Icons.shield_outlined,
+                        color: ref.watch(safetyProvider).emergencyStop
+                            ? AurixColors.danger
+                            : AurixColors.cyan,
+                      ),
+                      const SizedBox(width: AurixSpacing.md),
+                      Expanded(
+                        child: Text(
+                          ref.watch(safetyProvider).emergencyStop
+                              ? 'Emergency stop is ON'
+                              : 'Safety controls',
+                          style: textTheme.titleSmall,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AurixColors.textSecondary,
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: AurixSpacing.xxl),
                 const AurixSectionHeader(

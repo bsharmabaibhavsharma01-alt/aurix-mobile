@@ -9,6 +9,7 @@ import '../../app/router.dart';
 import '../../app/theme/aurix_colors.dart';
 import '../../core/ai/ai_status.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/safety/safety.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/widgets/aurix_background.dart';
@@ -174,6 +175,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       child: enter(2, const _QuickActions()),
                     ),
                   ),
+                  if (ref.watch(safetyProvider).emergencyStop)
+                    SliverPadding(
+                      padding: row(AurixSpacing.lg),
+                      sliver: const SliverToBoxAdapter(child: _StopBanner()),
+                    ),
                   SliverPadding(
                     padding: row(AurixSpacing.lg),
                     sliver: SliverToBoxAdapter(
@@ -435,6 +441,40 @@ class _QuickActions extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _StopBanner extends StatelessWidget {
+  const _StopBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      key: const Key('home-stop-banner'),
+      color: AurixColors.danger.withValues(alpha: 0.18),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AurixRadius.md),
+        side: const BorderSide(color: AurixColors.danger),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AurixRadius.md),
+        onTap: () => context.push(AurixRoutes.safety),
+        child: const Padding(
+          padding: EdgeInsets.all(AurixSpacing.lg),
+          child: Row(
+            children: [
+              Icon(Icons.front_hand, color: AurixColors.danger),
+              SizedBox(width: AurixSpacing.md),
+              Expanded(
+                child: Text(
+                  'Emergency stop is on. AURIX is paused. Tap to turn it off.',
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

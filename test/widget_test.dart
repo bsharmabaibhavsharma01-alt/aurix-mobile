@@ -53,13 +53,13 @@ void main() {
     await pumpScreen(tester, const HomeScreen());
     await tester.pump(const Duration(milliseconds: 200));
 
-    final tile = find.text('Safety controls');
+    final tile = find.text('Personal memory');
     await tester.scrollUntilVisible(tile, 150);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Safety controls arrives in Days 21–22.'), findsOneWidget);
+    expect(find.text('Personal memory arrives in Month 2.'), findsOneWidget);
   });
 
   testWidgets('Pull down on Home refreshes it', (tester) async {

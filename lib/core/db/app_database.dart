@@ -37,15 +37,34 @@ class Messages extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Conversations, Messages])
+/// Safety audit log: every action AURIX checked, and what was decided.
+class AuditEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get at => dateTime()();
+
+  /// ActionKind name, or a system event such as "emergencyStop".
+  TextColumn get action => text()();
+
+  /// "safe", "askFirst" or "blocked".
+  TextColumn get level => text()();
+
+  /// "allowed", "approved", "declined" or "blocked".
+  TextColumn get decision => text()();
+  TextColumn get detail => text().withDefault(const Constant(''))();
+}
+
+@DriftDatabase(tables: [Conversations, Messages, AuditEntries])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await m.createTable(auditEntries);
+        },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
         },

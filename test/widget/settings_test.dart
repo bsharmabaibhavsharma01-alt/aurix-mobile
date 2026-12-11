@@ -124,7 +124,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('key-remove-gemini')));
     await settle(tester);
-    await tester.tap(find.byKey(const Key('confirm-remove-key')));
+    await tester.tap(find.byKey(const Key('gate-confirm')));
     await settle(tester);
     expect(secrets.values.containsKey('ai.key.gemini'), isFalse);
     expect(find.byKey(const Key('key-field-gemini')), findsOneWidget);

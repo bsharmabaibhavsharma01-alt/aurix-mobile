@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../app/router.dart';
 import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/safety/safety.dart';
+import '../../core/safety/safety_ui.dart';
 import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_icon_badge.dart';
 import '../../core/widgets/aurix_text_field.dart';
@@ -106,6 +108,15 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
           await repo.rename(c.id, name.trim());
         }
       case 'delete':
+        final yes = await gateAction(
+          context,
+          ref,
+          ActionKind.deleteData,
+          title: 'Delete this chat?',
+          detail: '"${c.title}" is deleted from this phone.',
+          confirmLabel: 'Delete',
+        );
+        if (!yes) return;
         await repo.deleteConversation(c.id);
         ref.read(chatProvider.notifier).forget(c.id);
     }

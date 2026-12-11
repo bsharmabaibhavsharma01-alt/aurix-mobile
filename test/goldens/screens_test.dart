@@ -13,6 +13,7 @@ import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:aurix/features/chat/chat_screen.dart';
 import 'package:aurix/features/chat/conversations_screen.dart';
 import 'package:aurix/features/home/home_screen.dart';
+import 'package:aurix/features/safety/safety_screen.dart';
 import 'package:aurix/features/settings/settings_screen.dart';
 import 'package:aurix/features/splash/splash_screen.dart';
 import 'package:aurix/features/welcome/welcome_screen.dart';
@@ -312,6 +313,20 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('screens/personality_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Safety on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpScreen(
+        tester,
+        const SafetyScreen(),
+        prefs: {...onboardedPrefs, 'safety.emergencyStop': true},
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/safety_${device.name}.png'),
       );
     });
   }

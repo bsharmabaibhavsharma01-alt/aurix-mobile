@@ -9,6 +9,8 @@ import '../features/home/home_screen.dart';
 import '../features/more/more_screen.dart';
 import '../core/settings/settings_controller.dart';
 import '../features/planner/planner_screen.dart';
+import '../features/safety/audit_screen.dart';
+import '../features/safety/safety_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/animated_branch_container.dart';
 import '../features/shell/app_shell.dart';
@@ -28,6 +30,8 @@ abstract final class AurixRoutes {
   static const String settings = '/settings';
   static const String welcome = '/welcome';
   static const String chats = '/chats';
+  static const String safety = '/safety';
+  static const String audit = '/audit';
 }
 
 /// How long the animated splash stays. Tests override it with a short time.
@@ -151,6 +155,16 @@ GoRouter buildRouter({
         path: AurixRoutes.chats,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const ConversationsScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.safety,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const SafetyScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.audit,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AuditScreen(),
       ),
       GoRoute(
         path: AurixRoutes.settings,
