@@ -12,9 +12,9 @@ Built:
 - Riverpod added (ProviderScope); the router and splash time are providers.
 - Chat, Planner and Study tabs show what is coming and when; More lists Files, Research, Goals, Settings and the Design system (which opens full screen).
 
-Tests: 6 new navigation tests; screenshots of Home with the tab bar and the More tab at four sizes.
+Tests: 6 new navigation tests (18 in total, all passing on the first run); screenshots of Home with the tab bar and the More tab at four sizes.
 
-Status: waiting for CI.
+Status: Built. CI build 5 published AURIX-0.1.5.apk (go_router 18.2.0, flutter_riverpod 3.5.0). Not yet verified on a phone.
 
 Phone check for Day 3:
 1. Tap each tab: the screen changes smoothly and the tab glows.
