@@ -11,6 +11,7 @@ import '../../core/memory/memory.dart';
 import '../../core/memory/memory_commands.dart';
 import '../../core/planner/planner.dart';
 import '../../core/planner/when_parser.dart';
+import '../../core/research/research.dart';
 import '../planner/plan_format.dart';
 import '../../core/safety/safety.dart';
 import '../../core/settings/app_language.dart';
@@ -143,6 +144,11 @@ class ChatController extends Notifier<ChatState> {
     }
     final scope = parsePlanList(limited);
     if (scope != null && _answerPlanList(scope)) return;
+    final research = parseResearch(limited);
+    if (research != null) {
+      _answerResearch(research);
+      return;
+    }
     final command = parseMemoryCommand(limited);
     if (command != null) {
       _answerMemory(command);
@@ -290,6 +296,61 @@ class ChatController extends Notifier<ChatState> {
       '${plannedLine(item, _now(), result)}\n'
       '${_say('You can change it in Planner.', 'Planner mein badal sakte ho.', 'प्लानर में बदल सकते हैं।')}',
     );
+  }
+
+  /// Answers from today's web (Gemini with Google Search) and lists the
+  /// sites it used.
+  Future<void> _answerResearch(String question) async {
+    final answer = ChatMessage(
+      id: _newId(),
+      author: ChatAuthor.aurix,
+      text: '',
+      createdAt: _now(),
+      state: MessageState.streaming,
+      engine: AiEngine.gemini,
+    );
+    state = _with([...state.messages, answer]);
+    try {
+      final language = switch (ref.read(settingsProvider).language) {
+        AppLanguage.hindi => 'Reply in Hindi (Devanagari).',
+        AppLanguage.hinglish => 'Reply in Hinglish (Roman letters).',
+        AppLanguage.english => 'Reply in simple English.',
+      };
+      final result = await ref
+          .read(webResearcherProvider)
+          .ask(question, language: language);
+      if (!ref.mounted) return;
+      final sites = {for (final s in result.sources) s.site}.take(5).toList();
+      final text = sites.isEmpty
+          ? result.text
+          : '${result.text}\n\n${_say('Sources', 'Sources', 'स्रोत')}: '
+              '${sites.join(', ')}';
+      _update(
+        answer.id,
+        (m) => m.copyWith(text: text, state: MessageState.done),
+      );
+    } on AiException catch (e) {
+      if (!ref.mounted) return;
+      _update(
+        answer.id,
+        (m) => m.copyWith(
+          state: MessageState.failed,
+          error: e.message,
+          errorKind: e.kind,
+        ),
+      );
+    } catch (_) {
+      if (!ref.mounted) return;
+      _update(
+        answer.id,
+        (m) => m.copyWith(
+          state: MessageState.failed,
+          error: 'Web search failed. Please try again.',
+          errorKind: AiErrorKind.unknown,
+        ),
+      );
+    }
+    _saveAnswer(answer.id);
   }
 
   /// Lists planner items; returns false when there is nothing to list for

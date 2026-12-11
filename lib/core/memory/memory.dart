@@ -185,6 +185,7 @@ class MemoryController extends Notifier<List<MemoryItem>> {
     String text, {
     MemorySource source = MemorySource.you,
   }) async {
+    await ready();
     final clean = cleanMemory(text);
     if (clean.isEmpty || contains(clean)) return null;
     final item = MemoryItem(
@@ -207,6 +208,7 @@ class MemoryController extends Notifier<List<MemoryItem>> {
   }
 
   Future<void> edit(String id, String text) async {
+    await ready();
     final clean = cleanMemory(text);
     if (clean.isEmpty) return;
     final old = state.where((m) => m.id == id).firstOrNull;
@@ -217,11 +219,13 @@ class MemoryController extends Notifier<List<MemoryItem>> {
   }
 
   Future<void> remove(String id) async {
+    await ready();
     state = state.where((m) => m.id != id).toList();
     await _store.remove(id);
   }
 
   Future<void> clear() async {
+    await ready();
     state = const [];
     await _store.clear();
   }

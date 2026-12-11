@@ -75,6 +75,11 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- Open web pages and news in the browser (Android 11+). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
         <!-- Speech recognition and text-to-speech services (Android 11+). -->
         <intent>
             <action android:name="android.speech.RecognitionService"/>

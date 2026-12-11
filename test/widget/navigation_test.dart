@@ -71,9 +71,29 @@ void main() {
     await pumpAurixApp(tester);
     await tester.tap(find.byKey(const Key('tab-more')));
     await settle(tester);
+    await scrollTo(
+      tester,
+      find.byKey(const Key('more-goals')),
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('screen-more')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(find.byKey(const Key('more-goals')));
+    await settle(tester);
+    expect(
+        find.text('Goals and productivity arrives in Month 6.'), findsWidgets);
+  });
+
+  testWidgets('More opens Files and documents', (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('more-files')));
     await settle(tester);
-    expect(find.text('Files and documents arrives in Month 4.'), findsWidgets);
+    expect(find.byKey(const Key('screen-docs')), findsOneWidget);
   });
 
   testWidgets('Home quick actions switch tabs', (tester) async {

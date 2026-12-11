@@ -126,6 +126,22 @@ class StudyCards extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Files the user added: their text, for questions and summaries
+/// (Days 91–100). The original file is not copied.
+class Documents extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+
+  /// "pdf", "docx", "txt", "md", "csv"…
+  TextColumn get kind => text()();
+  TextColumn get content => text()();
+  IntColumn get pages => integer().withDefault(const Constant(0))();
+  DateTimeColumn get addedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     Conversations,
@@ -135,13 +151,14 @@ class StudyCards extends Table {
     PlannerItems,
     StudyDecks,
     StudyCards,
+    Documents,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -153,6 +170,7 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(studyDecks);
             await m.createTable(studyCards);
           }
+          if (from < 6) await m.createTable(documents);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

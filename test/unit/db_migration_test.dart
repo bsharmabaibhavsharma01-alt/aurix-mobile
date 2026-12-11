@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:aurix/core/db/app_database.dart';
+import 'package:aurix/core/docs/documents.dart';
 import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
@@ -120,5 +121,35 @@ void main() {
         id: 'c2', deckId: 'd2', front: 'a', back: 'b', due: t, createdAt: t));
     await store.removeCard('c2');
     expect(await store.cards(), isEmpty);
+  });
+
+  test('A version 5 database gets the documents table', () async {
+    final dir = await Directory.systemTemp.createTemp('aurix-db');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/aurix.db');
+    var db = AppDatabase(NativeDatabase(file));
+    await db.customStatement('DROP TABLE documents');
+    await db.customStatement('PRAGMA user_version = 5');
+    await db.close();
+
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    final store = DriftDocStore(db);
+    final doc = DocItem(
+      id: 'x',
+      name: 'Notes.pdf',
+      kind: 'pdf',
+      text: 'Hello',
+      pages: 2,
+      addedAt: DateTime(2026, 12, 11),
+    );
+    await store.put(doc);
+    final back = (await store.all()).single;
+    expect(back.pages, 2);
+    expect(back.text, 'Hello');
+    await store.put(back.renamed('My notes'));
+    expect((await store.all()).single.name, 'My notes');
+    await store.remove('x');
+    expect(await store.all(), isEmpty);
   });
 }

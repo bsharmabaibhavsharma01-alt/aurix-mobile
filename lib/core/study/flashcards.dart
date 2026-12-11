@@ -229,6 +229,7 @@ class FlashcardController extends Notifier<FlashcardState> {
   }
 
   Future<Deck> addDeck(String name) async {
+    await ready();
     final deck = Deck(id: _id('d'), name: name.trim(), createdAt: _now());
     state = FlashcardState(decks: [deck, ...state.decks], cards: state.cards);
     await _store.putDeck(deck);
@@ -236,6 +237,7 @@ class FlashcardController extends Notifier<FlashcardState> {
   }
 
   Future<void> renameDeck(String id, String name) async {
+    await ready();
     final old = state.decks.where((d) => d.id == id).firstOrNull;
     if (old == null || name.trim().isEmpty) return;
     final deck = Deck(id: id, name: name.trim(), createdAt: old.createdAt);
@@ -247,6 +249,7 @@ class FlashcardController extends Notifier<FlashcardState> {
   }
 
   Future<void> removeDeck(String id) async {
+    await ready();
     state = FlashcardState(
       decks: state.decks.where((d) => d.id != id).toList(),
       cards: state.cards.where((c) => c.deckId != id).toList(),
@@ -256,6 +259,7 @@ class FlashcardController extends Notifier<FlashcardState> {
 
   /// Adds cards, skipping empty ones and fronts already in the deck.
   Future<int> addCards(String deckId, List<(String, String)> pairs) async {
+    await ready();
     final have =
         state.inDeck(deckId).map((c) => c.front.trim().toLowerCase()).toSet();
     final added = <Flashcard>[];
@@ -284,12 +288,14 @@ class FlashcardController extends Notifier<FlashcardState> {
   }
 
   Future<void> editCard(String id, String front, String back) async {
+    await ready();
     final old = state.cards.where((c) => c.id == id).firstOrNull;
     if (old == null || front.trim().isEmpty || back.trim().isEmpty) return;
     await _put(old.copyWith(front: front.trim(), back: back.trim()));
   }
 
   Future<void> removeCard(String id) async {
+    await ready();
     state = FlashcardState(
       decks: state.decks,
       cards: state.cards.where((c) => c.id != id).toList(),
@@ -298,6 +304,7 @@ class FlashcardController extends Notifier<FlashcardState> {
   }
 
   Future<void> review(String id, {required bool knew}) async {
+    await ready();
     final old = state.cards.where((c) => c.id == id).firstOrNull;
     if (old == null) return;
     await _put(reviewed(old, knew: knew, now: _now()));

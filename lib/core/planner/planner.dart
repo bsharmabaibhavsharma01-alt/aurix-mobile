@@ -245,12 +245,14 @@ class PlannerController extends Notifier<List<PlanItem>> {
   }
 
   Future<RingResult> add(PlanItem item) async {
+    await ready();
     state = sortPlan([...state, item]);
     await _store.put(item);
     return _ring(item);
   }
 
   Future<RingResult> update(PlanItem item) async {
+    await ready();
     final old = state.where((i) => i.id == item.id).firstOrNull;
     state = sortPlan([for (final i in state) i.id == item.id ? item : i]);
     await _store.put(item);
@@ -259,6 +261,7 @@ class PlannerController extends Notifier<List<PlanItem>> {
   }
 
   Future<void> toggleDone(String id) async {
+    await ready();
     final item = state.where((i) => i.id == id).firstOrNull;
     if (item == null) return;
     final done = !item.done;
@@ -272,6 +275,7 @@ class PlannerController extends Notifier<List<PlanItem>> {
   }
 
   Future<void> remove(String id) async {
+    await ready();
     final item = state.where((i) => i.id == id).firstOrNull;
     state = state.where((i) => i.id != id).toList();
     await _store.remove(id);
@@ -280,6 +284,7 @@ class PlannerController extends Notifier<List<PlanItem>> {
 
   /// Removes finished items.
   Future<int> clearDone() async {
+    await ready();
     final done = state.where((i) => i.done).toList();
     for (final i in done) {
       await remove(i.id);

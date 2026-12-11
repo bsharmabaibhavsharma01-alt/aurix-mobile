@@ -63,16 +63,16 @@ const List<_MoreItem> _items = [
   _MoreItem(
     id: 'files',
     title: 'Files and documents',
-    subtitle: 'PDF, Word, Excel and PowerPoint help',
+    subtitle: 'Ask about PDF, Word and text files',
     icon: Icons.description_outlined,
-    arrives: 'Month 4',
+    route: AurixRoutes.docs,
   ),
   _MoreItem(
     id: 'research',
     title: 'Research and news',
     subtitle: 'Web answers and daily news summaries',
     icon: Icons.travel_explore,
-    arrives: 'Month 4',
+    route: AurixRoutes.research,
   ),
   _MoreItem(
     id: 'goals',

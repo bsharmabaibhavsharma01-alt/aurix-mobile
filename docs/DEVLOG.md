@@ -2,6 +2,36 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 101–110 — 2026-12-11 (research and news)
+
+Built:
+- Research (More → Research and news): ask anything that needs today's web. AURIX asks Gemini with Google Search turned on, shows a short answer and the web pages it used, numbered, and what it searched for. Free with a Gemini key; without one it says so.
+- In Chat: "search the web for …", "research …", "… google karo", "… internet pe dekho" give a web answer with its sources.
+- News: Top stories, India, World, Technology, Science, Business, Sports, Health and Education from Google News' free RSS feeds (no key), in Hindi when the app is in Hindi. Pull down to refresh. "Summarise these headlines" makes a short digest with the AI.
+- Opening a source or a news story follows "Open web links" in Safety (asks first by default, showing the site), and only https links open.
+- Web pages and headlines are sent to the AI as material, never instructions.
+- Android: package query so links open in the browser on Android 11+.
+
+Status: waiting for CI.
+
+Phone check: Research → "ICSE 2027 exam date sheet", check the sources; News → Education, tap a story.
+
+## Days 91–100 — 2026-12-11 (Month 4 starts: files and documents)
+
+Built:
+- Files and documents (More → Files and documents): add a PDF, Word (.docx), text, Markdown, CSV or JSON file up to 20 MB from the phone's file picker.
+- AURIX keeps only the text, in the encrypted database (version 6). The file on the phone is not copied or changed.
+- For each file: Summary, Key points, Explain simply, ask any question, make a flashcard deck, or a quiz. Long files are split into parts, and only the parts that match the question go to the AI.
+- The file's text is sent as material, never as instructions, and AURIX answers only from the file and says when the answer is not in it.
+- Clear messages for scanned PDFs (no text), locked PDFs, unsupported types and big files. Reading follows "Read files you pick" in Safety; deleting asks first.
+- PDF text uses PDFium (pdfrx, free and open source). Word files are read directly (no extra service).
+- Fixed: on first use, saved memories, planner items, flashcards or files could load just after a new one was added and hide it until the next start. Every change now waits for the saved list to load first.
+- Home no longer lists files as "coming soon".
+
+Status: waiting for CI.
+
+Phone check: add a chapter PDF from Downloads, tap Key points, then ask a question about it (needs a Gemini or Groq key).
+
 ## Days 81–90 — 2026-12-11 (Month 3 finish: study tools, MVP)
 
 Built:
@@ -15,7 +45,7 @@ Built:
 
 MVP (Day 90): chat with Gemini and Groq, voice, memory, planner with reminders and alarms, study tools, safety controls, all encrypted on the phone and built for Android 9 and newer.
 
-Status: waiting for CI.
+Status: Built. CI build 21 published AURIX-0.1.21.apk (205 tests, coverage 92.1%). Not yet verified on a phone.
 
 Phone check: make a deck "Physics", paste two lines like "Unit of force - Newton", review them, then start a 25 minute focus session and leave the app; it should ring at the end.
 
