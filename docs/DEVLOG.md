@@ -2,6 +2,11 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Fix — 2026-12-11: newer Gemini keys
+
+- Gemini keys that start with "AQ" (the newer format) no longer show the "keys usually start with AIza" warning. Both "AIza" and "AQ" are accepted, in any letter case. The Settings hint now reads "AIza… or AQ…".
+- Tests added for AQ keys.
+
 ## Days 101–110 — 2026-12-11 (research and news)
 
 Built:

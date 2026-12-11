@@ -100,6 +100,16 @@ void main() {
   test('Key warnings catch spaces, wrong prefix and short keys', () {
     expect(
         keyWarnings(AiService.gemini, 'AIzaSyABCDEFGHIJKLMNOPQRSTU'), isEmpty);
+    // Newer Gemini keys start with "AQ".
+    expect(
+      keyWarnings(AiService.gemini, 'AQ.Ab8RN6ABCDEFGHIJKLMNOPQRSTUV'),
+      isEmpty,
+    );
+    expect(keyWarnings(AiService.gemini, 'aq.ab8rn6abcdefghijklmnop'), isEmpty);
+    expect(
+      keyWarnings(AiService.gemini, 'xyzABCDEFGHIJKLMNOPQRSTU').single,
+      allOf(contains('AIza'), contains('AQ')),
+    );
     expect(keyWarnings(AiService.groq, 'gsk_abc def'), hasLength(2));
     expect(
       keyWarnings(AiService.groq, 'AIzaSyABCDEFGHIJKLMNOPQRSTU').single,

@@ -226,7 +226,7 @@ class _ApiKeyCardState extends ConsumerState<ApiKeyCard> {
               key: Key('key-field-$id'),
               controller: _controller,
               label: '${_service.label} API key',
-              hint: 'Paste your key (${_service.keyPrefix}…)',
+              hint: 'Paste your key (${_service.keyPrefixHint})',
               icon: Icons.key_outlined,
               obscure: _hidden,
               autocorrect: false,

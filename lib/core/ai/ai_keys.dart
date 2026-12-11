@@ -10,14 +10,15 @@ enum AiService {
     id: 'gemini',
     label: 'Gemini',
     owner: 'Google',
-    keyPrefix: 'AIza',
+    // Older Gemini keys start with "AIza"; newer ones start with "AQ".
+    keyPrefixes: ['AIza', 'AQ'],
     keySite: 'aistudio.google.com/apikey',
   ),
   groq(
     id: 'groq',
     label: 'Groq',
     owner: 'Groq',
-    keyPrefix: 'gsk_',
+    keyPrefixes: ['gsk_'],
     keySite: 'console.groq.com/keys',
   );
 
@@ -25,7 +26,7 @@ enum AiService {
     required this.id,
     required this.label,
     required this.owner,
-    required this.keyPrefix,
+    required this.keyPrefixes,
     required this.keySite,
   });
 
@@ -34,7 +35,16 @@ enum AiService {
   final String owner;
 
   /// How this service's keys usually start; used for a gentle warning.
-  final String keyPrefix;
+  final List<String> keyPrefixes;
+
+  /// "AIza… or AQ…", for hints in Settings.
+  String get keyPrefixHint => keyPrefixes.map((p) => '$p…').join(' or ');
+
+  /// True when [key] starts like this service's keys (any letter case).
+  bool looksLikeKey(String key) {
+    final k = key.trim().toLowerCase();
+    return keyPrefixes.any((p) => k.startsWith(p.toLowerCase()));
+  }
 
   /// Where a free key is made.
   final String keySite;
@@ -86,9 +96,10 @@ List<String> keyWarnings(AiService service, String key) {
   if (k.contains(RegExp(r'\s'))) {
     warnings.add('The key has a space in it. Copy it again without spaces.');
   }
-  if (!k.startsWith(service.keyPrefix)) {
+  if (!service.looksLikeKey(k)) {
+    final starts = service.keyPrefixes.map((p) => '"$p"').join(' or ');
     warnings.add(
-      '${service.label} keys usually start with "${service.keyPrefix}". '
+      '${service.label} keys usually start with $starts. '
       'Check you copied the right key.',
     );
   }
