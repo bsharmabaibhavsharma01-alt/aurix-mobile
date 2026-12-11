@@ -9,9 +9,9 @@ Built:
 - Pull to refresh on Home: re-reads the time and confirms with "Home updated". Later it will reload tasks, reminders and news.
 - Big screens (tablets, landscape): Home content stays 640 wide in the centre.
 
-Tests: pull-to-refresh and reduced-motion tests.
+Tests: pull-to-refresh and reduced-motion tests (24 in total, all passing on the first run).
 
-Status: waiting for CI.
+Status: Built. CI build 7 published AURIX-0.1.7.apk. Not yet verified on a phone.
 
 Phone check for Day 5:
 1. Open the app: on Home, cards slide in one after another.
