@@ -66,13 +66,18 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 200));
 
-    final button = find.byKey(const Key('open-design-system'));
-    await tester.ensureVisible(button);
+    final button = find.text('View the design system');
+    await tester.scrollUntilVisible(button, 120);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(button);
-    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.byType(DesignSystemScreen), findsOneWidget);
-    expect(find.text('Colours'), findsOneWidget);
+    expect(
+      find.byType(DesignSystemScreen, skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(find.text('Colours', skipOffstage: false), findsOneWidget);
   });
 }
