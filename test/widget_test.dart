@@ -43,12 +43,12 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 200));
 
-    final tile = find.text('Study assistant');
+    final tile = find.text('AI chat');
     await tester.ensureVisible(tile);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Study assistant arrives in Month 3.'), findsOneWidget);
+    expect(find.text('AI chat arrives in Days 8–15.'), findsOneWidget);
   });
 }
