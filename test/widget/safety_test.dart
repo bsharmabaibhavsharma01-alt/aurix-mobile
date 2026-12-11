@@ -34,7 +34,14 @@ void main() {
     await tester.tap(find.byKey(const Key('suggestion-0')));
     await settle(tester);
     expect(gateway.requests, isEmpty);
-    expect(find.textContaining('Emergency stop is on'), findsOneWidget);
+    // The chat answers with a stop notice. (A stop banner with similar words
+    // can also be on screen, so check the chat message itself.)
+    final notice = find.byKey(const Key('message-error'));
+    expect(notice, findsOneWidget);
+    expect(
+      tester.widget<Text>(notice).data,
+      contains('Emergency stop is on'),
+    );
 
     await tester.tap(find.byKey(const Key('tab-home')));
     await settle(tester);
