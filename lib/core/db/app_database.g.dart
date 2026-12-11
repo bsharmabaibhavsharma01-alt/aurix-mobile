@@ -2005,6 +2005,618 @@ class PlannerItemsCompanion extends UpdateCompanion<PlannerItem> {
   }
 }
 
+class $StudyDecksTable extends StudyDecks
+    with TableInfo<$StudyDecksTable, StudyDeck> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StudyDecksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, name, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'study_decks';
+  @override
+  VerificationContext validateIntegrity(Insertable<StudyDeck> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StudyDeck map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StudyDeck(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $StudyDecksTable createAlias(String alias) {
+    return $StudyDecksTable(attachedDatabase, alias);
+  }
+}
+
+class StudyDeck extends DataClass implements Insertable<StudyDeck> {
+  final String id;
+  final String name;
+  final DateTime createdAt;
+  const StudyDeck(
+      {required this.id, required this.name, required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  StudyDecksCompanion toCompanion(bool nullToAbsent) {
+    return StudyDecksCompanion(
+      id: Value(id),
+      name: Value(name),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory StudyDeck.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StudyDeck(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  StudyDeck copyWith({String? id, String? name, DateTime? createdAt}) =>
+      StudyDeck(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  StudyDeck copyWithCompanion(StudyDecksCompanion data) {
+    return StudyDeck(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudyDeck(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StudyDeck &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.createdAt == this.createdAt);
+}
+
+class StudyDecksCompanion extends UpdateCompanion<StudyDeck> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const StudyDecksCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StudyDecksCompanion.insert({
+    required String id,
+    required String name,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        name = Value(name),
+        createdAt = Value(createdAt);
+  static Insertable<StudyDeck> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StudyDecksCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? name,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return StudyDecksCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudyDecksCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StudyCardsTable extends StudyCards
+    with TableInfo<$StudyCardsTable, StudyCard> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StudyCardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _deckIdMeta = const VerificationMeta('deckId');
+  @override
+  late final GeneratedColumn<String> deckId = GeneratedColumn<String>(
+      'deck_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES study_decks (id) ON DELETE CASCADE'));
+  static const VerificationMeta _frontMeta = const VerificationMeta('front');
+  @override
+  late final GeneratedColumn<String> front = GeneratedColumn<String>(
+      'front', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _backMeta = const VerificationMeta('back');
+  @override
+  late final GeneratedColumn<String> back = GeneratedColumn<String>(
+      'back', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _boxMeta = const VerificationMeta('box');
+  @override
+  late final GeneratedColumn<int> box = GeneratedColumn<int>(
+      'box', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(1));
+  static const VerificationMeta _dueMeta = const VerificationMeta('due');
+  @override
+  late final GeneratedColumn<DateTime> due = GeneratedColumn<DateTime>(
+      'due', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, deckId, front, back, box, due, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'study_cards';
+  @override
+  VerificationContext validateIntegrity(Insertable<StudyCard> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('deck_id')) {
+      context.handle(_deckIdMeta,
+          deckId.isAcceptableOrUnknown(data['deck_id']!, _deckIdMeta));
+    } else if (isInserting) {
+      context.missing(_deckIdMeta);
+    }
+    if (data.containsKey('front')) {
+      context.handle(
+          _frontMeta, front.isAcceptableOrUnknown(data['front']!, _frontMeta));
+    } else if (isInserting) {
+      context.missing(_frontMeta);
+    }
+    if (data.containsKey('back')) {
+      context.handle(
+          _backMeta, back.isAcceptableOrUnknown(data['back']!, _backMeta));
+    } else if (isInserting) {
+      context.missing(_backMeta);
+    }
+    if (data.containsKey('box')) {
+      context.handle(
+          _boxMeta, box.isAcceptableOrUnknown(data['box']!, _boxMeta));
+    }
+    if (data.containsKey('due')) {
+      context.handle(
+          _dueMeta, due.isAcceptableOrUnknown(data['due']!, _dueMeta));
+    } else if (isInserting) {
+      context.missing(_dueMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StudyCard map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StudyCard(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      deckId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}deck_id'])!,
+      front: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}front'])!,
+      back: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}back'])!,
+      box: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}box'])!,
+      due: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}due'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $StudyCardsTable createAlias(String alias) {
+    return $StudyCardsTable(attachedDatabase, alias);
+  }
+}
+
+class StudyCard extends DataClass implements Insertable<StudyCard> {
+  final String id;
+  final String deckId;
+  final String front;
+  final String back;
+
+  /// Leitner box, 1 (new or forgotten) to 5 (well known).
+  final int box;
+
+  /// When the card is next due for review.
+  final DateTime due;
+  final DateTime createdAt;
+  const StudyCard(
+      {required this.id,
+      required this.deckId,
+      required this.front,
+      required this.back,
+      required this.box,
+      required this.due,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['deck_id'] = Variable<String>(deckId);
+    map['front'] = Variable<String>(front);
+    map['back'] = Variable<String>(back);
+    map['box'] = Variable<int>(box);
+    map['due'] = Variable<DateTime>(due);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  StudyCardsCompanion toCompanion(bool nullToAbsent) {
+    return StudyCardsCompanion(
+      id: Value(id),
+      deckId: Value(deckId),
+      front: Value(front),
+      back: Value(back),
+      box: Value(box),
+      due: Value(due),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory StudyCard.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StudyCard(
+      id: serializer.fromJson<String>(json['id']),
+      deckId: serializer.fromJson<String>(json['deckId']),
+      front: serializer.fromJson<String>(json['front']),
+      back: serializer.fromJson<String>(json['back']),
+      box: serializer.fromJson<int>(json['box']),
+      due: serializer.fromJson<DateTime>(json['due']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'deckId': serializer.toJson<String>(deckId),
+      'front': serializer.toJson<String>(front),
+      'back': serializer.toJson<String>(back),
+      'box': serializer.toJson<int>(box),
+      'due': serializer.toJson<DateTime>(due),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  StudyCard copyWith(
+          {String? id,
+          String? deckId,
+          String? front,
+          String? back,
+          int? box,
+          DateTime? due,
+          DateTime? createdAt}) =>
+      StudyCard(
+        id: id ?? this.id,
+        deckId: deckId ?? this.deckId,
+        front: front ?? this.front,
+        back: back ?? this.back,
+        box: box ?? this.box,
+        due: due ?? this.due,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  StudyCard copyWithCompanion(StudyCardsCompanion data) {
+    return StudyCard(
+      id: data.id.present ? data.id.value : this.id,
+      deckId: data.deckId.present ? data.deckId.value : this.deckId,
+      front: data.front.present ? data.front.value : this.front,
+      back: data.back.present ? data.back.value : this.back,
+      box: data.box.present ? data.box.value : this.box,
+      due: data.due.present ? data.due.value : this.due,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudyCard(')
+          ..write('id: $id, ')
+          ..write('deckId: $deckId, ')
+          ..write('front: $front, ')
+          ..write('back: $back, ')
+          ..write('box: $box, ')
+          ..write('due: $due, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, deckId, front, back, box, due, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StudyCard &&
+          other.id == this.id &&
+          other.deckId == this.deckId &&
+          other.front == this.front &&
+          other.back == this.back &&
+          other.box == this.box &&
+          other.due == this.due &&
+          other.createdAt == this.createdAt);
+}
+
+class StudyCardsCompanion extends UpdateCompanion<StudyCard> {
+  final Value<String> id;
+  final Value<String> deckId;
+  final Value<String> front;
+  final Value<String> back;
+  final Value<int> box;
+  final Value<DateTime> due;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const StudyCardsCompanion({
+    this.id = const Value.absent(),
+    this.deckId = const Value.absent(),
+    this.front = const Value.absent(),
+    this.back = const Value.absent(),
+    this.box = const Value.absent(),
+    this.due = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StudyCardsCompanion.insert({
+    required String id,
+    required String deckId,
+    required String front,
+    required String back,
+    this.box = const Value.absent(),
+    required DateTime due,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        deckId = Value(deckId),
+        front = Value(front),
+        back = Value(back),
+        due = Value(due),
+        createdAt = Value(createdAt);
+  static Insertable<StudyCard> custom({
+    Expression<String>? id,
+    Expression<String>? deckId,
+    Expression<String>? front,
+    Expression<String>? back,
+    Expression<int>? box,
+    Expression<DateTime>? due,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (deckId != null) 'deck_id': deckId,
+      if (front != null) 'front': front,
+      if (back != null) 'back': back,
+      if (box != null) 'box': box,
+      if (due != null) 'due': due,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StudyCardsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? deckId,
+      Value<String>? front,
+      Value<String>? back,
+      Value<int>? box,
+      Value<DateTime>? due,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return StudyCardsCompanion(
+      id: id ?? this.id,
+      deckId: deckId ?? this.deckId,
+      front: front ?? this.front,
+      back: back ?? this.back,
+      box: box ?? this.box,
+      due: due ?? this.due,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (deckId.present) {
+      map['deck_id'] = Variable<String>(deckId.value);
+    }
+    if (front.present) {
+      map['front'] = Variable<String>(front.value);
+    }
+    if (back.present) {
+      map['back'] = Variable<String>(back.value);
+    }
+    if (box.present) {
+      map['box'] = Variable<int>(box.value);
+    }
+    if (due.present) {
+      map['due'] = Variable<DateTime>(due.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudyCardsCompanion(')
+          ..write('id: $id, ')
+          ..write('deckId: $deckId, ')
+          ..write('front: $front, ')
+          ..write('back: $back, ')
+          ..write('box: $box, ')
+          ..write('due: $due, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2013,6 +2625,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AuditEntriesTable auditEntries = $AuditEntriesTable(this);
   late final $MemoriesTable memories = $MemoriesTable(this);
   late final $PlannerItemsTable plannerItems = $PlannerItemsTable(this);
+  late final $StudyDecksTable studyDecks = $StudyDecksTable(this);
+  late final $StudyCardsTable studyCards = $StudyCardsTable(this);
   late final Index messagesByConversation = Index('messages_by_conversation',
       'CREATE INDEX messages_by_conversation ON messages (conversation_id, created_at)');
   @override
@@ -2025,6 +2639,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         auditEntries,
         memories,
         plannerItems,
+        studyDecks,
+        studyCards,
         messagesByConversation
       ];
   @override
@@ -2035,6 +2651,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('messages', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('study_decks',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('study_cards', kind: UpdateKind.delete),
             ],
           ),
         ],
@@ -3259,6 +3882,529 @@ typedef $$PlannerItemsTableProcessedTableManager = ProcessedTableManager<
     ),
     PlannerItem,
     PrefetchHooks Function()>;
+typedef $$StudyDecksTableCreateCompanionBuilder = StudyDecksCompanion Function({
+  required String id,
+  required String name,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$StudyDecksTableUpdateCompanionBuilder = StudyDecksCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$StudyDecksTableReferences
+    extends BaseReferences<_$AppDatabase, $StudyDecksTable, StudyDeck> {
+  $$StudyDecksTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$StudyCardsTable, List<StudyCard>>
+      _studyCardsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.studyCards,
+              aliasName: 'study_decks__id__study_cards__deck_id');
+
+  $$StudyCardsTableProcessedTableManager get studyCardsRefs {
+    final manager = $$StudyCardsTableTableManager($_db, $_db.studyCards)
+        .filter((f) => f.deckId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_studyCardsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$StudyDecksTableFilterComposer
+    extends Composer<_$AppDatabase, $StudyDecksTable> {
+  $$StudyDecksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> studyCardsRefs(
+      Expression<bool> Function($$StudyCardsTableFilterComposer f) f) {
+    final $$StudyCardsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.studyCards,
+        getReferencedColumn: (t) => t.deckId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$StudyCardsTableFilterComposer(
+              $db: $db,
+              $table: $db.studyCards,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$StudyDecksTableOrderingComposer
+    extends Composer<_$AppDatabase, $StudyDecksTable> {
+  $$StudyDecksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$StudyDecksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StudyDecksTable> {
+  $$StudyDecksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> studyCardsRefs<T extends Object>(
+      Expression<T> Function($$StudyCardsTableAnnotationComposer a) f) {
+    final $$StudyCardsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.studyCards,
+        getReferencedColumn: (t) => t.deckId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$StudyCardsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.studyCards,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$StudyDecksTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $StudyDecksTable,
+    StudyDeck,
+    $$StudyDecksTableFilterComposer,
+    $$StudyDecksTableOrderingComposer,
+    $$StudyDecksTableAnnotationComposer,
+    $$StudyDecksTableCreateCompanionBuilder,
+    $$StudyDecksTableUpdateCompanionBuilder,
+    (StudyDeck, $$StudyDecksTableReferences),
+    StudyDeck,
+    PrefetchHooks Function({bool studyCardsRefs})> {
+  $$StudyDecksTableTableManager(_$AppDatabase db, $StudyDecksTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StudyDecksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StudyDecksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StudyDecksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> name = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              StudyDecksCompanion(
+            id: id,
+            name: name,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String name,
+            required DateTime createdAt,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              StudyDecksCompanion.insert(
+            id: id,
+            name: name,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$StudyDecksTable, StudyDeck>(table),
+                    $$StudyDecksTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({studyCardsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (studyCardsRefs) db.studyCards],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (studyCardsRefs)
+                    await $_getPrefetchedDataByColumns<StudyDeck,
+                            $StudyDecksTable, StudyCard, $StudyCardsTable>(
+                        currentTable: table,
+                        referencedTable: $$StudyDecksTableReferences
+                            ._studyCardsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$StudyDecksTableReferences(db, table, p0)
+                                .studyCardsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'deck_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$StudyDecksTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $StudyDecksTable,
+    StudyDeck,
+    $$StudyDecksTableFilterComposer,
+    $$StudyDecksTableOrderingComposer,
+    $$StudyDecksTableAnnotationComposer,
+    $$StudyDecksTableCreateCompanionBuilder,
+    $$StudyDecksTableUpdateCompanionBuilder,
+    (StudyDeck, $$StudyDecksTableReferences),
+    StudyDeck,
+    PrefetchHooks Function({bool studyCardsRefs})>;
+typedef $$StudyCardsTableCreateCompanionBuilder = StudyCardsCompanion Function({
+  required String id,
+  required String deckId,
+  required String front,
+  required String back,
+  Value<int> box,
+  required DateTime due,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$StudyCardsTableUpdateCompanionBuilder = StudyCardsCompanion Function({
+  Value<String> id,
+  Value<String> deckId,
+  Value<String> front,
+  Value<String> back,
+  Value<int> box,
+  Value<DateTime> due,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$StudyCardsTableReferences
+    extends BaseReferences<_$AppDatabase, $StudyCardsTable, StudyCard> {
+  $$StudyCardsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $StudyDecksTable _deckIdTable(_$AppDatabase db) =>
+      db.studyDecks.createAlias('study_cards__deck_id__study_decks__id');
+
+  $$StudyDecksTableProcessedTableManager get deckId {
+    final $_column = $_itemColumn<String>('deck_id')!;
+
+    final manager = $$StudyDecksTableTableManager($_db, $_db.studyDecks)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_deckIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$StudyCardsTableFilterComposer
+    extends Composer<_$AppDatabase, $StudyCardsTable> {
+  $$StudyCardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get front => $composableBuilder(
+      column: $table.front, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get back => $composableBuilder(
+      column: $table.back, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get box => $composableBuilder(
+      column: $table.box, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get due => $composableBuilder(
+      column: $table.due, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$StudyDecksTableFilterComposer get deckId {
+    final $$StudyDecksTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.deckId,
+        referencedTable: $db.studyDecks,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$StudyDecksTableFilterComposer(
+              $db: $db,
+              $table: $db.studyDecks,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$StudyCardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $StudyCardsTable> {
+  $$StudyCardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get front => $composableBuilder(
+      column: $table.front, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get back => $composableBuilder(
+      column: $table.back, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get box => $composableBuilder(
+      column: $table.box, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get due => $composableBuilder(
+      column: $table.due, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$StudyDecksTableOrderingComposer get deckId {
+    final $$StudyDecksTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.deckId,
+        referencedTable: $db.studyDecks,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$StudyDecksTableOrderingComposer(
+              $db: $db,
+              $table: $db.studyDecks,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$StudyCardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StudyCardsTable> {
+  $$StudyCardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get front =>
+      $composableBuilder(column: $table.front, builder: (column) => column);
+
+  GeneratedColumn<String> get back =>
+      $composableBuilder(column: $table.back, builder: (column) => column);
+
+  GeneratedColumn<int> get box =>
+      $composableBuilder(column: $table.box, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get due =>
+      $composableBuilder(column: $table.due, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$StudyDecksTableAnnotationComposer get deckId {
+    final $$StudyDecksTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.deckId,
+        referencedTable: $db.studyDecks,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$StudyDecksTableAnnotationComposer(
+              $db: $db,
+              $table: $db.studyDecks,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$StudyCardsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $StudyCardsTable,
+    StudyCard,
+    $$StudyCardsTableFilterComposer,
+    $$StudyCardsTableOrderingComposer,
+    $$StudyCardsTableAnnotationComposer,
+    $$StudyCardsTableCreateCompanionBuilder,
+    $$StudyCardsTableUpdateCompanionBuilder,
+    (StudyCard, $$StudyCardsTableReferences),
+    StudyCard,
+    PrefetchHooks Function({bool deckId})> {
+  $$StudyCardsTableTableManager(_$AppDatabase db, $StudyCardsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StudyCardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StudyCardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StudyCardsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> deckId = const Value.absent(),
+            Value<String> front = const Value.absent(),
+            Value<String> back = const Value.absent(),
+            Value<int> box = const Value.absent(),
+            Value<DateTime> due = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              StudyCardsCompanion(
+            id: id,
+            deckId: deckId,
+            front: front,
+            back: back,
+            box: box,
+            due: due,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String deckId,
+            required String front,
+            required String back,
+            Value<int> box = const Value.absent(),
+            required DateTime due,
+            required DateTime createdAt,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              StudyCardsCompanion.insert(
+            id: id,
+            deckId: deckId,
+            front: front,
+            back: back,
+            box: box,
+            due: due,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$StudyCardsTable, StudyCard>(table),
+                    $$StudyCardsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({deckId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (deckId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.deckId,
+                    referencedTable:
+                        $$StudyCardsTableReferences._deckIdTable(db),
+                    referencedColumn:
+                        $$StudyCardsTableReferences._deckIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$StudyCardsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $StudyCardsTable,
+    StudyCard,
+    $$StudyCardsTableFilterComposer,
+    $$StudyCardsTableOrderingComposer,
+    $$StudyCardsTableAnnotationComposer,
+    $$StudyCardsTableCreateCompanionBuilder,
+    $$StudyCardsTableUpdateCompanionBuilder,
+    (StudyCard, $$StudyCardsTableReferences),
+    StudyCard,
+    PrefetchHooks Function({bool deckId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3273,4 +4419,8 @@ class $AppDatabaseManager {
       $$MemoriesTableTableManager(_db, _db.memories);
   $$PlannerItemsTableTableManager get plannerItems =>
       $$PlannerItemsTableTableManager(_db, _db.plannerItems);
+  $$StudyDecksTableTableManager get studyDecks =>
+      $$StudyDecksTableTableManager(_db, _db.studyDecks);
+  $$StudyCardsTableTableManager get studyCards =>
+      $$StudyCardsTableTableManager(_db, _db.studyCards);
 }

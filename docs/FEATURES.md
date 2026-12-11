@@ -25,8 +25,8 @@
 | Voice input (Hindi, English), read answers aloud, voice settings | Days 31–35 | Built (CI passed, awaiting phone check) |
 | Voice mode (hands-free talk loop) | Days 36–40 | Built (CI passed, awaiting phone check) |
 | Memory: remember and forget in chat (English, Hinglish, Hindi), suggested facts, Memory screen, used in every answer | Days 41–60 | Built (CI passed, awaiting phone check) |
-| Planner: tasks, reminders, alarms, repeats, calendar; "remind me…" and "alarm lagao" in chat | Days 61–80 | Built (CI pending) |
-| Study tools: focus timer, flashcards, quiz | Days 81–90 | Planned |
+| Planner: tasks, reminders, alarms, repeats, calendar; "remind me…" and "alarm lagao" in chat | Days 61–80 | Built (CI passed, awaiting phone check) |
+| Study tools: focus timer, flashcards with spaced review, AI and offline quizzes | Days 81–90 | Built (CI pending) |
 | Files, documents, research, news | Month 4 | Planned |
 | AI agent, phone integrations | Month 5 | Planned |
 | Personalisation, goals, automation, security | Month 6 | Planned |

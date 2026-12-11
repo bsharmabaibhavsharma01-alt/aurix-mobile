@@ -97,14 +97,51 @@ class PlannerItems extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Flashcard decks (Days 81–90).
+class StudyDecks extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Flashcards, reviewed with a simple Leitner schedule.
+class StudyCards extends Table {
+  TextColumn get id => text()();
+  TextColumn get deckId =>
+      text().references(StudyDecks, #id, onDelete: KeyAction.cascade)();
+  TextColumn get front => text()();
+  TextColumn get back => text()();
+
+  /// Leitner box, 1 (new or forgotten) to 5 (well known).
+  IntColumn get box => integer().withDefault(const Constant(1))();
+
+  /// When the card is next due for review.
+  DateTimeColumn get due => dateTime()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
-  tables: [Conversations, Messages, AuditEntries, Memories, PlannerItems],
+  tables: [
+    Conversations,
+    Messages,
+    AuditEntries,
+    Memories,
+    PlannerItems,
+    StudyDecks,
+    StudyCards,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -112,6 +149,10 @@ class AppDatabase extends _$AppDatabase {
           if (from < 2) await m.createTable(auditEntries);
           if (from < 3) await m.createTable(memories);
           if (from < 4) await m.createTable(plannerItems);
+          if (from < 5) {
+            await m.createTable(studyDecks);
+            await m.createTable(studyCards);
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

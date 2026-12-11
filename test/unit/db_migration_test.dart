@@ -4,6 +4,7 @@ import 'package:aurix/core/db/app_database.dart';
 import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
+import 'package:aurix/core/study/flashcards.dart';
 import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -78,5 +79,46 @@ void main() {
     expect((await store.all()).single.done, isTrue);
     await store.remove('p1');
     expect(await store.all(), isEmpty);
+  });
+
+  test(
+      'A version 4 database gets flashcards; deleting a deck deletes its cards',
+      () async {
+    final dir = await Directory.systemTemp.createTemp('aurix-db');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/aurix.db');
+    var db = AppDatabase(NativeDatabase(file));
+    await db.customStatement('DROP TABLE study_cards');
+    await db.customStatement('DROP TABLE study_decks');
+    await db.customStatement('PRAGMA user_version = 4');
+    await db.close();
+
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    final store = DriftFlashcardStore(db);
+    final t = DateTime(2026, 12, 11);
+    await store.putDeck(Deck(id: 'd1', name: 'Physics', createdAt: t));
+    await store.putCard(
+      Flashcard(
+        id: 'c1',
+        deckId: 'd1',
+        front: 'Unit of force',
+        back: 'Newton',
+        due: t,
+        createdAt: t,
+      ),
+    );
+    final card = (await store.cards()).single;
+    await store.putCard(card.copyWith(box: 3));
+    expect((await store.cards()).single.box, 3);
+    expect((await store.decks()).single.name, 'Physics');
+    await store.removeDeck('d1');
+    expect(await store.decks(), isEmpty);
+    expect(await store.cards(), isEmpty);
+    await store.putDeck(Deck(id: 'd2', name: 'X', createdAt: t));
+    await store.putCard(Flashcard(
+        id: 'c2', deckId: 'd2', front: 'a', back: 'b', due: t, createdAt: t));
+    await store.removeCard('c2');
+    expect(await store.cards(), isEmpty);
   });
 }

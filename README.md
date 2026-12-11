@@ -5,7 +5,7 @@ Black background, deep purple and neon cyan accents.
 
 Blueprint (architecture, stack, roadmap): https://claude.ai/artifact/6NzVowKhZzrPHnrWRbgWW9
 
-## What works (Month 1, Day 30)
+## What works (MVP, Day 90)
 
 - Welcome, name and language (English, हिन्दी, Hinglish), Hindi font.
 - Chat with streamed answers, Markdown, stop, retry, copy, edit, history.
@@ -14,6 +14,12 @@ Blueprint (architecture, stack, roadmap): https://claude.ai/artifact/6NzVowKhZzr
 - Encrypted chat history (SQLite3 Multiple Ciphers), search, pin, rename.
 - AURIX personality, reply length and language, emojis, "About you".
 - Safety: Safe / Ask first / Blocked per action, emergency stop, audit log.
+- Voice: speak in Hindi or English, answers read aloud, hands-free Talk mode.
+- Memory: "remember that…", "yaad rakho…", "… bhool jao"; Memory screen.
+- Planner: tasks, reminders and alarms (with repeats) that ring as phone
+  notifications; calendar; "remind me…", "yaad dilana", "alarm lagao" in chat.
+- Study: focus timer, flashcard decks with spaced review (by hand, from notes
+  or with AI), quizzes from a deck (offline) or any topic (AI).
 
 Feature status lives in `docs/FEATURES.md`; day-by-day notes in
 `docs/DEVLOG.md`. Nothing counts as done until it is checked on a phone.

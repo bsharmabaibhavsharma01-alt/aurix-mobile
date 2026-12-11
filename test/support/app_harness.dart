@@ -7,6 +7,7 @@ import 'package:aurix/core/settings/settings_controller.dart';
 import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
+import 'package:aurix/core/study/flashcards.dart';
 import 'package:aurix/core/voice/voice.dart';
 import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,7 @@ Future<List<Override>> testOverrides({
   MemoryStore? memories,
   PlannerStore? planner,
   ReminderScheduler? reminders,
+  FlashcardStore? flashcards,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -45,6 +47,9 @@ Future<List<Override>> testOverrides({
     auditLogProvider.overrideWithValue(audit ?? MemoryAuditLog()),
     memoryStoreProvider.overrideWithValue(memories ?? InMemoryMemoryStore()),
     plannerStoreProvider.overrideWithValue(planner ?? InMemoryPlannerStore()),
+    flashcardStoreProvider.overrideWithValue(
+      flashcards ?? InMemoryFlashcardStore(),
+    ),
     reminderSchedulerProvider.overrideWithValue(
       reminders ?? FakeReminderScheduler(),
     ),
@@ -65,6 +70,7 @@ Future<void> pumpScreen(
   MemoryStore? memories,
   PlannerStore? planner,
   ReminderScheduler? reminders,
+  FlashcardStore? flashcards,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -79,6 +85,7 @@ Future<void> pumpScreen(
       memories: memories,
       planner: planner,
       reminders: reminders,
+      flashcards: flashcards,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -108,6 +115,7 @@ Future<void> pumpAurixApp(
   MemoryStore? memories,
   PlannerStore? planner,
   ReminderScheduler? reminders,
+  FlashcardStore? flashcards,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -121,6 +129,7 @@ Future<void> pumpAurixApp(
       memories: memories,
       planner: planner,
       reminders: reminders,
+      flashcards: flashcards,
       mic: mic,
       speaker: speaker,
       extra: extra,

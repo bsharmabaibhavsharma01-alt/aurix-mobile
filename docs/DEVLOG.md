@@ -2,6 +2,25 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 81–90 — 2026-12-11 (Month 3 finish: study tools, MVP)
+
+Built:
+- Study tab (it was a "coming soon" page) with three tools.
+- Focus timer (Pomodoro): 15, 25, 45 or 60 minutes of focus and a 5, 10 or 15 minute break; start, pause, resume, skip, reset. Rings when time is up even if AURIX is closed, and counts today's sessions and minutes.
+- Flashcards: decks for each chapter; add cards by hand, from pasted notes ("Term - meaning", "Term: meaning", "Q: … A: …"), or let AI make them from a topic or a paragraph. Review one card at a time; "I knew it" moves a card to a later review (1, 3, 7, 14 days), "Again" brings it back today (Leitner spaced repetition).
+- Quizzes: "Quiz me" on any deck works offline (the other cards' answers become the wrong options). On the Study tab, type any topic for a 5 or 10 question AI quiz (easy, medium, hard) with explanations; it needs a free Gemini or Groq key and says so if there is none.
+- Deleting a deck asks first (Safety → Delete).
+- Stored in the encrypted database (version 5, with a tested upgrade).
+- Home no longer lists study as "coming soon"; README lists what works at the MVP.
+
+MVP (Day 90): chat with Gemini and Groq, voice, memory, planner with reminders and alarms, study tools, safety controls, all encrypted on the phone and built for Android 9 and newer.
+
+Status: waiting for CI.
+
+Phone check: make a deck "Physics", paste two lines like "Unit of force - Newton", review them, then start a 25 minute focus session and leave the app; it should ring at the end.
+
+Month 3 summary (Days 61–90): planner, reminders, alarms, calendar, focus timer, flashcards and quizzes.
+
 ## Days 61–80 — 2026-12-11 (Month 3: planner, reminders, alarms, calendar)
 
 Built:
@@ -15,7 +34,7 @@ Built:
 - Android: notification, exact alarm and restart permissions; library desugaring for older Android versions (Android 9 included). iPhone: reminders show while the app is open.
 - Tests: the time reader in English, Hinglish and Hindi, the planner rules, ringing and cancelling, the screens, chat commands, and the database upgrade.
 
-Status: waiting for CI.
+Status: Built. CI build 20 published AURIX-0.1.20.apk (192 tests, coverage 92.2%). Not yet verified on a phone.
 
 Phone check (needs a phone; cannot be tested on GitHub): allow notifications when asked, say "remind me in 2 minutes to drink water", lock the phone and wait. Then set an alarm 2 minutes ahead and check it rings with the alarm sound. On OPPO phones, AURIX may need "Allow auto-start" and no battery limits in the phone settings for reminders after a restart.
 

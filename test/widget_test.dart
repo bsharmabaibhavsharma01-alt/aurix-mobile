@@ -52,13 +52,14 @@ void main() {
     await pumpScreen(tester, const HomeScreen());
     await tester.pump(const Duration(milliseconds: 200));
 
-    final tile = find.text('Study assistant');
+    final tile = find.text('Files and documents');
     await tester.scrollUntilVisible(tile, 150);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Study assistant arrives in Month 3.'), findsOneWidget);
+    expect(
+        find.text('Files and documents arrives in Month 4.'), findsOneWidget);
   });
 
   testWidgets('Pull down on Home refreshes it', (tester) async {
