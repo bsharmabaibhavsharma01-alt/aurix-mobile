@@ -11,6 +11,8 @@ import '../../core/widgets/aurix_button.dart';
 import '../../core/widgets/aurix_card.dart';
 import '../../core/widgets/aurix_section_header.dart';
 import '../../core/widgets/aurix_text_field.dart';
+import '../chat/chat_controller.dart';
+import '../chat/chat_repository.dart';
 import 'api_key_card.dart';
 import 'language_picker.dart';
 
@@ -88,10 +90,46 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     setState(() => _nameChanged = false);
   }
 
+  Future<void> _deleteAllChats() async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AurixColors.surfaceHigh,
+        title: const Text('Delete all chats?'),
+        content: const Text(
+          'Every saved conversation is deleted from this phone. This cannot '
+          'be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            key: const Key('confirm-delete-chats'),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text(
+              'Delete all',
+              style: TextStyle(color: AurixColors.danger),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    await ref.read(chatRepositoryProvider).deleteAll();
+    ref.read(chatProvider.notifier).forget(null);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(const SnackBar(content: Text('All chats deleted.')));
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final settings = ref.watch(settingsProvider);
+    final chats = ref.watch(conversationsProvider).value ?? const [];
     final bottom = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
@@ -169,6 +207,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   canTest: true,
                 ),
                 const SizedBox(height: AurixSpacing.xxl),
+                const AurixSectionHeader(
+                  title: 'Chat history',
+                  subtitle: 'Saved only on this phone, encrypted.',
+                ),
+                const SizedBox(height: AurixSpacing.md),
+                AurixCard(
+                  child: Row(
+                    children: [
+                      const Icon(Icons.history, color: AurixColors.cyan),
+                      const SizedBox(width: AurixSpacing.md),
+                      Expanded(
+                        child: Text(
+                          chats.length == 1
+                              ? '1 saved chat'
+                              : '${chats.length} saved chats',
+                          key: const Key('settings-chat-count'),
+                          style: textTheme.titleSmall,
+                        ),
+                      ),
+                      AurixButton(
+                        key: const Key('settings-delete-chats'),
+                        label: 'Delete all',
+                        icon: Icons.delete_outline,
+                        variant: AurixButtonVariant.ghost,
+                        onPressed: chats.isEmpty ? null : _deleteAllChats,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AurixSpacing.xxl),
                 const AurixSectionHeader(title: 'Privacy'),
                 const SizedBox(height: AurixSpacing.md),
                 AurixCard(
@@ -184,6 +252,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         icon: Icons.phonelink_lock_outlined,
                         text: 'Keys never leave this phone except to reach '
                             'the service they belong to.',
+                      ),
+                      _PrivacyLine(
+                        icon: Icons.enhanced_encryption_outlined,
+                        text: 'Chats are stored in an encrypted database '
+                            '(256-bit key kept in the phone\'s secure '
+                            'storage). Another app or a copied file cannot '
+                            'read them.',
                       ),
                       _PrivacyLine(
                         icon: Icons.money_off_outlined,

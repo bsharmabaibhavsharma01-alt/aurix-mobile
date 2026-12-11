@@ -145,7 +145,8 @@ void main() {
     expect(copied, 'Copy me');
   });
 
-  testWidgets('New chat clears the conversation after asking', (tester) async {
+  testWidgets('New chat starts fresh; the old one stays in history',
+      (tester) async {
     final gateway = await _openChat(tester);
     await tester.tap(find.byKey(const Key('suggestion-2')));
     await tester.pump();
@@ -154,9 +155,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('chat-new')));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.byKey(const Key('confirm-new-chat')));
-    await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const Key('chat-empty')), findsOneWidget);
+    expect(find.textContaining('saved in History'), findsOneWidget);
   });
 
   testWidgets('The demo answer arrives on the Chat tab of the full app',

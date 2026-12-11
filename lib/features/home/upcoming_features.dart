@@ -18,11 +18,6 @@ class UpcomingFeature {
 /// Order follows the roadmap.
 const List<UpcomingFeature> upcomingFeatures = [
   UpcomingFeature(
-    title: 'Saved chat history',
-    arrives: 'Days 16–18',
-    icon: Icons.history,
-  ),
-  UpcomingFeature(
     title: 'AURIX personality',
     arrives: 'Days 19–20',
     icon: Icons.face_retouching_natural,

@@ -73,29 +73,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       ..showSnackBar(SnackBar(content: Text(text)));
   }
 
-  Future<void> _newChat() async {
+  void _newChat() {
     final chat = ref.read(chatProvider);
     if (chat.isEmpty) return;
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AurixColors.surfaceHigh,
-        title: const Text('Start a new chat?'),
-        content: const Text('This conversation will be cleared.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            key: const Key('confirm-new-chat'),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('New chat'),
-          ),
-        ],
-      ),
-    );
-    if (yes == true) ref.read(chatProvider.notifier).clear();
+    HapticFeedback.selectionClick();
+    ref.read(chatProvider.notifier).newChat();
+    _input.clear();
+    _snack('New chat. The last one is saved in History.');
   }
 
   Future<void> _showActions(ChatMessage message, bool isLastAnswer) async {
@@ -325,18 +309,18 @@ class _ChatHeader extends StatelessWidget {
             ),
           ),
           IconButton(
+            key: const Key('chat-history'),
+            tooltip: 'Chat history',
+            onPressed: () => context.push(AurixRoutes.chats),
+            icon: const Icon(Icons.history),
+            color: AurixColors.textSecondary,
+          ),
+          IconButton(
             key: const Key('chat-new'),
             tooltip: 'New chat',
             onPressed: canClear ? onNewChat : null,
             icon: const Icon(Icons.add_comment_outlined),
             color: AurixColors.cyan,
-          ),
-          IconButton(
-            key: const Key('chat-settings'),
-            tooltip: 'AI settings',
-            onPressed: () => context.push(AurixRoutes.settings),
-            icon: const Icon(Icons.tune),
-            color: AurixColors.textSecondary,
           ),
         ],
       ),

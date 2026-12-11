@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/chat/chat_screen.dart';
+import '../features/chat/conversations_screen.dart';
 import '../features/design_system/design_system_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/more/more_screen.dart';
@@ -26,6 +27,7 @@ abstract final class AurixRoutes {
   static const String design = '/design';
   static const String settings = '/settings';
   static const String welcome = '/welcome';
+  static const String chats = '/chats';
 }
 
 /// How long the animated splash stays. Tests override it with a short time.
@@ -144,6 +146,11 @@ GoRouter buildRouter({
         path: AurixRoutes.design,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const DesignSystemScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.chats,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const ConversationsScreen(),
       ),
       GoRoute(
         path: AurixRoutes.settings,

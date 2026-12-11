@@ -7,13 +7,17 @@ import '../../core/ai/ai_gateway.dart';
 import '../../core/ai/ai_types.dart';
 import '../../core/settings/settings_controller.dart';
 import 'chat_message.dart';
+import 'chat_repository.dart';
 
 /// Current time; tests replace it with a fixed clock.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 @immutable
 class ChatState {
-  const ChatState({this.messages = const []});
+  const ChatState({this.conversationId, this.messages = const []});
+
+  /// The saved conversation shown; null for a new chat not yet saved.
+  final String? conversationId;
 
   /// Oldest first.
   final List<ChatMessage> messages;
@@ -34,6 +38,23 @@ final chatProvider =
 class ChatController extends Notifier<ChatState> {
   StreamSubscription<AiEvent>? _reply;
   int _counter = 0;
+
+  /// Saves run one after another, in order.
+  Future<void> _saving = Future.value();
+
+  ChatRepository get _repo => ref.read(chatRepositoryProvider);
+
+  void _queue(Future<void> Function() save) {
+    _saving = _saving.then((_) => save()).catchError((Object e) {
+      debugPrint('Chat save failed: $e');
+    });
+  }
+
+  /// Waits for pending saves (tests, and before opening another chat).
+  Future<void> flush() => _saving;
+
+  ChatState _with(List<ChatMessage> messages) =>
+      ChatState(conversationId: state.conversationId, messages: messages);
 
   @override
   ChatState build() {
@@ -76,7 +97,17 @@ class ChatController extends Notifier<ChatState> {
       text: limited,
       createdAt: _now(),
     );
-    state = ChatState(messages: [...state.messages, user]);
+    var id = state.conversationId;
+    if (id == null) {
+      id = 'c-${_newId()}';
+      final newId = id;
+      final title = titleFrom(limited);
+      final at = user.createdAt;
+      _queue(() => _repo.createConversation(newId, title, at));
+    }
+    final conversation = id;
+    state = ChatState(conversationId: id, messages: [...state.messages, user]);
+    _queue(() => _repo.saveMessage(conversation, user));
     _startReply();
   }
 
@@ -98,7 +129,7 @@ class ChatController extends Notifier<ChatState> {
       createdAt: _now(),
       state: MessageState.streaming,
     );
-    state = ChatState(messages: [...state.messages, answer]);
+    state = _with([...state.messages, answer]);
 
     final request = AiRequest(system: systemPrompt(), turns: turns);
     final buffer = StringBuffer();
@@ -132,6 +163,7 @@ class ChatController extends Notifier<ChatState> {
           ),
         );
         _reply = null;
+        _saveAnswer(answer.id);
       },
       onDone: () {
         _update(
@@ -144,17 +176,26 @@ class ChatController extends Notifier<ChatState> {
               : m,
         );
         _reply = null;
+        _saveAnswer(answer.id);
       },
       cancelOnError: true,
     );
   }
 
   void _update(String id, ChatMessage Function(ChatMessage) change) {
-    state = ChatState(
-      messages: [
-        for (final m in state.messages) m.id == id ? change(m) : m,
-      ],
-    );
+    state = _with([
+      for (final m in state.messages) m.id == id ? change(m) : m,
+    ]);
+  }
+
+  /// Saves a finished, stopped or failed answer (empty ones are skipped).
+  void _saveAnswer(String id) {
+    final conversation = state.conversationId;
+    final message = state.messages.where((m) => m.id == id).firstOrNull;
+    if (conversation == null || message == null) return;
+    if (message.isStreaming) return;
+    if (message.text.isEmpty && message.state != MessageState.failed) return;
+    _queue(() => _repo.saveMessage(conversation, message));
   }
 
   /// Stops the answer being written; keeps what is there.
@@ -167,6 +208,7 @@ class ChatController extends Notifier<ChatState> {
         last.id,
         (m) => m.copyWith(text: m.text.trimRight(), state: MessageState.stopped),
       );
+      _saveAnswer(last.id);
     }
   }
 
@@ -174,22 +216,39 @@ class ChatController extends Notifier<ChatState> {
   void retry() {
     if (state.isReplying || state.messages.isEmpty) return;
     final messages = [...state.messages];
-    if (!messages.last.isUser) messages.removeLast();
+    if (!messages.last.isUser) {
+      final removed = messages.removeLast();
+      _queue(() => _repo.deleteMessage(removed.id));
+    }
     if (messages.isEmpty || !messages.last.isUser) return;
-    state = ChatState(messages: messages);
+    state = _with(messages);
     _startReply();
   }
 
   void delete(String id) {
     if (state.isReplying && state.messages.last.id == id) stop();
-    state = ChatState(
-      messages: state.messages.where((m) => m.id != id).toList(),
-    );
+    state = _with(state.messages.where((m) => m.id != id).toList());
+    _queue(() => _repo.deleteMessage(id));
   }
 
-  /// Starts a fresh conversation.
-  void clear() {
+  /// Starts a fresh conversation. The old one stays in the history.
+  void newChat() {
     stop();
     state = const ChatState();
+  }
+
+  /// Opens a saved conversation from the history.
+  Future<void> open(String conversationId) async {
+    stop();
+    await flush();
+    final messages = await _repo.messages(conversationId);
+    state = ChatState(conversationId: conversationId, messages: messages);
+  }
+
+  /// Called when conversations are deleted from the history.
+  void forget(String? conversationId) {
+    if (conversationId == null || state.conversationId == conversationId) {
+      newChat();
+    }
   }
 }

@@ -8,7 +8,10 @@ import 'package:aurix/features/design_system/design_system_screen.dart';
 import 'package:aurix/core/ai/ai_gateway.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/features/chat/chat_controller.dart';
+import 'package:aurix/features/chat/chat_message.dart';
+import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:aurix/features/chat/chat_screen.dart';
+import 'package:aurix/features/chat/conversations_screen.dart';
 import 'package:aurix/features/home/home_screen.dart';
 import 'package:aurix/features/settings/settings_screen.dart';
 import 'package:aurix/features/splash/splash_screen.dart';
@@ -239,6 +242,47 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('screens/chat_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Chat history on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      final repo = MemoryChatRepository();
+      await tester.runAsync(() async {
+        final base = DateTime(2026, 12, 11, 18);
+        const chats = [
+          ('Preboard study plan', 'Start with Geography: Climate and Soil…'),
+          ('Explain GST in simple words', 'GST is one tax on goods and services…'),
+          ('YouTube Shorts ideas', '1. Phone shortcut you did not know…'),
+        ];
+        for (var i = 0; i < chats.length; i++) {
+          final at = base.subtract(Duration(hours: i * 20));
+          await repo.createConversation('c$i', chats[i].$1, at);
+          await repo.saveMessage(
+            'c$i',
+            ChatMessage(
+              id: 'm$i',
+              author: ChatAuthor.aurix,
+              text: chats[i].$2,
+              createdAt: at,
+            ),
+          );
+        }
+        await repo.setPinned('c2', true);
+      });
+      await pumpScreen(
+        tester,
+        const ConversationsScreen(),
+        chats: repo,
+        extra: [
+          clockProvider.overrideWithValue(() => DateTime(2026, 12, 11, 20)),
+        ],
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/history_${device.name}.png'),
       );
     });
   }

@@ -4,6 +4,7 @@ import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
 import 'package:aurix/features/chat/chat_controller.dart';
 import 'package:aurix/features/chat/chat_message.dart';
+import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:aurix/features/chat/widgets/markdown_lite.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,13 +13,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_ai.dart';
 
-Future<ProviderContainer> _container(FakeGateway gateway) async {
+Future<ProviderContainer> _container(
+  FakeGateway gateway, {
+  ChatRepository? repo,
+}) async {
   SharedPreferences.setMockInitialValues({'settings.name': 'Baibhav Sharma'});
   final prefs = await SharedPreferences.getInstance();
   final c = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       secretStoreProvider.overrideWithValue(MemorySecretStore()),
+      chatRepositoryProvider.overrideWithValue(repo ?? MemoryChatRepository()),
       aiGatewayProvider.overrideWithValue(gateway),
       clockProvider.overrideWithValue(() => DateTime(2026, 12, 11, 10)),
     ],
@@ -169,7 +174,7 @@ void main() {
       final first = c.read(chatProvider).messages.first;
       chat.delete(first.id);
       expect(c.read(chatProvider).messages, hasLength(1));
-      chat.clear();
+      chat.newChat();
       expect(c.read(chatProvider).isEmpty, isTrue);
     });
 

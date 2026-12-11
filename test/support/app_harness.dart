@@ -3,6 +3,7 @@ import 'package:aurix/app/router.dart';
 import 'package:aurix/app/theme/aurix_theme.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
+import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +19,7 @@ const Map<String, Object> onboardedPrefs = {'settings.onboarded': true};
 Future<List<Override>> testOverrides({
   Map<String, Object> prefs = onboardedPrefs,
   SecretStore? secrets,
+  ChatRepository? chats,
   List<Override> extra = const [],
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -25,6 +27,7 @@ Future<List<Override>> testOverrides({
   return [
     sharedPreferencesProvider.overrideWithValue(instance),
     secretStoreProvider.overrideWithValue(secrets ?? MemorySecretStore()),
+    chatRepositoryProvider.overrideWithValue(chats ?? MemoryChatRepository()),
     ...extra,
   ];
 }
@@ -35,11 +38,17 @@ Future<void> pumpScreen(
   Widget screen, {
   Map<String, Object> prefs = onboardedPrefs,
   SecretStore? secrets,
+  ChatRepository? chats,
   List<Override> extra = const [],
   TransitionBuilder? builder,
 }) async {
   final overrides = await tester.runAsync(
-    () => testOverrides(prefs: prefs, secrets: secrets, extra: extra),
+    () => testOverrides(
+      prefs: prefs,
+      secrets: secrets,
+      chats: chats,
+      extra: extra,
+    ),
   );
   await tester.pumpWidget(
     ProviderScope(
@@ -60,10 +69,16 @@ Future<void> pumpAurixApp(
   WidgetTester tester, {
   Map<String, Object> prefs = onboardedPrefs,
   SecretStore? secrets,
+  ChatRepository? chats,
   List<Override> extra = const [],
 }) async {
   final overrides = await tester.runAsync(
-    () => testOverrides(prefs: prefs, secrets: secrets, extra: extra),
+    () => testOverrides(
+      prefs: prefs,
+      secrets: secrets,
+      chats: chats,
+      extra: extra,
+    ),
   );
   await tester.pumpWidget(
     ProviderScope(

@@ -14,9 +14,9 @@
 | Home dashboard | Days 4–5 | Built (CI passed, awaiting phone check) |
 | Settings: name, language, API keys, Hindi font, welcome | Days 6–7 | Built (CI passed, awaiting phone check) |
 | Chat screen (bubbles, streaming, Markdown, stop, retry, copy) | Days 8–10 | Built (CI passed, awaiting phone check) |
-| AI gateway: Gemini, streamed, auto model switch, key test | Days 11–13 | Built (CI pending) |
-| Groq backup, offline brain (time, date, sums), AI status on Home | Days 14–15 | Built (CI pending) |
-| Encrypted chat history | Days 16–18 | Planned |
+| AI gateway: Gemini, streamed, auto model switch, key test | Days 11–13 | Built (CI passed, awaiting phone check) |
+| Groq backup, offline brain (time, date, sums), AI status on Home | Days 14–15 | Built (CI passed, awaiting phone check) |
+| Encrypted chat history (search, pin, rename, delete, continue) | Days 16–18 | Built (CI pending) |
 | Personality and reply language | Days 19–20 | Planned |
 | Safety gate v1 | Days 21–22 | Planned |
 | Voice, memory | Month 2 | Planned |

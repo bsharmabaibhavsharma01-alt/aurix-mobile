@@ -2,6 +2,27 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 16–18 — 2026-12-11
+
+Built:
+- Encrypted chat history: every chat is saved on the phone in a Drift (SQLite) database encrypted with SQLite3 Multiple Ciphers (PRAGMA key). The 256-bit key is made once at random and kept in flutter_secure_storage (Android Keystore / iPhone Keychain). If the encryption library ever failed to load, AURIX refuses to open the file rather than saving chats in plain text.
+- Chats get a title from the first question. Your questions save at once; AURIX's answers save when finished, stopped or failed (half-written answers are not saved).
+- Chat history screen (clock icon in the chat header): newest first, pinned chats on top, preview of the last message and "9:05 AM / Yesterday / 2 Nov" times. Search across titles and message text. Long press: Pin, Rename, Delete.
+- Tap a saved chat to continue it: its earlier messages go to the AI again, so AURIX remembers that conversation.
+- New chat no longer deletes anything: the old chat stays in History.
+- Settings → Chat history: number of saved chats and Delete all (asks first).
+- Note: the plan said SQLCipher. The sqlcipher_flutter_libs package is now end-of-life, and package:sqlite3 3.x bundles SQLite3 Multiple Ciphers instead: same idea (whole-file AES/ChaCha20 encryption), no OpenSSL, smaller.
+
+Tests: encryption (the raw file does not contain the text; a wrong key cannot open it; the right key can), save and read back, list order and pinning, search (with % as plain text), rename and delete, the chat saving to history, reopening, retry and stop, history screen, Settings delete all. 110 tests and 44 screenshots in total.
+
+Status: waiting for CI.
+
+Phone check for Days 16–18:
+1. Ask two questions, tap New chat, ask another. Tap the clock icon: both chats are there.
+2. Close AURIX fully (swipe it away) and reopen: History still has them. Tap one: the messages come back.
+3. Long press a chat → Pin: it moves to the top. Search a word from an answer: the chat appears.
+4. Settings → Chat history → Delete all: the list is empty.
+
 ## Days 14–15 — 2026-12-11
 
 Built:
@@ -11,9 +32,9 @@ Built:
 - Groq key Test button in Settings.
 - Status everywhere: chat header and a new "AI brain" card on Home show Online · Gemini, Groq backup / Online · Groq / Offline · no AI key yet. With no key, the Home card opens Settings.
 
-Tests: calculator, offline answers in three languages, Groq request format, errors and model list, gateway fallback (Gemini busy → Groq, Gemini fine → Groq unused, no internet → offline or error, no key, safety block), Home AI card. 94 in total.
+Tests: calculator, offline answers in three languages, Groq request format, errors and model list, gateway fallback (Gemini busy → Groq, Gemini fine → Groq unused, no internet → offline or error, no key, safety block), Home AI card. 94 in total, all passing on the first CI run.
 
-Status: waiting for CI.
+Status: Built. CI build 10 published AURIX-0.1.10.apk (Days 11–15). Not yet verified on a phone (needs real Gemini and Groq keys).
 
 Phone check for Days 14–15:
 1. Without any key: Chat → type "12 x 12" → AURIX answers 144 with "Offline answer" under it.
@@ -32,7 +53,7 @@ Built:
 
 Tests: SSE parsing, request format, thinking parts skipped, model ranking, streaming with the key in a header, every error type, model switch, key check, a full app chat answered by (mocked) Gemini.
 
-Status: built together with Days 14–15 (same APK).
+Status: Built, in AURIX-0.1.10.apk together with Days 14–15. Not yet verified on a phone.
 
 Phone check for Days 11–13:
 1. Make a free key at aistudio.google.com/apikey (no card, no billing). Paste it in Settings → Save key → Test: "Key works".
