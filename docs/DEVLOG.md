@@ -11,9 +11,11 @@ Built:
 - Home now uses the shared parts.
 - Releases page shows only Android APKs; iPhone builds become run artifacts.
 
-Tests: 5 new component and navigation tests; screenshot tests now include the preview screen.
+Tests: 5 new component and navigation tests (12 in total, all passing); screenshot tests now include the preview screen.
 
-Status: waiting for CI.
+Status: Built. CI build 4 published AURIX-0.1.4.apk. Build 3 failed the Home → preview navigation test; the test now taps the button's text and waits a few more frames. Not yet verified on a phone.
+
+Note: Hindi letters show as boxes only in the CI screenshots (the test machine has no Devanagari font); phones use their own font. A Hindi font gets bundled with the language setting (Days 6–7).
 
 Phone check for Day 2:
 1. Install the newest APK from Releases (marked Latest).
