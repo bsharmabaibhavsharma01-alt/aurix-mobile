@@ -30,4 +30,19 @@ void main() {
     expect(plist, contains('NSMicrophoneUsageDescription'));
     expect(plist, contains('NSSpeechRecognitionUsageDescription'));
   });
+
+  test('Reminders can ring on time, after a restart, on Android 9 to 16', () {
+    for (final p in [
+      'POST_NOTIFICATIONS',
+      'SCHEDULE_EXACT_ALARM',
+      'RECEIVE_BOOT_COMPLETED',
+    ]) {
+      expect(manifest, contains('android.permission.$p'));
+    }
+    expect(manifest, contains('ScheduledNotificationReceiver'));
+    expect(manifest, contains('ScheduledNotificationBootReceiver'));
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+    expect(gradle, contains('isCoreLibraryDesugaringEnabled = true'));
+    expect(gradle, contains('desugar_jdk_libs'));
+  });
 }

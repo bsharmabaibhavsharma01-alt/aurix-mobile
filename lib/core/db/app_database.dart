@@ -68,18 +68,50 @@ class Memories extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Conversations, Messages, AuditEntries, Memories])
+/// Planner items: tasks, reminders and alarms (Month 3).
+class PlannerItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+
+  /// "task", "reminder" or "alarm".
+  TextColumn get kind => text().withDefault(const Constant('task'))();
+
+  /// Day (and time, when [hasTime]) it is due or rings.
+  DateTimeColumn get due => dateTime().nullable()();
+  BoolColumn get hasTime => boolean().withDefault(const Constant(false))();
+
+  /// "none", "daily", "weekdays" or "weekly".
+  TextColumn get repeat => text().withDefault(const Constant('none'))();
+
+  /// 0 normal, 1 important.
+  IntColumn get priority => integer().withDefault(const Constant(0))();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get doneAt => dateTime().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Id of the phone notification, so it can be cancelled.
+  IntColumn get notifyId => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [Conversations, Messages, AuditEntries, Memories, PlannerItems],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
           if (from < 2) await m.createTable(auditEntries);
           if (from < 3) await m.createTable(memories);
+          if (from < 4) await m.createTable(plannerItems);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

@@ -11,10 +11,13 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aurix/core/memory/memory.dart';
+import 'package:aurix/core/planner/planner.dart';
+import 'package:aurix/core/planner/reminders.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_ai.dart';
+import '../support/fake_reminders.dart';
 
 ChatMessage _msg(
   String id,
@@ -176,6 +179,8 @@ void main() {
           secretStoreProvider.overrideWithValue(MemorySecretStore()),
           chatRepositoryProvider.overrideWithValue(repo),
           memoryStoreProvider.overrideWithValue(DriftMemoryStore(db)),
+          plannerStoreProvider.overrideWithValue(InMemoryPlannerStore()),
+          reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
           aiGatewayProvider.overrideWithValue(gateway),
         ],
       );

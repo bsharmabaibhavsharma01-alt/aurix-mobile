@@ -10,10 +10,13 @@ import 'package:aurix/core/settings/settings_controller.dart';
 import 'package:aurix/features/chat/chat_controller.dart';
 import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aurix/core/planner/planner.dart';
+import 'package:aurix/core/planner/reminders.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_ai.dart';
+import '../support/fake_reminders.dart';
 
 Future<ProviderContainer> makeContainer({
   Map<String, Object> prefs = const {},
@@ -28,6 +31,8 @@ Future<ProviderContainer> makeContainer({
       secretStoreProvider.overrideWithValue(MemorySecretStore()),
       chatRepositoryProvider.overrideWithValue(MemoryChatRepository()),
       memoryStoreProvider.overrideWithValue(store ?? InMemoryMemoryStore()),
+      plannerStoreProvider.overrideWithValue(InMemoryPlannerStore()),
+      reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
       auditLogProvider.overrideWithValue(MemoryAuditLog()),
       aiGatewayProvider.overrideWithValue(gateway ?? FakeGateway()),
       clockProvider.overrideWithValue(() => DateTime(2026, 12, 11, 10)),

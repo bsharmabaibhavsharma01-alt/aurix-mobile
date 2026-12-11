@@ -1425,6 +1425,586 @@ class MemoriesCompanion extends UpdateCompanion<Memory> {
   }
 }
 
+class $PlannerItemsTable extends PlannerItems
+    with TableInfo<$PlannerItemsTable, PlannerItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlannerItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(''));
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+      'kind', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('task'));
+  static const VerificationMeta _dueMeta = const VerificationMeta('due');
+  @override
+  late final GeneratedColumn<DateTime> due = GeneratedColumn<DateTime>(
+      'due', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _hasTimeMeta =
+      const VerificationMeta('hasTime');
+  @override
+  late final GeneratedColumn<bool> hasTime = GeneratedColumn<bool>(
+      'has_time', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("has_time" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _repeatMeta = const VerificationMeta('repeat');
+  @override
+  late final GeneratedColumn<String> repeat = GeneratedColumn<String>(
+      'repeat', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('none'));
+  static const VerificationMeta _priorityMeta =
+      const VerificationMeta('priority');
+  @override
+  late final GeneratedColumn<int> priority = GeneratedColumn<int>(
+      'priority', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _doneMeta = const VerificationMeta('done');
+  @override
+  late final GeneratedColumn<bool> done = GeneratedColumn<bool>(
+      'done', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("done" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _doneAtMeta = const VerificationMeta('doneAt');
+  @override
+  late final GeneratedColumn<DateTime> doneAt = GeneratedColumn<DateTime>(
+      'done_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _notifyIdMeta =
+      const VerificationMeta('notifyId');
+  @override
+  late final GeneratedColumn<int> notifyId = GeneratedColumn<int>(
+      'notify_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        title,
+        notes,
+        kind,
+        due,
+        hasTime,
+        repeat,
+        priority,
+        done,
+        doneAt,
+        createdAt,
+        notifyId
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'planner_items';
+  @override
+  VerificationContext validateIntegrity(Insertable<PlannerItem> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+          _kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    }
+    if (data.containsKey('due')) {
+      context.handle(
+          _dueMeta, due.isAcceptableOrUnknown(data['due']!, _dueMeta));
+    }
+    if (data.containsKey('has_time')) {
+      context.handle(_hasTimeMeta,
+          hasTime.isAcceptableOrUnknown(data['has_time']!, _hasTimeMeta));
+    }
+    if (data.containsKey('repeat')) {
+      context.handle(_repeatMeta,
+          repeat.isAcceptableOrUnknown(data['repeat']!, _repeatMeta));
+    }
+    if (data.containsKey('priority')) {
+      context.handle(_priorityMeta,
+          priority.isAcceptableOrUnknown(data['priority']!, _priorityMeta));
+    }
+    if (data.containsKey('done')) {
+      context.handle(
+          _doneMeta, done.isAcceptableOrUnknown(data['done']!, _doneMeta));
+    }
+    if (data.containsKey('done_at')) {
+      context.handle(_doneAtMeta,
+          doneAt.isAcceptableOrUnknown(data['done_at']!, _doneAtMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('notify_id')) {
+      context.handle(_notifyIdMeta,
+          notifyId.isAcceptableOrUnknown(data['notify_id']!, _notifyIdMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlannerItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlannerItem(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes'])!,
+      kind: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      due: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}due']),
+      hasTime: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}has_time'])!,
+      repeat: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}repeat'])!,
+      priority: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}priority'])!,
+      done: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}done'])!,
+      doneAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}done_at']),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      notifyId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}notify_id'])!,
+    );
+  }
+
+  @override
+  $PlannerItemsTable createAlias(String alias) {
+    return $PlannerItemsTable(attachedDatabase, alias);
+  }
+}
+
+class PlannerItem extends DataClass implements Insertable<PlannerItem> {
+  final String id;
+  final String title;
+  final String notes;
+
+  /// "task", "reminder" or "alarm".
+  final String kind;
+
+  /// Day (and time, when [hasTime]) it is due or rings.
+  final DateTime? due;
+  final bool hasTime;
+
+  /// "none", "daily", "weekdays" or "weekly".
+  final String repeat;
+
+  /// 0 normal, 1 important.
+  final int priority;
+  final bool done;
+  final DateTime? doneAt;
+  final DateTime createdAt;
+
+  /// Id of the phone notification, so it can be cancelled.
+  final int notifyId;
+  const PlannerItem(
+      {required this.id,
+      required this.title,
+      required this.notes,
+      required this.kind,
+      this.due,
+      required this.hasTime,
+      required this.repeat,
+      required this.priority,
+      required this.done,
+      this.doneAt,
+      required this.createdAt,
+      required this.notifyId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['title'] = Variable<String>(title);
+    map['notes'] = Variable<String>(notes);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || due != null) {
+      map['due'] = Variable<DateTime>(due);
+    }
+    map['has_time'] = Variable<bool>(hasTime);
+    map['repeat'] = Variable<String>(repeat);
+    map['priority'] = Variable<int>(priority);
+    map['done'] = Variable<bool>(done);
+    if (!nullToAbsent || doneAt != null) {
+      map['done_at'] = Variable<DateTime>(doneAt);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['notify_id'] = Variable<int>(notifyId);
+    return map;
+  }
+
+  PlannerItemsCompanion toCompanion(bool nullToAbsent) {
+    return PlannerItemsCompanion(
+      id: Value(id),
+      title: Value(title),
+      notes: Value(notes),
+      kind: Value(kind),
+      due: due == null && nullToAbsent ? const Value.absent() : Value(due),
+      hasTime: Value(hasTime),
+      repeat: Value(repeat),
+      priority: Value(priority),
+      done: Value(done),
+      doneAt:
+          doneAt == null && nullToAbsent ? const Value.absent() : Value(doneAt),
+      createdAt: Value(createdAt),
+      notifyId: Value(notifyId),
+    );
+  }
+
+  factory PlannerItem.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlannerItem(
+      id: serializer.fromJson<String>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      notes: serializer.fromJson<String>(json['notes']),
+      kind: serializer.fromJson<String>(json['kind']),
+      due: serializer.fromJson<DateTime?>(json['due']),
+      hasTime: serializer.fromJson<bool>(json['hasTime']),
+      repeat: serializer.fromJson<String>(json['repeat']),
+      priority: serializer.fromJson<int>(json['priority']),
+      done: serializer.fromJson<bool>(json['done']),
+      doneAt: serializer.fromJson<DateTime?>(json['doneAt']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      notifyId: serializer.fromJson<int>(json['notifyId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'title': serializer.toJson<String>(title),
+      'notes': serializer.toJson<String>(notes),
+      'kind': serializer.toJson<String>(kind),
+      'due': serializer.toJson<DateTime?>(due),
+      'hasTime': serializer.toJson<bool>(hasTime),
+      'repeat': serializer.toJson<String>(repeat),
+      'priority': serializer.toJson<int>(priority),
+      'done': serializer.toJson<bool>(done),
+      'doneAt': serializer.toJson<DateTime?>(doneAt),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'notifyId': serializer.toJson<int>(notifyId),
+    };
+  }
+
+  PlannerItem copyWith(
+          {String? id,
+          String? title,
+          String? notes,
+          String? kind,
+          Value<DateTime?> due = const Value.absent(),
+          bool? hasTime,
+          String? repeat,
+          int? priority,
+          bool? done,
+          Value<DateTime?> doneAt = const Value.absent(),
+          DateTime? createdAt,
+          int? notifyId}) =>
+      PlannerItem(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        notes: notes ?? this.notes,
+        kind: kind ?? this.kind,
+        due: due.present ? due.value : this.due,
+        hasTime: hasTime ?? this.hasTime,
+        repeat: repeat ?? this.repeat,
+        priority: priority ?? this.priority,
+        done: done ?? this.done,
+        doneAt: doneAt.present ? doneAt.value : this.doneAt,
+        createdAt: createdAt ?? this.createdAt,
+        notifyId: notifyId ?? this.notifyId,
+      );
+  PlannerItem copyWithCompanion(PlannerItemsCompanion data) {
+    return PlannerItem(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      due: data.due.present ? data.due.value : this.due,
+      hasTime: data.hasTime.present ? data.hasTime.value : this.hasTime,
+      repeat: data.repeat.present ? data.repeat.value : this.repeat,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      done: data.done.present ? data.done.value : this.done,
+      doneAt: data.doneAt.present ? data.doneAt.value : this.doneAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      notifyId: data.notifyId.present ? data.notifyId.value : this.notifyId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlannerItem(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('notes: $notes, ')
+          ..write('kind: $kind, ')
+          ..write('due: $due, ')
+          ..write('hasTime: $hasTime, ')
+          ..write('repeat: $repeat, ')
+          ..write('priority: $priority, ')
+          ..write('done: $done, ')
+          ..write('doneAt: $doneAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('notifyId: $notifyId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, title, notes, kind, due, hasTime, repeat,
+      priority, done, doneAt, createdAt, notifyId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlannerItem &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.notes == this.notes &&
+          other.kind == this.kind &&
+          other.due == this.due &&
+          other.hasTime == this.hasTime &&
+          other.repeat == this.repeat &&
+          other.priority == this.priority &&
+          other.done == this.done &&
+          other.doneAt == this.doneAt &&
+          other.createdAt == this.createdAt &&
+          other.notifyId == this.notifyId);
+}
+
+class PlannerItemsCompanion extends UpdateCompanion<PlannerItem> {
+  final Value<String> id;
+  final Value<String> title;
+  final Value<String> notes;
+  final Value<String> kind;
+  final Value<DateTime?> due;
+  final Value<bool> hasTime;
+  final Value<String> repeat;
+  final Value<int> priority;
+  final Value<bool> done;
+  final Value<DateTime?> doneAt;
+  final Value<DateTime> createdAt;
+  final Value<int> notifyId;
+  final Value<int> rowid;
+  const PlannerItemsCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.due = const Value.absent(),
+    this.hasTime = const Value.absent(),
+    this.repeat = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.done = const Value.absent(),
+    this.doneAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.notifyId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlannerItemsCompanion.insert({
+    required String id,
+    required String title,
+    this.notes = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.due = const Value.absent(),
+    this.hasTime = const Value.absent(),
+    this.repeat = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.done = const Value.absent(),
+    this.doneAt = const Value.absent(),
+    required DateTime createdAt,
+    this.notifyId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        title = Value(title),
+        createdAt = Value(createdAt);
+  static Insertable<PlannerItem> custom({
+    Expression<String>? id,
+    Expression<String>? title,
+    Expression<String>? notes,
+    Expression<String>? kind,
+    Expression<DateTime>? due,
+    Expression<bool>? hasTime,
+    Expression<String>? repeat,
+    Expression<int>? priority,
+    Expression<bool>? done,
+    Expression<DateTime>? doneAt,
+    Expression<DateTime>? createdAt,
+    Expression<int>? notifyId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (notes != null) 'notes': notes,
+      if (kind != null) 'kind': kind,
+      if (due != null) 'due': due,
+      if (hasTime != null) 'has_time': hasTime,
+      if (repeat != null) 'repeat': repeat,
+      if (priority != null) 'priority': priority,
+      if (done != null) 'done': done,
+      if (doneAt != null) 'done_at': doneAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (notifyId != null) 'notify_id': notifyId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlannerItemsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? title,
+      Value<String>? notes,
+      Value<String>? kind,
+      Value<DateTime?>? due,
+      Value<bool>? hasTime,
+      Value<String>? repeat,
+      Value<int>? priority,
+      Value<bool>? done,
+      Value<DateTime?>? doneAt,
+      Value<DateTime>? createdAt,
+      Value<int>? notifyId,
+      Value<int>? rowid}) {
+    return PlannerItemsCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      notes: notes ?? this.notes,
+      kind: kind ?? this.kind,
+      due: due ?? this.due,
+      hasTime: hasTime ?? this.hasTime,
+      repeat: repeat ?? this.repeat,
+      priority: priority ?? this.priority,
+      done: done ?? this.done,
+      doneAt: doneAt ?? this.doneAt,
+      createdAt: createdAt ?? this.createdAt,
+      notifyId: notifyId ?? this.notifyId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (due.present) {
+      map['due'] = Variable<DateTime>(due.value);
+    }
+    if (hasTime.present) {
+      map['has_time'] = Variable<bool>(hasTime.value);
+    }
+    if (repeat.present) {
+      map['repeat'] = Variable<String>(repeat.value);
+    }
+    if (priority.present) {
+      map['priority'] = Variable<int>(priority.value);
+    }
+    if (done.present) {
+      map['done'] = Variable<bool>(done.value);
+    }
+    if (doneAt.present) {
+      map['done_at'] = Variable<DateTime>(doneAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (notifyId.present) {
+      map['notify_id'] = Variable<int>(notifyId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlannerItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('notes: $notes, ')
+          ..write('kind: $kind, ')
+          ..write('due: $due, ')
+          ..write('hasTime: $hasTime, ')
+          ..write('repeat: $repeat, ')
+          ..write('priority: $priority, ')
+          ..write('done: $done, ')
+          ..write('doneAt: $doneAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('notifyId: $notifyId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1432,14 +2012,21 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MessagesTable messages = $MessagesTable(this);
   late final $AuditEntriesTable auditEntries = $AuditEntriesTable(this);
   late final $MemoriesTable memories = $MemoriesTable(this);
+  late final $PlannerItemsTable plannerItems = $PlannerItemsTable(this);
   late final Index messagesByConversation = Index('messages_by_conversation',
       'CREATE INDEX messages_by_conversation ON messages (conversation_id, created_at)');
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [conversations, messages, auditEntries, memories, messagesByConversation];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+        conversations,
+        messages,
+        auditEntries,
+        memories,
+        plannerItems,
+        messagesByConversation
+      ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
         [
@@ -2390,6 +2977,288 @@ typedef $$MemoriesTableProcessedTableManager = ProcessedTableManager<
     (Memory, BaseReferences<_$AppDatabase, $MemoriesTable, Memory>),
     Memory,
     PrefetchHooks Function()>;
+typedef $$PlannerItemsTableCreateCompanionBuilder = PlannerItemsCompanion
+    Function({
+  required String id,
+  required String title,
+  Value<String> notes,
+  Value<String> kind,
+  Value<DateTime?> due,
+  Value<bool> hasTime,
+  Value<String> repeat,
+  Value<int> priority,
+  Value<bool> done,
+  Value<DateTime?> doneAt,
+  required DateTime createdAt,
+  Value<int> notifyId,
+  Value<int> rowid,
+});
+typedef $$PlannerItemsTableUpdateCompanionBuilder = PlannerItemsCompanion
+    Function({
+  Value<String> id,
+  Value<String> title,
+  Value<String> notes,
+  Value<String> kind,
+  Value<DateTime?> due,
+  Value<bool> hasTime,
+  Value<String> repeat,
+  Value<int> priority,
+  Value<bool> done,
+  Value<DateTime?> doneAt,
+  Value<DateTime> createdAt,
+  Value<int> notifyId,
+  Value<int> rowid,
+});
+
+class $$PlannerItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $PlannerItemsTable> {
+  $$PlannerItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get kind => $composableBuilder(
+      column: $table.kind, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get due => $composableBuilder(
+      column: $table.due, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get hasTime => $composableBuilder(
+      column: $table.hasTime, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get repeat => $composableBuilder(
+      column: $table.repeat, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get priority => $composableBuilder(
+      column: $table.priority, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get done => $composableBuilder(
+      column: $table.done, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get doneAt => $composableBuilder(
+      column: $table.doneAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get notifyId => $composableBuilder(
+      column: $table.notifyId, builder: (column) => ColumnFilters(column));
+}
+
+class $$PlannerItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlannerItemsTable> {
+  $$PlannerItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+      column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get due => $composableBuilder(
+      column: $table.due, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get hasTime => $composableBuilder(
+      column: $table.hasTime, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get repeat => $composableBuilder(
+      column: $table.repeat, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get priority => $composableBuilder(
+      column: $table.priority, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get done => $composableBuilder(
+      column: $table.done, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get doneAt => $composableBuilder(
+      column: $table.doneAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get notifyId => $composableBuilder(
+      column: $table.notifyId, builder: (column) => ColumnOrderings(column));
+}
+
+class $$PlannerItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlannerItemsTable> {
+  $$PlannerItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get due =>
+      $composableBuilder(column: $table.due, builder: (column) => column);
+
+  GeneratedColumn<bool> get hasTime =>
+      $composableBuilder(column: $table.hasTime, builder: (column) => column);
+
+  GeneratedColumn<String> get repeat =>
+      $composableBuilder(column: $table.repeat, builder: (column) => column);
+
+  GeneratedColumn<int> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => column);
+
+  GeneratedColumn<bool> get done =>
+      $composableBuilder(column: $table.done, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get doneAt =>
+      $composableBuilder(column: $table.doneAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get notifyId =>
+      $composableBuilder(column: $table.notifyId, builder: (column) => column);
+}
+
+class $$PlannerItemsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PlannerItemsTable,
+    PlannerItem,
+    $$PlannerItemsTableFilterComposer,
+    $$PlannerItemsTableOrderingComposer,
+    $$PlannerItemsTableAnnotationComposer,
+    $$PlannerItemsTableCreateCompanionBuilder,
+    $$PlannerItemsTableUpdateCompanionBuilder,
+    (
+      PlannerItem,
+      BaseReferences<_$AppDatabase, $PlannerItemsTable, PlannerItem>
+    ),
+    PlannerItem,
+    PrefetchHooks Function()> {
+  $$PlannerItemsTableTableManager(_$AppDatabase db, $PlannerItemsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlannerItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlannerItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlannerItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> title = const Value.absent(),
+            Value<String> notes = const Value.absent(),
+            Value<String> kind = const Value.absent(),
+            Value<DateTime?> due = const Value.absent(),
+            Value<bool> hasTime = const Value.absent(),
+            Value<String> repeat = const Value.absent(),
+            Value<int> priority = const Value.absent(),
+            Value<bool> done = const Value.absent(),
+            Value<DateTime?> doneAt = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> notifyId = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PlannerItemsCompanion(
+            id: id,
+            title: title,
+            notes: notes,
+            kind: kind,
+            due: due,
+            hasTime: hasTime,
+            repeat: repeat,
+            priority: priority,
+            done: done,
+            doneAt: doneAt,
+            createdAt: createdAt,
+            notifyId: notifyId,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String title,
+            Value<String> notes = const Value.absent(),
+            Value<String> kind = const Value.absent(),
+            Value<DateTime?> due = const Value.absent(),
+            Value<bool> hasTime = const Value.absent(),
+            Value<String> repeat = const Value.absent(),
+            Value<int> priority = const Value.absent(),
+            Value<bool> done = const Value.absent(),
+            Value<DateTime?> doneAt = const Value.absent(),
+            required DateTime createdAt,
+            Value<int> notifyId = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PlannerItemsCompanion.insert(
+            id: id,
+            title: title,
+            notes: notes,
+            kind: kind,
+            due: due,
+            hasTime: hasTime,
+            repeat: repeat,
+            priority: priority,
+            done: done,
+            doneAt: doneAt,
+            createdAt: createdAt,
+            notifyId: notifyId,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PlannerItemsTable, PlannerItem>(table),
+                    BaseReferences<_$AppDatabase, $PlannerItemsTable,
+                        PlannerItem>(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$PlannerItemsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PlannerItemsTable,
+    PlannerItem,
+    $$PlannerItemsTableFilterComposer,
+    $$PlannerItemsTableOrderingComposer,
+    $$PlannerItemsTableAnnotationComposer,
+    $$PlannerItemsTableCreateCompanionBuilder,
+    $$PlannerItemsTableUpdateCompanionBuilder,
+    (
+      PlannerItem,
+      BaseReferences<_$AppDatabase, $PlannerItemsTable, PlannerItem>
+    ),
+    PlannerItem,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2402,4 +3271,6 @@ class $AppDatabaseManager {
       $$AuditEntriesTableTableManager(_db, _db.auditEntries);
   $$MemoriesTableTableManager get memories =>
       $$MemoriesTableTableManager(_db, _db.memories);
+  $$PlannerItemsTableTableManager get plannerItems =>
+      $$PlannerItemsTableTableManager(_db, _db.plannerItems);
 }

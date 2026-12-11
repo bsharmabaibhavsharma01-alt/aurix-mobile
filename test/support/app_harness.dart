@@ -5,6 +5,8 @@ import 'package:aurix/core/safety/safety.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
 import 'package:aurix/core/memory/memory.dart';
+import 'package:aurix/core/planner/planner.dart';
+import 'package:aurix/core/planner/reminders.dart';
 import 'package:aurix/core/voice/voice.dart';
 import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +16,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_reminders.dart';
 import 'fake_voice.dart';
 
 /// Saved settings for a user who finished the welcome screen.
@@ -27,6 +30,8 @@ Future<List<Override>> testOverrides({
   ChatRepository? chats,
   AuditLog? audit,
   MemoryStore? memories,
+  PlannerStore? planner,
+  ReminderScheduler? reminders,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -39,6 +44,10 @@ Future<List<Override>> testOverrides({
     chatRepositoryProvider.overrideWithValue(chats ?? MemoryChatRepository()),
     auditLogProvider.overrideWithValue(audit ?? MemoryAuditLog()),
     memoryStoreProvider.overrideWithValue(memories ?? InMemoryMemoryStore()),
+    plannerStoreProvider.overrideWithValue(planner ?? InMemoryPlannerStore()),
+    reminderSchedulerProvider.overrideWithValue(
+      reminders ?? FakeReminderScheduler(),
+    ),
     voiceInputProvider.overrideWithValue(mic ?? FakeVoiceInput()),
     voiceOutputProvider.overrideWithValue(speaker ?? FakeVoiceOutput()),
     ...extra,
@@ -54,6 +63,8 @@ Future<void> pumpScreen(
   ChatRepository? chats,
   AuditLog? audit,
   MemoryStore? memories,
+  PlannerStore? planner,
+  ReminderScheduler? reminders,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -66,6 +77,8 @@ Future<void> pumpScreen(
       chats: chats,
       audit: audit,
       memories: memories,
+      planner: planner,
+      reminders: reminders,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -93,6 +106,8 @@ Future<void> pumpAurixApp(
   ChatRepository? chats,
   AuditLog? audit,
   MemoryStore? memories,
+  PlannerStore? planner,
+  ReminderScheduler? reminders,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -104,6 +119,8 @@ Future<void> pumpAurixApp(
       chats: chats,
       audit: audit,
       memories: memories,
+      planner: planner,
+      reminders: reminders,
       mic: mic,
       speaker: speaker,
       extra: extra,

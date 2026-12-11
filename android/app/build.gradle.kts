@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "com.baibhav.aurix"
-    compileSdk = flutter.compileSdkVersion
+    // Reminders (flutter_local_notifications) need SDK 37 or newer to compile.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Scheduled reminders use java.time on old Android versions too.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -46,4 +49,11 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // Avoids a known crash on Android 12L+ when desugaring is on.
+    implementation("androidx.window:window:1.0.0")
+    implementation("androidx.window:window-java:1.0.0")
 }

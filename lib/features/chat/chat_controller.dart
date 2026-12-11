@@ -9,6 +9,9 @@ import '../../core/ai/persona.dart';
 import '../../core/ai/prompt_builder.dart';
 import '../../core/memory/memory.dart';
 import '../../core/memory/memory_commands.dart';
+import '../../core/planner/planner.dart';
+import '../../core/planner/when_parser.dart';
+import '../planner/plan_format.dart';
 import '../../core/safety/safety.dart';
 import '../../core/settings/app_language.dart';
 import '../../core/settings/settings_controller.dart';
@@ -70,6 +73,7 @@ class ChatController extends Notifier<ChatState> {
     });
     // Load saved memories now, so the first question already uses them.
     ref.listen(memoriesProvider, (_, __) {});
+    ref.listen(plannerProvider, (_, __) {});
     return const ChatState();
   }
 
@@ -132,6 +136,13 @@ class ChatController extends Notifier<ChatState> {
       state = _with([...state.messages, blocked]);
       return;
     }
+    final plan = parsePlanRequest(limited, _now());
+    if (plan != null) {
+      _answerPlan(plan);
+      return;
+    }
+    final scope = parsePlanList(limited);
+    if (scope != null && _answerPlanList(scope)) return;
     final command = parseMemoryCommand(limited);
     if (command != null) {
       _answerMemory(command);
@@ -262,6 +273,63 @@ class ChatController extends Notifier<ChatState> {
               'बदल सकते हैं।',
         ));
     }
+  }
+
+  Future<void> _answerPlan(PlanRequest plan) async {
+    final planner = ref.read(plannerProvider.notifier);
+    final item = planner.draft(
+      plan.title,
+      kind: plan.kind,
+      due: plan.due,
+      hasTime: plan.hasTime,
+      repeat: plan.repeat,
+    );
+    final result = await planner.add(item);
+    if (!ref.mounted) return;
+    _localAnswer(
+      '${plannedLine(item, _now(), result)}\n'
+      '${_say('You can change it in Planner.', 'Planner mein badal sakte ho.', 'प्लानर में बदल सकते हैं।')}',
+    );
+  }
+
+  /// Lists planner items; returns false when there is nothing to list for
+  /// a "plan for today" question, so the AI can help plan instead.
+  bool _answerPlanList(PlanListScope scope) {
+    final now = _now();
+    final items = ref.read(plannerProvider);
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final shown = switch (scope) {
+      PlanListScope.today => todayItems(items, now),
+      PlanListScope.tomorrow => [
+          for (final i in items)
+            if (!i.done && i.due != null && sameDay(i.due!, tomorrow)) i,
+        ],
+      PlanListScope.all => items.where((i) => !i.done).toList(),
+    };
+    if (shown.isEmpty) {
+      if (scope != PlanListScope.all) return false;
+      _localAnswer(_say(
+        'Your planner is empty. Say "remind me to … at 5 pm" or tap + in '
+            'Planner.',
+        'Planner khaali hai. "kal 5 baje … yaad dilana" bolo, ya Planner '
+            'mein + dabao.',
+        'प्लानर खाली है। "कल 5 बजे … याद दिलाना" बोलिए, या प्लानर में + '
+            'दबाइए।',
+      ));
+      return true;
+    }
+    final lines = shown
+        .take(15)
+        .map((i) => '- ${i.title} (${whenText(i, now)})')
+        .join('\n');
+    final more = shown.length > 15 ? '\n…and ${shown.length - 15} more.' : '';
+    final head = switch (scope) {
+      PlanListScope.today => _say('Today:', 'Aaj:', 'आज:'),
+      PlanListScope.tomorrow => _say('Tomorrow:', 'Kal:', 'कल:'),
+      PlanListScope.all => _say('Your open items:', 'Baaki kaam:', 'बाकी काम:'),
+    };
+    _localAnswer('$head\n$lines$more');
+    return true;
   }
 
   /// When a message states a lasting fact ("my exam is on 4 January"),

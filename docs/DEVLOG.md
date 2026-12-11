@@ -2,6 +2,23 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 61–80 — 2026-12-11 (Month 3: planner, reminders, alarms, calendar)
+
+Built:
+- Planner tab (it was a "coming soon" page): Today (with late items and items with no date), Upcoming, Calendar and Done. Tap + to add a task, reminder or alarm with a date, time, repeat (once, every day, Mon to Fri, every week), notes and an Important star. Tick to finish, tap to edit, swipe to delete (with Undo).
+- Reminders and alarms ring as phone notifications at the exact time, even after a restart. Alarms use the alarm sound and can turn the screen on. If exact alarms are not allowed, they ring a few minutes late instead of not at all.
+- Say it in Chat (no AI needed): "remind me to call Ma at 5 pm", "remind me tomorrow at 7:30 to revise chemistry", "remind me in 10 minutes…", "kal subah 6 baje gym jana yaad dilana", "shaam saade 7 baje … yaad dila dena", "subah 5:30 ka alarm lagao", "wake me up at 6 every day", "add task buy geometry box", "कल 5 बजे दवाई याद दिलाना". Understands today, kal, parso, weekdays, dates like 4 January, "saade/sawa/paune", subah/shaam/raat.
+- "show my tasks", "what's my plan for tomorrow", "aaj ke kaam" list the planner in Chat. If nothing is planned for today, the question goes to the AI so it can help plan.
+- Calendar: month grid with dots on busy days; tap a day to see its items (repeating ones included).
+- Safety: reminders follow "Create reminders" and alarms follow "Set alarms" in Settings → Safety, and are in the audit log.
+- Stored in the encrypted database (version 4, with a tested upgrade).
+- Android: notification, exact alarm and restart permissions; library desugaring for older Android versions (Android 9 included). iPhone: reminders show while the app is open.
+- Tests: the time reader in English, Hinglish and Hindi, the planner rules, ringing and cancelling, the screens, chat commands, and the database upgrade.
+
+Status: waiting for CI.
+
+Phone check (needs a phone; cannot be tested on GitHub): allow notifications when asked, say "remind me in 2 minutes to drink water", lock the phone and wait. Then set an alarm 2 minutes ahead and check it rings with the alarm sound. On OPPO phones, AURIX may need "Allow auto-start" and no battery limits in the phone settings for reminders after a restart.
+
 ## Days 41–60 — 2026-12-11 (Month 2 finish: memory)
 
 Built (personal memory):
@@ -16,7 +33,7 @@ Built (personal memory):
 - Replies to memory commands follow the app language (English, Hinglish, Hindi).
 - Home no longer lists voice and memory as "coming soon".
 
-Status: waiting for CI.
+Status: Built. CI build 19 published AURIX-0.1.19.apk (172 tests, coverage 93.1%). Not yet verified on a phone.
 
 Phone check: in Chat say "yaad rakho ki mera exam 4 January ko hai", then ask "mera exam kab hai?" (needs a Gemini key). Open More → Memory and edit or forget it.
 

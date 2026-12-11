@@ -9,10 +9,13 @@ import 'package:aurix/features/chat/widgets/markdown_lite.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aurix/core/memory/memory.dart';
+import 'package:aurix/core/planner/planner.dart';
+import 'package:aurix/core/planner/reminders.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_ai.dart';
+import '../support/fake_reminders.dart';
 
 Future<ProviderContainer> _container(
   FakeGateway gateway, {
@@ -26,6 +29,8 @@ Future<ProviderContainer> _container(
       secretStoreProvider.overrideWithValue(MemorySecretStore()),
       chatRepositoryProvider.overrideWithValue(repo ?? MemoryChatRepository()),
       memoryStoreProvider.overrideWithValue(InMemoryMemoryStore()),
+      plannerStoreProvider.overrideWithValue(InMemoryPlannerStore()),
+      reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
       aiGatewayProvider.overrideWithValue(gateway),
       clockProvider.overrideWithValue(() => DateTime(2026, 12, 11, 10)),
     ],
