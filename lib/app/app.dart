@@ -68,7 +68,7 @@ class _AurixAppState extends ConsumerState<AurixApp> {
       // App lock (when on) sits over everything.
       builder: (context, child) => MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.4,
-        child: LockGate(child: child!),
+        child: KeepBackInApp(child: LockGate(child: child!)),
       ),
     );
   }

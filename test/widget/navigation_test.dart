@@ -165,4 +165,31 @@ void main() {
     expect(_selectedTab(tester), 0);
     expect(platformCalls, isNot(contains('SystemNavigator.pop')));
   });
+
+  testWidgets('Android is always told AURIX handles back itself',
+      (tester) async {
+    // With the fingerprint lock the app runs in a FlutterFragmentActivity.
+    // There, one "false" here makes Android close the app on back.
+    final handlesBack = <Object?>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+        handlesBack.add(call.arguments);
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    await pumpAurixApp(tester);
+    for (final tab in ['tab-study', 'tab-home', 'tab-planner', 'tab-chat']) {
+      await tester.tap(find.byKey(Key(tab)));
+      await settle(tester);
+      await pressBack(tester);
+    }
+    expect(handlesBack, isNotEmpty);
+    expect(handlesBack, everyElement(isTrue));
+    expect(_selectedTab(tester), 0);
+  });
 }
