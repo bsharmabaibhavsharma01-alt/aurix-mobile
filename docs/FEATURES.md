@@ -12,8 +12,8 @@
 | Design system and preview screen | Day 2 | Built (CI passed, awaiting phone check) |
 | Navigation and tabs | Day 3 | Built (CI passed, awaiting phone check) |
 | Home dashboard | Days 4–5 | Built (CI passed, awaiting phone check) |
-| Settings: name, language, API keys, Hindi font, welcome | Days 6–7 | Built (CI pending) |
-| Chat screen | Days 8–10 | Planned |
+| Settings: name, language, API keys, Hindi font, welcome | Days 6–7 | Built (CI passed, awaiting phone check) |
+| Chat screen (bubbles, streaming, Markdown, stop, retry, copy) | Days 8–10 | Built (CI pending) |
 | AI gateway: Gemini | Days 11–13 | Planned |
 | Groq backup, offline message | Days 14–15 | Planned |
 | Encrypted chat history | Days 16–18 | Planned |

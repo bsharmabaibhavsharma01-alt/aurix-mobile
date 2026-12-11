@@ -31,6 +31,7 @@ flutter:
     - assets/fonts/OFL-Orbitron.txt
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-NotoSansDevanagari.txt
+    - assets/fonts/OFL-JetBrainsMono.txt
 
   fonts:
     - family: Orbitron
@@ -59,3 +60,6 @@ flutter:
           weight: 600
         - asset: assets/fonts/NotoSansDevanagari-Bold.ttf
           weight: 700
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf

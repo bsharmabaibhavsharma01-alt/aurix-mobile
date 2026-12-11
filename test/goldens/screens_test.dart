@@ -5,7 +5,10 @@ import 'dart:convert';
 
 import 'package:aurix/app/theme/aurix_theme.dart';
 import 'package:aurix/features/design_system/design_system_screen.dart';
+import 'package:aurix/core/ai/ai_gateway.dart';
 import 'package:aurix/core/security/secret_store.dart';
+import 'package:aurix/features/chat/chat_controller.dart';
+import 'package:aurix/features/chat/chat_screen.dart';
 import 'package:aurix/features/home/home_screen.dart';
 import 'package:aurix/features/settings/settings_screen.dart';
 import 'package:aurix/features/splash/splash_screen.dart';
@@ -15,6 +18,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/app_harness.dart';
+import '../support/fake_ai.dart';
+
+const _sampleAnswer = '''Here is a simple plan for today, Baibhav:
+
+## Morning
+1. **Geography:** Climate and Soil, 45 minutes
+2. Quick revision of *Water Resources*
+
+## Evening
+- Computer Applications: practise `for` loops
+- 20 minutes of past papers
+
+> Small steps every day beat one big push.''';
 
 // Screenshots of each screen at phone sizes that cover the OPPO phones and
 // the iPhone 16 Pro. CI runs these with --update-goldens and sends the
@@ -188,6 +204,41 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('screens/home_hindi_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Empty chat on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpScreen(
+        tester,
+        const ChatScreen(),
+        prefs: {...onboardedPrefs, 'settings.name': 'Baibhav'},
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/chat_empty_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Chat conversation on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpScreen(
+        tester,
+        const ChatScreen(),
+        prefs: {...onboardedPrefs, 'settings.name': 'Baibhav'},
+        extra: [
+          aiGatewayProvider.overrideWithValue(ScriptedGateway(_sampleAnswer)),
+          clockProvider.overrideWithValue(() => DateTime(2026, 12, 11, 18, 5)),
+        ],
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('suggestion-0')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/chat_${device.name}.png'),
       );
     });
   }

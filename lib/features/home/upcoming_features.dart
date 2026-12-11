@@ -18,8 +18,8 @@ class UpcomingFeature {
 /// Order follows the roadmap.
 const List<UpcomingFeature> upcomingFeatures = [
   UpcomingFeature(
-    title: 'AI chat',
-    arrives: 'Days 8–15',
+    title: 'Real AI answers',
+    arrives: 'Days 11–15',
     icon: Icons.chat_bubble_outline,
   ),
   UpcomingFeature(

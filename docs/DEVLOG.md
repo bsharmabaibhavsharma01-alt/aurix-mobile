@@ -2,6 +2,29 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 8–10 — 2026-12-11
+
+Built:
+- Chat tab is now a real chat screen: AURIX header with a status dot, starter suggestions in your language, and a "How can I help, Baibhav?" welcome.
+- Bubbles: yours on the right in the purple gradient, AURIX's on the left with a cyan edge and the AURIX logo. Time and which brain answered (Gemini, Groq, Offline, Demo) under each answer.
+- Answers stream in word by word with a blinking cursor; three bouncing dots while AURIX thinks.
+- Answers understand simple Markdown: headings, bullet and numbered lists, quotes, **bold**, *italic*, `code`, and code blocks with a copy button (JetBrains Mono font, SIL OFL).
+- Send button turns into Stop while AURIX writes; a stopped answer keeps its text and offers "Answer again".
+- Errors show in red under the answer with a Retry button.
+- Long press a bubble: Copy, Answer again, Edit and send again (your messages), Delete.
+- New chat button (asks first), "jump to latest" button when you scroll up, message limit of 4,000 characters, mic button (voice arrives in Month 2).
+- AURIX's AI gateway design: the chat asks one gateway for an answer; Days 11–15 plug Gemini, Groq and offline replies into it. Until then a demo brain answers.
+
+Tests: Markdown parsing, chat controller (send, stream, stop, retry, errors, history limit, clear), chat screen (suggestions, sending, stop, retry, copy, new chat). 62 in total. Screenshots: empty chat and a conversation.
+
+Status: waiting for CI.
+
+Phone check for Days 8–10:
+1. Open the Chat tab: it greets you by name with four suggestions.
+2. Tap a suggestion: your bubble appears, then the demo answer types itself out.
+3. Send another message and tap Stop while it types: the text stays and "Answer again" appears.
+4. Long press any bubble → Copy, then paste it somewhere.
+
 ## Days 6–7 — 2026-12-11
 
 Built:
@@ -13,9 +36,9 @@ Built:
 - New packages: shared_preferences (settings), flutter_secure_storage (keys), http (for the AI on Days 11–15).
 - Flutter is now also installed in Claude's workspace, so every test runs before each push.
 
-Tests: settings, greeting, Hindi date, key masking and warnings, secret store, welcome flow, Settings → Home name and language, key save/remove. Screenshots: welcome, settings, Home in Hindi.
+Tests: settings, greeting, Hindi date, key masking and warnings, secret store, welcome flow, Settings → Home name and language, key save/remove (41 in total, all passing on the first CI run). Screenshots: welcome, settings, Home in Hindi.
 
-Status: waiting for CI.
+Status: Built. CI build 8 published AURIX-0.1.8.apk. Not yet verified on a phone.
 
 Phone check for Days 6–7:
 1. Install the new APK over the old one. The welcome screen appears once: type your name, pick a language, tap "Let's go".

@@ -13,6 +13,9 @@ abstract final class AurixTheme {
   static const String hindiFont = 'NotoSansDevanagari';
   static const List<String> fallbackFonts = [hindiFont];
 
+  /// Fixed-width font for code in chat answers.
+  static const String monoFont = 'JetBrainsMono';
+
   /// Type scale. Display styles use Orbitron; everything else uses Inter.
   static const TextTheme textTheme = TextTheme(
     displayLarge: TextStyle(

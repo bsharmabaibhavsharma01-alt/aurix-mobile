@@ -49,13 +49,13 @@ void main() {
     await pumpScreen(tester, const HomeScreen());
     await tester.pump(const Duration(milliseconds: 200));
 
-    final tile = find.text('AI chat');
+    final tile = find.text('Real AI answers');
     await tester.scrollUntilVisible(tile, 150);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('AI chat arrives in Days 8–15.'), findsOneWidget);
+    expect(find.text('Real AI answers arrives in Days 11–15.'), findsOneWidget);
   });
 
   testWidgets('Pull down on Home refreshes it', (tester) async {

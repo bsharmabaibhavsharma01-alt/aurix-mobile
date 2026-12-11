@@ -11,5 +11,7 @@ void registerFontLicenses() {
     final hindi =
         await rootBundle.loadString('assets/fonts/OFL-NotoSansDevanagari.txt');
     yield LicenseEntryWithLineBreaks(const ['Noto Sans Devanagari font'], hindi);
+    final mono = await rootBundle.loadString('assets/fonts/OFL-JetBrainsMono.txt');
+    yield LicenseEntryWithLineBreaks(const ['JetBrains Mono font'], mono);
   });
 }
