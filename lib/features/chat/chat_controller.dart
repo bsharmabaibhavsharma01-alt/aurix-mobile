@@ -7,7 +7,10 @@ import '../../core/ai/ai_gateway.dart';
 import '../../core/ai/ai_types.dart';
 import '../../core/ai/persona.dart';
 import '../../core/ai/prompt_builder.dart';
+import '../../core/memory/memory.dart';
+import '../../core/memory/memory_commands.dart';
 import '../../core/safety/safety.dart';
+import '../../core/settings/app_language.dart';
 import '../../core/settings/settings_controller.dart';
 import 'chat_message.dart';
 import 'chat_repository.dart';
@@ -65,6 +68,8 @@ class ChatController extends Notifier<ChatState> {
     ref.listen(safetyProvider, (previous, next) {
       if (next.emergencyStop) stop();
     });
+    // Load saved memories now, so the first question already uses them.
+    ref.listen(memoriesProvider, (_, __) {});
     return const ChatState();
   }
 
@@ -81,6 +86,12 @@ class ChatController extends Notifier<ChatState> {
         settings: ref.read(settingsProvider),
         persona: ref.read(personaProvider),
         now: _now(),
+        memories: ref.read(memoryEnabledProvider)
+            ? [
+                for (final m in ref.read(memoriesProvider).take(promptMemories))
+                  m.text,
+              ]
+            : const [],
       );
 
   /// Sends the user's message and starts AURIX's answer.
@@ -121,7 +132,151 @@ class ChatController extends Notifier<ChatState> {
       state = _with([...state.messages, blocked]);
       return;
     }
+    final command = parseMemoryCommand(limited);
+    if (command != null) {
+      _answerMemory(command);
+      return;
+    }
+    _offerToRemember(limited);
     _startReply();
+  }
+
+  /// Picks the line for the app language: English, Hinglish or Hindi.
+  String _say(String english, String hinglish, String hindi) =>
+      switch (ref.read(settingsProvider).language) {
+        AppLanguage.english => english,
+        AppLanguage.hinglish => hinglish,
+        AppLanguage.hindi => hindi,
+      };
+
+  /// Adds a finished AURIX message written on the phone (no AI needed).
+  void _localAnswer(String text) {
+    final answer = ChatMessage(
+      id: _newId(),
+      author: ChatAuthor.aurix,
+      text: text,
+      createdAt: _now(),
+      engine: AiEngine.offline,
+    );
+    state = _with([...state.messages, answer]);
+    _saveAnswer(answer.id);
+  }
+
+  void _answerMemory(MemoryCommand command) {
+    final memories = ref.read(memoriesProvider.notifier);
+    final offers = ref.read(memoryOfferProvider.notifier);
+    if (!ref.read(memoryEnabledProvider)) {
+      _localAnswer(_say(
+        'Memory is off, so I am not keeping anything. You can turn it on in '
+            'Settings → Memory.',
+        'Memory abhi off hai, isliye main kuch yaad nahi rakh raha. '
+            'Settings → Memory mein on kar sakte ho.',
+        'मेमोरी अभी बंद है, इसलिए मैं कुछ याद नहीं रख रहा। '
+            'Settings → Memory में चालू कर सकते हैं।',
+      ));
+      return;
+    }
+    switch (command) {
+      case RememberCommand(:final fact):
+        final clean = cleanMemory(fact);
+        if (memories.contains(clean)) {
+          _localAnswer(_say(
+            'I already remember that: **$clean**',
+            'Ye mujhe pehle se yaad hai: **$clean**',
+            'यह मुझे पहले से याद है: **$clean**',
+          ));
+          return;
+        }
+        final level =
+            ref.read(safetyProvider).levelOf(ActionKind.rememberFacts);
+        if (level == SafetyLevel.blocked) {
+          _localAnswer(_say(
+            'Remembering facts is blocked in Settings → Safety, so I did not '
+                'save it.',
+            'Settings → Safety mein yaad rakhna blocked hai, isliye save nahi '
+                'kiya.',
+            'Settings → Safety में याद रखना बंद है, इसलिए सेव नहीं किया।',
+          ));
+        } else if (level == SafetyLevel.askFirst) {
+          offers.offer(MemoryOffer.save(clean));
+          _localAnswer(_say(
+            'Should I remember this? **$clean**\nTap **Remember** below to '
+                'save it.',
+            'Kya main ye yaad rakhun? **$clean**\nSave karne ke liye neeche '
+                '**Remember** dabao.',
+            'क्या मैं यह याद रखूँ? **$clean**\nसेव करने के लिए नीचे '
+                '**Remember** दबाएँ।',
+          ));
+        } else {
+          memories.add(clean);
+          ref
+              .read(safetyProvider.notifier)
+              .check(ActionKind.rememberFacts, detail: clean);
+          _localAnswer(_say(
+            'Got it, I will remember: **$clean**',
+            'Theek hai, yaad rakh liya: **$clean**',
+            'ठीक है, याद रख लिया: **$clean**',
+          ));
+        }
+      case ForgetCommand(:final what):
+        final found = memories.find(what);
+        if (found.isEmpty) {
+          _localAnswer(_say(
+            'I could not find a memory about "$what". Open Settings → Memory '
+                'to see everything I remember.',
+            '"$what" ke baare mein koi memory nahi mili. Sab dekhne ke liye '
+                'Settings → Memory kholo.',
+            '"$what" के बारे में कोई मेमोरी नहीं मिली। सब देखने के लिए '
+                'Settings → Memory खोलें।',
+          ));
+          return;
+        }
+        offers.offer(MemoryOffer.forget(found));
+        final list = found.map((m) => '- ${m.text}').join('\n');
+        _localAnswer(_say(
+          'I found this:\n$list\nTap **Forget** below to delete it.',
+          'Ye mila:\n$list\nDelete karne ke liye neeche **Forget** dabao.',
+          'यह मिला:\n$list\nमिटाने के लिए नीचे **Forget** दबाएँ।',
+        ));
+      case ListMemoriesCommand():
+        final all = ref.read(memoriesProvider);
+        if (all.isEmpty) {
+          _localAnswer(_say(
+            'I do not remember anything about you yet. Say "remember that …" '
+                'and I will keep it.',
+            'Abhi mujhe tumhare baare mein kuch yaad nahi hai. "yaad rakho '
+                'ki …" bolo, main yaad rakh lunga.',
+            'अभी मुझे आपके बारे में कुछ याद नहीं है। "याद रखो कि …" '
+                'बोलिए, मैं याद रख लूँगा।',
+          ));
+          return;
+        }
+        final shown = all.take(20).map((m) => '- ${m.text}').join('\n');
+        final more = all.length > 20 ? '\n…and ${all.length - 20} more.' : '';
+        _localAnswer(_say(
+          'Here is what I remember:\n$shown$more\n\nYou can edit these in '
+              'Settings → Memory.',
+          'Mujhe ye yaad hai:\n$shown$more\n\nSettings → Memory mein '
+              'badal sakte ho.',
+          'मुझे यह याद है:\n$shown$more\n\nSettings → Memory में '
+              'बदल सकते हैं।',
+        ));
+    }
+  }
+
+  /// When a message states a lasting fact ("my exam is on 4 January"),
+  /// offers to remember it. Nothing is saved without the user's tap.
+  void _offerToRemember(String text) {
+    if (!ref.read(memoryEnabledProvider)) return;
+    final level = ref.read(safetyProvider).levelOf(ActionKind.rememberFacts);
+    if (level == SafetyLevel.blocked) return;
+    final fact = suggestMemory(text);
+    if (fact == null) return;
+    final clean = cleanMemory(fact);
+    if (ref.read(memoriesProvider.notifier).contains(clean)) return;
+    ref
+        .read(memoryOfferProvider.notifier)
+        .offer(MemoryOffer.save(clean, source: MemorySource.suggested));
   }
 
   void _startReply() {

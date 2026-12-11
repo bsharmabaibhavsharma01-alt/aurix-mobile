@@ -8,6 +8,7 @@ import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:aurix/features/chat/widgets/markdown_lite.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aurix/core/memory/memory.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,6 +25,7 @@ Future<ProviderContainer> _container(
       sharedPreferencesProvider.overrideWithValue(prefs),
       secretStoreProvider.overrideWithValue(MemorySecretStore()),
       chatRepositoryProvider.overrideWithValue(repo ?? MemoryChatRepository()),
+      memoryStoreProvider.overrideWithValue(InMemoryMemoryStore()),
       aiGatewayProvider.overrideWithValue(gateway),
       clockProvider.overrideWithValue(() => DateTime(2026, 12, 11, 10)),
     ],

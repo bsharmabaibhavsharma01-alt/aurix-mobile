@@ -23,8 +23,8 @@
 | Test suite: journey test, coverage in CI report | Days 26–28 | Built (CI passed) |
 | Fixes: internet permission in release builds, no cloud backup, longer AI wait | Days 29–30 | Built (CI passed, awaiting phone check) |
 | Voice input (Hindi, English), read answers aloud, voice settings | Days 31–35 | Built (CI passed, awaiting phone check) |
-| Voice mode (hands-free talk loop) | Days 36–40 | Built (CI pending) |
-| Memory: remember, forget, memory screen | Days 41–60 | Planned |
+| Voice mode (hands-free talk loop) | Days 36–40 | Built (CI passed, awaiting phone check) |
+| Memory: remember and forget in chat (English, Hinglish, Hindi), suggested facts, Memory screen, used in every answer | Days 41–60 | Built (CI pending) |
 | Reminders, alarms, calendar, study | Month 3 | Planned |
 | Files, documents, research, news | Month 4 | Planned |
 | AI agent, phone integrations | Month 5 | Planned |

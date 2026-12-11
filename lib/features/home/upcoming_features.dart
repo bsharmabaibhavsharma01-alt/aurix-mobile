@@ -18,16 +18,6 @@ class UpcomingFeature {
 /// Order follows the roadmap.
 const List<UpcomingFeature> upcomingFeatures = [
   UpcomingFeature(
-    title: 'Voice in Hindi and English',
-    arrives: 'Month 2',
-    icon: Icons.mic_none,
-  ),
-  UpcomingFeature(
-    title: 'Personal memory',
-    arrives: 'Month 2',
-    icon: Icons.psychology_outlined,
-  ),
-  UpcomingFeature(
     title: 'Reminders and alarms',
     arrives: 'Month 3',
     icon: Icons.alarm,

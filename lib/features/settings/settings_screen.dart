@@ -13,6 +13,7 @@ import '../../core/widgets/aurix_card.dart';
 import '../../core/widgets/aurix_section_header.dart';
 import '../../core/widgets/aurix_text_field.dart';
 import '../../app/router.dart';
+import '../../core/memory/memory.dart';
 import '../../core/safety/safety.dart';
 import '../../core/safety/safety_ui.dart';
 import '../chat/chat_controller.dart';
@@ -211,6 +212,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           ref.watch(safetyProvider).emergencyStop
                               ? 'Emergency stop is ON'
                               : 'Safety controls',
+                          style: textTheme.titleSmall,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AurixColors.textSecondary,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AurixSpacing.xxl),
+                const AurixSectionHeader(
+                  title: 'Memory',
+                  subtitle: 'Facts AURIX keeps about you, on this phone only.',
+                ),
+                const SizedBox(height: AurixSpacing.md),
+                AurixCard(
+                  key: const Key('settings-memory'),
+                  onTap: () => context.push(AurixRoutes.memory),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.psychology_outlined,
+                        color: AurixColors.purple,
+                      ),
+                      const SizedBox(width: AurixSpacing.md),
+                      Expanded(
+                        child: Text(
+                          !ref.watch(memoryEnabledProvider)
+                              ? 'Memory is off'
+                              : switch (ref.watch(memoriesProvider).length) {
+                                  0 => 'Nothing remembered yet',
+                                  1 => '1 memory',
+                                  final n => '$n memories',
+                                },
+                          key: const Key('settings-memory-count'),
                           style: textTheme.titleSmall,
                         ),
                       ),

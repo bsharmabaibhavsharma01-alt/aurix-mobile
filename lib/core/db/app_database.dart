@@ -54,17 +54,32 @@ class AuditEntries extends Table {
   TextColumn get detail => text().withDefault(const Constant(''))();
 }
 
-@DriftDatabase(tables: [Conversations, Messages, AuditEntries])
+/// Facts the user asked AURIX to remember (Days 41–60).
+class Memories extends Table {
+  TextColumn get id => text()();
+  TextColumn get content => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// "you" (typed or said by the user) or "suggested" (AURIX noticed it
+  /// and the user approved).
+  TextColumn get source => text().withDefault(const Constant('you'))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [Conversations, Messages, AuditEntries, Memories])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
           if (from < 2) await m.createTable(auditEntries);
+          if (from < 3) await m.createTable(memories);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

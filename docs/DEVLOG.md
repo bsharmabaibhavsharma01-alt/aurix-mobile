@@ -2,6 +2,26 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 41–60 — 2026-12-11 (Month 2 finish: memory)
+
+Built (personal memory):
+- Say or type "remember that my exam is on 4 January", "yaad rakho ki …", "… yaad rakhna" or "याद रखो कि …" and AURIX saves it at once, without using the AI.
+- "forget …", "… bhool jao" or "… भूल जाओ" finds the matching memory and deletes it after one tap on Forget.
+- "what do you remember?", "kya yaad hai?" lists what AURIX knows.
+- When a message states a lasting fact ("my birthday is on 5 May", "mera naam …"), a small card above the chat box offers to remember it. Nothing is saved without the tap.
+- Every answer now uses the saved memories (up to 40, newest first) in the instructions sent to Gemini or Groq.
+- Memory screen (More → Memory, or Settings → Memory): add, edit, forget one, forget everything, and a switch to turn memory off.
+- Safety: "Remember facts" follows its safety level (Safe saves at once, Ask first waits for a tap, Blocked refuses). Forgetting uses the "Delete" rule. Everything is in the audit log.
+- Stored in the same encrypted database (version 3, with an upgrade that keeps old chats; a test checks the upgrade). Up to 200 memories; the oldest go first.
+- Replies to memory commands follow the app language (English, Hinglish, Hindi).
+- Home no longer lists voice and memory as "coming soon".
+
+Status: waiting for CI.
+
+Phone check: in Chat say "yaad rakho ki mera exam 4 January ko hai", then ask "mera exam kab hai?" (needs a Gemini key). Open More → Memory and edit or forget it.
+
+Month 2 summary (Days 31–60): voice input and read-aloud in Hindi and English, hands-free voice mode, voice settings, and personal memory.
+
 ## Days 36–40 — 2026-12-11
 
 Built (hands-free voice mode):
@@ -13,7 +33,7 @@ Built (hands-free voice mode):
 - Chat does not read the same answer twice while voice mode is open.
 - Tests: the full loop, "bas" pause, interrupting, a microphone problem and retry, Hindi, opening from Home and Chat.
 
-Status: waiting for CI.
+Status: Built. CI build 18 published AURIX-0.1.18.apk (coverage 92.9%). Not yet verified on a phone.
 
 Phone check: open Talk on Home, ask two questions one after the other without touching the screen, then say "bas".
 

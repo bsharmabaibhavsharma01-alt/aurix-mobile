@@ -10,6 +10,7 @@ import 'package:aurix/features/chat/conversations_screen.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aurix/core/memory/memory.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -174,6 +175,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           secretStoreProvider.overrideWithValue(MemorySecretStore()),
           chatRepositoryProvider.overrideWithValue(repo),
+          memoryStoreProvider.overrideWithValue(DriftMemoryStore(db)),
           aiGatewayProvider.overrideWithValue(gateway),
         ],
       );

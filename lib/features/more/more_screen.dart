@@ -47,6 +47,13 @@ const List<_MoreItem> _items = [
     route: AurixRoutes.safety,
   ),
   _MoreItem(
+    id: 'memory',
+    title: 'Memory',
+    subtitle: 'What AURIX remembers about you',
+    icon: Icons.psychology_outlined,
+    route: AurixRoutes.memory,
+  ),
+  _MoreItem(
     id: 'history',
     title: 'Chat history',
     subtitle: 'Your saved, encrypted conversations',

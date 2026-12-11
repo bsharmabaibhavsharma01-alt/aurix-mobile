@@ -6,10 +6,14 @@ import 'persona.dart';
 /// Builds the instructions sent with every question: who AURIX is, who the
 /// user is, today's date, and how to answer (personality, length,
 /// language). Kept in one place so every brain gets the same rules.
+/// Most memories sent with each question.
+const int promptMemories = 40;
+
 String buildSystemPrompt({
   required AppSettings settings,
   required Persona persona,
   required DateTime now,
+  List<String> memories = const [],
 }) {
   final name = settings.firstName;
   final when = '${formatLongDate(now)} ${now.year}, ${formatTime(now)}';
@@ -56,6 +60,12 @@ String buildSystemPrompt({
       '"""',
       persona.aboutMe,
       '"""',
+    ],
+    if (memories.isNotEmpty) ...[
+      '',
+      'Facts the user asked you to remember (newest first; use them when '
+          'they help, and do not repeat them back unless asked):',
+      for (final m in memories) '- $m',
     ],
   ].join('\n');
 }

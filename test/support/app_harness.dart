@@ -4,6 +4,7 @@ import 'package:aurix/app/theme/aurix_theme.dart';
 import 'package:aurix/core/safety/safety.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
+import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/voice/voice.dart';
 import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ Future<List<Override>> testOverrides({
   SecretStore? secrets,
   ChatRepository? chats,
   AuditLog? audit,
+  MemoryStore? memories,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -36,6 +38,7 @@ Future<List<Override>> testOverrides({
     secretStoreProvider.overrideWithValue(secrets ?? MemorySecretStore()),
     chatRepositoryProvider.overrideWithValue(chats ?? MemoryChatRepository()),
     auditLogProvider.overrideWithValue(audit ?? MemoryAuditLog()),
+    memoryStoreProvider.overrideWithValue(memories ?? InMemoryMemoryStore()),
     voiceInputProvider.overrideWithValue(mic ?? FakeVoiceInput()),
     voiceOutputProvider.overrideWithValue(speaker ?? FakeVoiceOutput()),
     ...extra,
@@ -50,6 +53,7 @@ Future<void> pumpScreen(
   SecretStore? secrets,
   ChatRepository? chats,
   AuditLog? audit,
+  MemoryStore? memories,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -61,6 +65,7 @@ Future<void> pumpScreen(
       secrets: secrets,
       chats: chats,
       audit: audit,
+      memories: memories,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -87,6 +92,7 @@ Future<void> pumpAurixApp(
   SecretStore? secrets,
   ChatRepository? chats,
   AuditLog? audit,
+  MemoryStore? memories,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -97,6 +103,7 @@ Future<void> pumpAurixApp(
       secrets: secrets,
       chats: chats,
       audit: audit,
+      memories: memories,
       mic: mic,
       speaker: speaker,
       extra: extra,

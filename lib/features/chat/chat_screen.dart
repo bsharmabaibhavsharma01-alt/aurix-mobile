@@ -16,6 +16,7 @@ import 'chat_suggestions.dart';
 import '../home/greeting.dart';
 import '../../core/voice/voice.dart';
 import '../voice/listening_sheet.dart';
+import '../memory/memory_offer_card.dart';
 import 'widgets/chat_input.dart';
 import 'widgets/markdown_lite.dart';
 import 'widgets/message_bubble.dart';
@@ -316,6 +317,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                         ],
                       ),
               ),
+              const MemoryOfferCard(),
               ChatInput(
                 controller: _input,
                 focusNode: _focus,
