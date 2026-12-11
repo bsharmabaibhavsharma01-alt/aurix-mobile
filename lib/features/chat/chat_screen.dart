@@ -201,7 +201,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
           before.isStreaming &&
           after.state == MessageState.done &&
           !after.isUser &&
-          ref.read(voiceSettingsProvider).readAloud) {
+          ref.read(voiceSettingsProvider).readAloud &&
+          !ref.read(voiceModeActiveProvider)) {
         _speak(after);
       }
     });
@@ -430,6 +431,13 @@ class _ChatHeader extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          IconButton(
+            key: const Key('chat-voice-mode'),
+            tooltip: 'Talk hands-free',
+            onPressed: () => context.push(AurixRoutes.voice),
+            icon: const Icon(Icons.graphic_eq),
+            color: AurixColors.purple,
           ),
           IconButton(
             key: const Key('chat-history'),

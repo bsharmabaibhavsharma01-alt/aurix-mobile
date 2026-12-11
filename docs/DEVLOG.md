@@ -2,6 +2,21 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 36–40 — 2026-12-11
+
+Built (hands-free voice mode):
+- A full-screen voice mode: AURIX listens, sends your question, reads the answer aloud, then listens again, so you can talk without touching the phone.
+- Tap the orb to finish speaking, to stop a slow answer, or to interrupt AURIX while it speaks.
+- Say "stop" or "bas" to pause the hands-free loop; tap the orb to start again.
+- It uses the same conversation as Chat, so everything said is saved in chat history.
+- Opens from the new "Talk" quick action on Home (it replaces Design, which stays in More) and from the wave button in the Chat header.
+- Chat does not read the same answer twice while voice mode is open.
+- Tests: the full loop, "bas" pause, interrupting, a microphone problem and retry, Hindi, opening from Home and Chat.
+
+Status: waiting for CI.
+
+Phone check: open Talk on Home, ask two questions one after the other without touching the screen, then say "bas".
+
 ## Days 31–35 — 2026-12-11 (Month 2 starts: voice)
 
 Built:
@@ -13,7 +28,7 @@ Built:
 - Android: microphone permission and the speech and text-to-speech service queries Android 11+ needs. iPhone: microphone and speech recognition descriptions.
 - Tests with a fake microphone and speaker: speaking sends, auto-send off fills the box, a microphone problem, read aloud by tap and automatically, settings saved.
 
-Status: waiting for CI.
+Status: Built. CI build 17 published AURIX-0.1.17.apk (147 tests, coverage 92.7%). Not yet verified on a phone.
 
 Phone check: tap the mic in Chat, allow the microphone, say "aaj ka plan batao", and check that the words appear and AURIX answers. Then tap the speaker on the answer. Hindi speech needs the phone's Google voice typing with Hindi downloaded.
 

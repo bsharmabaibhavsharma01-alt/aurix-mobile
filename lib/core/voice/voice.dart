@@ -368,3 +368,17 @@ final voiceLocaleProvider = Provider<String>((ref) {
   final app = ref.watch(settingsProvider).language;
   return voice.language.localeFor(app);
 });
+
+/// True while the hands-free voice mode screen is open, so Chat does not
+/// read the same answer aloud a second time.
+final voiceModeActiveProvider =
+    NotifierProvider<VoiceModeActive, bool>(VoiceModeActive.new);
+
+class VoiceModeActive extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) {
+    if (ref.mounted) state = value;
+  }
+}

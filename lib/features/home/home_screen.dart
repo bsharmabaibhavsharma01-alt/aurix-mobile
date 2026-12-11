@@ -402,7 +402,7 @@ const List<_QuickAction> _quickActions = [
     AurixRoutes.planner,
   ),
   _QuickAction('study', 'Study', Icons.school_outlined, AurixRoutes.study),
-  _QuickAction('design', 'Design', Icons.palette_outlined, AurixRoutes.design),
+  _QuickAction('talk', 'Talk', Icons.graphic_eq, AurixRoutes.voice),
 ];
 
 class _QuickActions extends StatelessWidget {
@@ -410,7 +410,7 @@ class _QuickActions extends StatelessWidget {
 
   void _open(BuildContext context, _QuickAction action) {
     // Tabs switch with go; full-screen pages open on top with push.
-    if (action.route == AurixRoutes.design) {
+    if (action.route == AurixRoutes.voice) {
       context.push(action.route);
     } else {
       context.go(action.route);
