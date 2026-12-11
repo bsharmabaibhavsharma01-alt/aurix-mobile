@@ -95,7 +95,7 @@ void main() {
         MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: AurixTheme.dark(),
-          home: const HomeScreen(),
+          home: HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 30)),
         ),
       );
       await tester.pump(const Duration(milliseconds: 400));

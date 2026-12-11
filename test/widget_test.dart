@@ -27,20 +27,24 @@ void main() {
     expect(find.byType(SplashScreen), findsNothing);
   });
 
-  testWidgets('Home shows build progress and upcoming features',
+  testWidgets('Home greets by time of day and shows progress',
       (tester) async {
     await tester.pumpWidget(
-      MaterialApp(theme: AurixTheme.dark(), home: const HomeScreen()),
+      MaterialApp(
+        theme: AurixTheme.dark(),
+        home: HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 5)),
+      ),
     );
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text("Hello, I'm AURIX"), findsOneWidget);
-    expect(find.text('Development progress'), findsOneWidget);
+    expect(find.text('Good morning'), findsOneWidget);
+    expect(find.text('Friday, 11 December'), findsOneWidget);
+    expect(find.text('9:05 AM'), findsOneWidget);
+    expect(find.byKey(const Key('home-today')), findsOneWidget);
     expect(
       find.text('Day ${BuildInfo.devDay} of ${BuildInfo.plannedDays}'),
       findsOneWidget,
     );
-    expect(find.text('AI chat'), findsOneWidget);
   });
 
   testWidgets('Tapping a feature tile says when it arrives', (tester) async {
@@ -50,7 +54,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
 
     final tile = find.text('AI chat');
-    await tester.ensureVisible(tile);
+    await tester.scrollUntilVisible(tile, 150);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 300));

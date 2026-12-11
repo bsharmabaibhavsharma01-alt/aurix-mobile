@@ -61,21 +61,9 @@ void main() {
     expect(find.text('Done'), findsOneWidget);
   });
 
-  testWidgets('Home opens the design system screen', (tester) async {
+  testWidgets('Home quick action opens the design system', (tester) async {
     await pumpAurixApp(tester);
-    final button = find.text('View the design system');
-    await tester.scrollUntilVisible(
-      button,
-      120,
-      scrollable: find
-          .descendant(
-            of: find.byKey(const Key('home-screen')),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.tap(button);
+    await tester.tap(find.byKey(const Key('quick-design')));
     await settle(tester);
 
     expect(find.byType(DesignSystemScreen), findsOneWidget);

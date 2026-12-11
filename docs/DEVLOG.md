@@ -2,6 +2,23 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Day 4 — 2026-12-11
+
+Built:
+- Home dashboard: greeting by time of day (morning, afternoon, evening, night) with a matching icon, plus today's date and a live clock that updates each minute.
+- Quick actions: Ask AURIX (Chat tab), Plan day (Planner tab), Study (Study tab), Design (design system).
+- Today card: shows "0 tasks" until the Planner arrives in Month 3, with an Open Planner button.
+- The old welcome card and the design system button are replaced by the greeting card and the quick actions.
+
+Tests: greeting and date/time unit tests, quick action and Today card navigation tests; screenshots use a fixed time so they are repeatable.
+
+Status: waiting for CI.
+
+Phone check for Day 4:
+1. The greeting matches the time of day, and the date and time are right.
+2. Leave Home open for a minute: the clock changes by itself.
+3. Each quick action opens the right tab; Open Planner opens Planner.
+
 ## Day 3 — 2026-12-11
 
 Built:

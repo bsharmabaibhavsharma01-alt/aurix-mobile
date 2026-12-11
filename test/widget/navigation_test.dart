@@ -74,4 +74,24 @@ void main() {
     await settle(tester);
     expect(find.text('Files and documents arrives in Month 4.'), findsWidgets);
   });
+
+  testWidgets('Home quick actions switch tabs', (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('quick-chat')));
+    await settle(tester);
+    expect(_selectedTab(tester), 1);
+
+    await tester.tap(find.byKey(const Key('tab-home')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('quick-study')));
+    await settle(tester);
+    expect(_selectedTab(tester), 3);
+  });
+
+  testWidgets('Today card opens the Planner tab', (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('today-open-planner')));
+    await settle(tester);
+    expect(_selectedTab(tester), 2);
+  });
 }
