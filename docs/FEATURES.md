@@ -4,11 +4,11 @@
 
 | Feature | When | Status |
 | --- | --- | --- |
-| Project structure and CI pipeline | Day 1 | Built (CI pending) |
-| App icon, Android and iPhone | Day 1 | Built (CI pending) |
-| Native start screen | Day 1 | Built (CI pending) |
-| Animated splash | Day 1 | Built (CI pending) |
-| Home, Day 1 version | Day 1 | Built (CI pending) |
+| Project structure and CI pipeline | Day 1 | Built (CI passed, awaiting phone check) |
+| App icon, Android and iPhone | Day 1 | Built (CI passed, awaiting phone check) |
+| Native start screen | Day 1 | Built (CI passed, awaiting phone check) |
+| Animated splash | Day 1 | Built (CI passed, awaiting phone check) |
+| Home, Day 1 version | Day 1 | Built (CI passed, awaiting phone check) |
 | Design system | Day 2 | Planned |
 | Navigation and tabs | Day 3 | Planned |
 | Home dashboard | Days 4–5 | Planned |

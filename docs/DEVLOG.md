@@ -14,7 +14,9 @@ Built:
 
 Tests: 7 unit and widget tests, 8 screenshot tests.
 
-Status: waiting for the first CI run.
+Status: Built. CI build 2 passed (analyze, 7 tests, 8 screenshots) and published AURIX-0.1.2.apk (46.7 MB) on Releases. Build 1 failed one test (it tapped a tile that wasn't drawn yet); the test was fixed. Not yet verified on a phone.
+
+Note: Flutter 3.50 marks `package:flutter/material.dart` as deprecated in favour of `package:material_ui`. Analyzer shows it as info only; the move happens on Day 2.
 
 Phone check for Day 1:
 1. Install the APK from Releases on each Android phone.
