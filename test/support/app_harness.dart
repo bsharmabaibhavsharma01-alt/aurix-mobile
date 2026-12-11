@@ -20,6 +20,8 @@ Future<void> pumpAurixApp(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 600));
   await tester.pump(const Duration(milliseconds: 100));
+  // Home's entrance animation.
+  await tester.pump(const Duration(milliseconds: 600));
 }
 
 /// Lets screen changes and animations finish (the app has looping

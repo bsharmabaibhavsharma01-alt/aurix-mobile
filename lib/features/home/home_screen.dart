@@ -31,8 +31,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _pulse;
+
+  /// Plays once when Home first opens: sections fade and rise one by one.
+  late final AnimationController _entrance;
+  bool _entranceStarted = false;
   late DateTime _now;
   Timer? _minuteTimer;
 
@@ -43,8 +47,41 @@ class _HomeScreenState extends State<HomeScreen>
       vsync: this,
       duration: const Duration(seconds: 4),
     )..repeat(reverse: true);
+    _entrance = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
     _now = widget.clock();
     _scheduleNextMinute();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_entranceStarted) return;
+    _entranceStarted = true;
+    // Respect the phone's "remove animations" setting.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _entrance.value = 1;
+    } else {
+      _entrance.forward();
+    }
+  }
+
+  /// Pull-to-refresh: re-reads the time now; later it will reload tasks,
+  /// reminders and news too.
+  Future<void> _refresh() async {
+    setState(() => _now = widget.clock());
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Home updated'),
+          duration: Duration(seconds: 2),
+        ),
+      );
   }
 
   /// Refreshes the clock at the start of each new minute.
@@ -60,6 +97,7 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   void dispose() {
     _minuteTimer?.cancel();
+    _entrance.dispose();
     _pulse.dispose();
     super.dispose();
   }
@@ -86,40 +124,62 @@ class _HomeScreenState extends State<HomeScreen>
           bottom: false,
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final side = constraints.maxWidth >= 600 ? 32.0 : 20.0;
+              // Phones: 20 side padding. Big screens: content stays 640 wide.
+              final width = constraints.maxWidth;
+              final side = width > 720
+                  ? (width - 640) / 2
+                  : (width >= 600 ? 32.0 : 20.0);
+              Widget enter(int order, Widget child) => _Entrance(
+                    animation: _entrance,
+                    order: order,
+                    child: child,
+                  );
               EdgeInsets row(double top) =>
                   EdgeInsets.fromLTRB(side, top, side, 0);
 
-              return CustomScrollView(
+              return RefreshIndicator(
+                color: AurixColors.cyan,
+                backgroundColor: AurixColors.surfaceHigh,
+                onRefresh: _refresh,
+                child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(side, 12, side, 0),
-                    sliver: SliverToBoxAdapter(child: _Header(pulse: _pulse)),
+                    sliver: SliverToBoxAdapter(
+                      child: enter(0, _Header(pulse: _pulse)),
+                    ),
                   ),
                   SliverPadding(
                     padding: row(AurixSpacing.xl),
                     sliver: SliverToBoxAdapter(
-                      child: _GreetingCard(now: _now, pulse: _pulse),
+                      child: enter(1, _GreetingCard(now: _now, pulse: _pulse)),
                     ),
                   ),
                   SliverPadding(
                     padding: row(AurixSpacing.lg),
-                    sliver: const SliverToBoxAdapter(child: _QuickActions()),
+                    sliver: SliverToBoxAdapter(
+                      child: enter(2, const _QuickActions()),
+                    ),
                   ),
                   SliverPadding(
                     padding: row(AurixSpacing.lg),
-                    sliver: const SliverToBoxAdapter(child: _TodayCard()),
+                    sliver: SliverToBoxAdapter(
+                      child: enter(3, const _TodayCard()),
+                    ),
                   ),
                   SliverPadding(
                     padding: row(AurixSpacing.lg),
-                    sliver: const SliverToBoxAdapter(child: _ProgressCard()),
+                    sliver: SliverToBoxAdapter(
+                      child: enter(4, const _ProgressCard()),
+                    ),
                   ),
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(side, 28, side, 12),
                     sliver: SliverToBoxAdapter(
-                      child: Text(
-                        'Coming to AURIX',
-                        style: textTheme.titleLarge,
+                      child: enter(
+                        5,
+                        Text('Coming to AURIX', style: textTheme.titleLarge),
                       ),
                     ),
                   ),
@@ -141,9 +201,12 @@ class _HomeScreenState extends State<HomeScreen>
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
                           final feature = upcomingFeatures[index];
-                          return _FeatureTile(
-                            feature: feature,
-                            onTap: () => _showComingSoon(feature),
+                          return enter(
+                            6,
+                            _FeatureTile(
+                              feature: feature,
+                              onTap: () => _showComingSoon(feature),
+                            ),
                           );
                         },
                         childCount: upcomingFeatures.length,
@@ -151,11 +214,45 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ),
                 ],
+                ),
               );
             },
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Fades and lifts a section into place; later sections start a bit later.
+class _Entrance extends StatelessWidget {
+  const _Entrance({
+    required this.animation,
+    required this.order,
+    required this.child,
+  });
+
+  final Animation<double> animation;
+  final int order;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final begin = (order * 0.08).clamp(0.0, 0.6).toDouble();
+    final curve = Interval(begin, begin + 0.4, curve: Curves.easeOutCubic);
+    return AnimatedBuilder(
+      animation: animation,
+      builder: (context, child) {
+        final t = curve.transform(animation.value);
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, 16 * (1 - t)),
+            child: child,
+          ),
+        );
+      },
+      child: child,
     );
   }
 }

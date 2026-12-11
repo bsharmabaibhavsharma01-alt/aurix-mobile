@@ -2,6 +2,22 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Day 5 — 2026-12-11
+
+Built:
+- Home entrance animation: sections fade and rise one after another the first time Home opens (0.9 s). Skipped when the phone's "remove animations" setting is on.
+- Pull to refresh on Home: re-reads the time and confirms with "Home updated". Later it will reload tasks, reminders and news.
+- Big screens (tablets, landscape): Home content stays 640 wide in the centre.
+
+Tests: pull-to-refresh and reduced-motion tests.
+
+Status: waiting for CI.
+
+Phone check for Day 5:
+1. Open the app: on Home, cards slide in one after another.
+2. Pull Home down: a cyan spinner appears, then "Home updated".
+3. Optional: turn on Settings → Accessibility → Remove animations; Home then appears without the slide-in.
+
 ## Day 4 — 2026-12-11
 
 Built:

@@ -98,7 +98,7 @@ void main() {
           home: HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 30)),
         ),
       );
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 1000));
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('screens/home_${device.name}.png'),

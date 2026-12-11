@@ -61,4 +61,47 @@ void main() {
 
     expect(find.text('AI chat arrives in Days 8–15.'), findsOneWidget);
   });
+
+  testWidgets('Pull down on Home refreshes it', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(theme: AurixTheme.dark(), home: const HomeScreen()),
+    );
+    await tester.pump(const Duration(seconds: 1));
+
+    await tester.fling(
+      find.byType(CustomScrollView),
+      const Offset(0, 300),
+      1000,
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.text('Home updated'), findsOneWidget);
+  });
+
+  testWidgets('Home skips the entrance animation when animations are off',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AurixTheme.dark(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: child!,
+        ),
+        home: const HomeScreen(),
+      ),
+    );
+    await tester.pump();
+
+    final opacity = tester.widget<Opacity>(
+      find
+          .ancestor(
+            of: find.byKey(const Key('home-greeting')),
+            matching: find.byType(Opacity),
+          )
+          .first,
+    );
+    expect(opacity.opacity, 1);
+  });
 }
