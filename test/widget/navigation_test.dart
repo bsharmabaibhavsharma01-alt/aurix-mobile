@@ -90,6 +90,7 @@ void main() {
 
   testWidgets('Today card opens the Planner tab', (tester) async {
     await pumpAurixApp(tester);
+    await scrollTo(tester, find.byKey(const Key('today-open-planner')));
     await tester.tap(find.byKey(const Key('today-open-planner')));
     await settle(tester);
     expect(_selectedTab(tester), 2);

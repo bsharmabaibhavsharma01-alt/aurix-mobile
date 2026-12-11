@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/build_info.dart';
 import '../../app/router.dart';
 import '../../app/theme/aurix_colors.dart';
+import '../../core/ai/ai_status.dart';
 import '../../core/design/aurix_tokens.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/settings/settings_controller.dart';
@@ -171,6 +172,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     padding: row(AurixSpacing.lg),
                     sliver: SliverToBoxAdapter(
                       child: enter(2, const _QuickActions()),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: row(AurixSpacing.lg),
+                    sliver: SliverToBoxAdapter(
+                      child: enter(3, const _AiCard()),
                     ),
                   ),
                   SliverPadding(
@@ -428,6 +435,58 @@ class _QuickActions extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Shows whether AURIX's AI brain is ready, with a shortcut to chat or to
+/// add a key.
+class _AiCard extends ConsumerWidget {
+  const _AiCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(aiStatusProvider);
+    final textTheme = Theme.of(context).textTheme;
+    return AurixCard(
+      key: const Key('home-ai'),
+      padding: const EdgeInsets.all(AurixSpacing.lg),
+      onTap: () => status.needsKey
+          ? context.push(AurixRoutes.settings)
+          : context.go(AurixRoutes.chat),
+      child: Row(
+        children: [
+          AurixIconBadge(
+            icon: status.ready ? Icons.psychology_alt : Icons.key_outlined,
+            color: status.ready ? AurixColors.cyan : AurixColors.warning,
+          ),
+          const SizedBox(width: AurixSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('AI brain', style: textTheme.titleSmall),
+                const SizedBox(height: 2),
+                Text(
+                  status.label,
+                  key: const Key('home-ai-status'),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: status.ready
+                        ? AurixColors.success
+                        : AurixColors.warning,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AurixBadge(
+            label: status.needsKey ? 'Add key' : 'Ask',
+            tone: status.needsKey ? AurixTone.warning : AurixTone.info,
+          ),
+        ],
+      ),
     );
   }
 }

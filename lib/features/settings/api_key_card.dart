@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme/aurix_colors.dart';
 import '../../core/ai/ai_keys.dart';
+import '../../core/ai/key_test.dart';
 import '../../core/design/aurix_tokens.dart';
 import '../../core/widgets/aurix_badge.dart';
 import '../../core/widgets/aurix_button.dart';
@@ -16,7 +17,7 @@ class ApiKeyCard extends ConsumerStatefulWidget {
     super.key,
     required this.service,
     required this.role,
-    this.extraActions = const [],
+    this.canTest = false,
   });
 
   final AiService service;
@@ -24,8 +25,8 @@ class ApiKeyCard extends ConsumerStatefulWidget {
   /// "Main brain" or "Backup".
   final String role;
 
-  /// More buttons shown when a key is saved (for example "Test").
-  final List<Widget> extraActions;
+  /// Show a "Test" button that checks the saved key with the service.
+  final bool canTest;
 
   @override
   ConsumerState<ApiKeyCard> createState() => _ApiKeyCardState();
@@ -36,6 +37,7 @@ class _ApiKeyCardState extends ConsumerState<ApiKeyCard> {
   bool _editing = false;
   bool _hidden = true;
   bool _saving = false;
+  bool _testing = false;
   List<String> _warnings = const [];
 
   AiService get _service => widget.service;
@@ -90,6 +92,32 @@ class _ApiKeyCardState extends ConsumerState<ApiKeyCard> {
     if (yes != true) return;
     await ref.read(aiKeysProvider.notifier).remove(_service);
     if (mounted) _snack('${_service.label} key removed.');
+  }
+
+  Future<void> _test(String key) async {
+    setState(() => _testing = true);
+    final result = await testKey(ref, _service, key);
+    if (!mounted) return;
+    setState(() => _testing = false);
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AurixColors.surfaceHigh,
+        icon: Icon(
+          result.ok ? Icons.check_circle : Icons.error_outline,
+          color: result.ok ? AurixColors.success : AurixColors.danger,
+          size: 40,
+        ),
+        title: Text(result.ok ? 'Key works' : 'Key problem'),
+        content: Text(result.message, key: const Key('key-test-result')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
   }
 
   void _snack(String text) {
@@ -182,7 +210,14 @@ class _ApiKeyCardState extends ConsumerState<ApiKeyCard> {
               spacing: AurixSpacing.sm,
               runSpacing: AurixSpacing.sm,
               children: [
-                ...widget.extraActions,
+                if (widget.canTest)
+                  AurixButton(
+                    key: Key('key-test-$id'),
+                    label: 'Test',
+                    icon: Icons.network_check,
+                    loading: _testing,
+                    onPressed: () => _test(saved),
+                  ),
                 AurixButton(
                   key: Key('key-change-$id'),
                   label: 'Change',

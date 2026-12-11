@@ -224,6 +224,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                     onRetry: isLastAnswer && !chat.isReplying
                                         ? ref.read(chatProvider.notifier).retry
                                         : null,
+                                    onOpenSettings: () =>
+                                        context.push(AurixRoutes.settings),
                                   ),
                                 ),
                               );

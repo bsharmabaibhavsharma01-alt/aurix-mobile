@@ -28,19 +28,37 @@ class AiStatus {
 
 final aiStatusProvider = Provider<AiStatus>((ref) {
   final keys = ref.watch(aiKeysProvider).value ?? const AiKeys();
-  if (keys.any) {
+  final gemini = keys.has(AiService.gemini);
+  final groq = keys.has(AiService.groq);
+  if (gemini && groq) {
     return const AiStatus(
-      ready: false,
-      label: 'Demo mode · key saved, AI connects on Day 11',
-      hint: 'Your key is saved. Real AI answers start on Days 11–13; '
-          'until then AURIX replies in demo mode.',
+      ready: true,
+      label: 'Online · Gemini, Groq backup',
+      hint: 'Ask anything. Gemini answers live; Groq steps in if Gemini is '
+          'busy.',
+    );
+  }
+  if (gemini) {
+    return const AiStatus(
+      ready: true,
+      label: 'Online · Gemini',
+      hint: 'Ask anything. Gemini answers live. Add a free Groq key in '
+          'Settings for a backup brain.',
+    );
+  }
+  if (groq) {
+    return const AiStatus(
+      ready: true,
+      label: 'Online · Groq',
+      hint: 'Ask anything. Groq answers live. Add a free Gemini key for the '
+          'main brain.',
     );
   }
   return const AiStatus(
     ready: false,
-    label: 'Demo mode · real AI from Day 11',
-    hint: 'Real AI answers start on Days 11–13. Add your free Gemini key '
-        'now so it is ready.',
+    label: 'Offline · no AI key yet',
+    hint: 'Offline I can tell the time and date and do sums. Add a free '
+        'Gemini key in Settings for real answers.',
     needsKey: true,
   );
 });

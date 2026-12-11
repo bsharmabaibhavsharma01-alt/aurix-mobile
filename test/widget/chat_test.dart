@@ -1,9 +1,17 @@
+import 'dart:convert';
+
 import 'package:aurix/core/ai/ai_gateway.dart';
 import 'package:aurix/core/ai/ai_types.dart';
 import 'package:aurix/features/chat/chat_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:aurix/core/ai/http_support.dart';
+import 'package:aurix/core/security/secret_store.dart';
+import 'package:aurix/features/settings/settings_screen.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 
 import '../support/app_harness.dart';
 import '../support/fake_ai.dart';
@@ -171,5 +179,71 @@ void main() {
       find.textContaining('chat screen is ready', findRichText: true),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Without a key, the answer explains and offers Settings',
+      (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('tab-chat')));
+    await settle(tester);
+    expect(find.text('Offline · no AI key yet'), findsWidgets);
+    await tester.tap(find.byKey(const Key('suggestion-0')));
+    await settle(tester);
+    expect(find.textContaining('free Gemini key in Settings'), findsWidgets);
+    await tester.tap(find.byKey(const Key('message-settings')));
+    await settle(tester);
+    expect(find.byType(SettingsScreen), findsOneWidget);
+  });
+
+  testWidgets('With a Gemini key, Gemini answers live in the chat',
+      (tester) async {
+    final client = MockClient.streaming((request, _) async {
+      return http.StreamedResponse(
+        Stream.value(
+          utf8.encode(
+            'data: {"candidates":[{"content":{"parts":'
+            '[{"text":"Gemini here!"}]}}]}\n\n',
+          ),
+        ),
+        200,
+      );
+    });
+    await pumpAurixApp(
+      tester,
+      secrets: MemorySecretStore({'ai.key.gemini': 'AIzaTESTKEY0000000000000'}),
+      extra: [httpClientProvider.overrideWithValue(client)],
+    );
+    await tester.tap(find.byKey(const Key('tab-chat')));
+    await settle(tester);
+    expect(find.byKey(const Key('chat-status')), findsOneWidget);
+    expect(find.text('Online · Gemini'), findsWidgets);
+    await tester.tap(find.byKey(const Key('suggestion-1')));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await settle(tester);
+    expect(find.textContaining('Gemini here!', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('With no key, simple questions get an offline answer',
+      (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('tab-chat')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('chat-input')), '12 x 12');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('chat-send')));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await settle(tester);
+    expect(find.textContaining('144', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Offline answer'), findsOneWidget);
+    expect(find.textContaining('Offline'), findsWidgets);
+  });
+
+  testWidgets('Home shows the AI brain status and opens Settings',
+      (tester) async {
+    await pumpAurixApp(tester);
+    expect(find.text('Offline · no AI key yet'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('home-ai')));
+    await settle(tester);
+    expect(find.byType(SettingsScreen), findsOneWidget);
   });
 }

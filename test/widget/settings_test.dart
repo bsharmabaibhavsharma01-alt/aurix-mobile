@@ -3,6 +3,10 @@ import 'package:aurix/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:aurix/core/ai/http_support.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
 import '../support/app_harness.dart';
 
 final Finder _list = find.descendant(
@@ -143,5 +147,28 @@ void main() {
     await tester.tap(find.byKey(const Key('more-settings')));
     await settle(tester);
     expect(find.byType(SettingsScreen), findsOneWidget);
+  });
+
+  testWidgets('Test checks a saved Gemini key with Google', (tester) async {
+    final client = MockClient((request) async {
+      expect(request.headers['x-goog-api-key'], 'AIzaTESTKEY0000000000000');
+      return http.Response(
+        '{"models":[{"name":"models/gemini-flash-latest",'
+        '"supportedGenerationMethods":["generateContent"]}]}',
+        200,
+      );
+    });
+    await pumpAurixApp(
+      tester,
+      secrets: MemorySecretStore({'ai.key.gemini': 'AIzaTESTKEY0000000000000'}),
+      extra: [httpClientProvider.overrideWithValue(client)],
+    );
+    await _openSettings(tester);
+    await scrollTo(tester, find.byKey(const Key('key-test-gemini')), scrollable: _list);
+    await tester.tap(find.byKey(const Key('key-test-gemini')));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await settle(tester);
+    expect(find.text('Key works'), findsOneWidget);
+    expect(find.textContaining('gemini-flash-latest'), findsOneWidget);
   });
 }

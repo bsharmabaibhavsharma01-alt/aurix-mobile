@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/aurix_colors.dart';
+import '../../../core/ai/ai_types.dart';
 import '../../../core/design/aurix_tokens.dart';
 import '../../../core/widgets/aurix_logo.dart';
 import '../../home/greeting.dart';
@@ -16,6 +17,7 @@ class MessageBubble extends StatelessWidget {
     required this.message,
     this.onLongPress,
     this.onRetry,
+    this.onOpenSettings,
     this.cursorVisible = true,
   });
 
@@ -24,6 +26,9 @@ class MessageBubble extends StatelessWidget {
 
   /// Shown under a failed or stopped answer.
   final VoidCallback? onRetry;
+
+  /// Shown instead of Retry when the problem is a missing or wrong key.
+  final VoidCallback? onOpenSettings;
 
   /// Blinking cursor state while streaming.
   final bool cursorVisible;
@@ -113,7 +118,14 @@ class MessageBubble extends StatelessWidget {
             ),
           ),
         if (message.state == MessageState.failed)
-          _ErrorLine(text: message.error ?? 'Could not answer.', onRetry: onRetry)
+          _ErrorLine(
+            text: message.error ?? 'Could not answer.',
+            onRetry: onRetry,
+            onOpenSettings: message.errorKind == AiErrorKind.noKey ||
+                    message.errorKind == AiErrorKind.badKey
+                ? onOpenSettings
+                : null,
+          )
         else
           Padding(
             padding: const EdgeInsets.only(top: 4, left: 4, right: 4),
@@ -150,10 +162,11 @@ class MessageBubble extends StatelessWidget {
 }
 
 class _ErrorLine extends StatelessWidget {
-  const _ErrorLine({required this.text, this.onRetry});
+  const _ErrorLine({required this.text, this.onRetry, this.onOpenSettings});
 
   final String text;
   final VoidCallback? onRetry;
+  final VoidCallback? onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +193,13 @@ class _ErrorLine extends StatelessWidget {
                     ),
               ),
             ),
-            if (onRetry != null)
+            if (onOpenSettings != null)
+              TextButton(
+                key: const Key('message-settings'),
+                onPressed: onOpenSettings,
+                child: const Text('Settings'),
+              )
+            else if (onRetry != null)
               TextButton(
                 key: const Key('message-retry'),
                 onPressed: onRetry,

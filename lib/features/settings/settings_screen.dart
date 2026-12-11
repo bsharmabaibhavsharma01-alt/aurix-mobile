@@ -160,11 +160,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 const ApiKeyCard(
                   service: AiService.gemini,
                   role: 'Main brain, by Google',
+                  canTest: true,
                 ),
                 const SizedBox(height: AurixSpacing.md),
                 const ApiKeyCard(
                   service: AiService.groq,
                   role: 'Backup brain, very fast',
+                  canTest: true,
                 ),
                 const SizedBox(height: AurixSpacing.xxl),
                 const AurixSectionHeader(title: 'Privacy'),

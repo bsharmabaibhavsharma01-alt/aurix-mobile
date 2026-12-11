@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'ai_types.dart';
+
+export 'aurix_gateway.dart' show aiGatewayProvider;
 
 /// AURIX's own AI gateway: the chat asks it for an answer and it decides
 /// which brain replies (Gemini first, Groq as backup, offline replies when
@@ -33,5 +33,3 @@ class DemoGateway implements AiGateway {
     }
   }
 }
-
-final aiGatewayProvider = Provider<AiGateway>((ref) => const DemoGateway());

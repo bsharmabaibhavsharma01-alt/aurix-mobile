@@ -39,6 +39,10 @@ void main() {
     expect(find.text('Friday, 11 December'), findsOneWidget);
     expect(find.text('9:05 AM'), findsOneWidget);
     expect(find.byKey(const Key('home-today')), findsOneWidget);
+    await scrollTo(
+      tester,
+      find.text('Day ${BuildInfo.devDay} of ${BuildInfo.plannedDays}'),
+    );
     expect(
       find.text('Day ${BuildInfo.devDay} of ${BuildInfo.plannedDays}'),
       findsOneWidget,
@@ -49,13 +53,13 @@ void main() {
     await pumpScreen(tester, const HomeScreen());
     await tester.pump(const Duration(milliseconds: 200));
 
-    final tile = find.text('Real AI answers');
+    final tile = find.text('Safety controls');
     await tester.scrollUntilVisible(tile, 150);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Real AI answers arrives in Days 11–15.'), findsOneWidget);
+    expect(find.text('Safety controls arrives in Days 21–22.'), findsOneWidget);
   });
 
   testWidgets('Pull down on Home refreshes it', (tester) async {

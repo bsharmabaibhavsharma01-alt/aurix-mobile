@@ -2,6 +2,43 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 14–15 — 2026-12-11
+
+Built:
+- Groq backup brain: Groq's OpenAI-style API, streamed, key sent as a Bearer header. Default model llama-3.3-70b-versatile; if Groq retires it, AURIX picks the best active model (gpt-oss-120b, gpt-oss-20b, llama-3.1-8b-instant…) and remembers it.
+- Gateway fallback: Gemini first. If Gemini fails before writing anything (free limit used up, server trouble, no internet, key problem), Groq answers and a small line says "Gemini could not answer, so Groq did." A safety block is not sent to the backup.
+- Offline brain (no internet, no key needed): time, date, sums (+ − × ÷ %, powers, brackets, "15% of 200", "25*4 kitna hai"), greetings, thanks and "who are you", in English, Hindi and Hinglish. A long or unknown question shows the real error instead of a wrong offline guess.
+- Groq key Test button in Settings.
+- Status everywhere: chat header and a new "AI brain" card on Home show Online · Gemini, Groq backup / Online · Groq / Offline · no AI key yet. With no key, the Home card opens Settings.
+
+Tests: calculator, offline answers in three languages, Groq request format, errors and model list, gateway fallback (Gemini busy → Groq, Gemini fine → Groq unused, no internet → offline or error, no key, safety block), Home AI card. 94 in total.
+
+Status: waiting for CI.
+
+Phone check for Days 14–15:
+1. Without any key: Chat → type "12 x 12" → AURIX answers 144 with "Offline answer" under it.
+2. Add a free Groq key (console.groq.com/keys) → Settings → Test → "Key works".
+3. With both keys, turn on airplane mode and ask "what time is it": an offline answer comes. Ask "Explain GST": a red "No internet" message with Retry.
+
+## Days 11–13 — 2026-12-11
+
+Built:
+- AURIX's own AI gateway talks to Google's Gemini API directly over HTTPS (no SDK), streaming the answer live into the chat. The key travels in a header, never in the web address.
+- Model: gemini-flash-latest (always Google's newest Flash model). If Google switches a model off, AURIX lists the models the key can use, picks the best Flash model, remembers it and asks again.
+- Clear errors: wrong key ("check it in Settings", with a Settings button), free limit reached, server trouble, no internet, too slow (30 s to start, 45 s between pieces), safety block, empty answer.
+- Gemini's "thinking" text is never shown, only the answer.
+- Settings → Gemini → Test: checks the key by listing models, which does not use up the free answer limit.
+- The chat header shows "Online · Gemini" when a key is saved.
+
+Tests: SSE parsing, request format, thinking parts skipped, model ranking, streaming with the key in a header, every error type, model switch, key check, a full app chat answered by (mocked) Gemini.
+
+Status: built together with Days 14–15 (same APK).
+
+Phone check for Days 11–13:
+1. Make a free key at aistudio.google.com/apikey (no card, no billing). Paste it in Settings → Save key → Test: "Key works".
+2. Chat → "Explain GST in simple words": the answer types itself out, with "Gemini" under it.
+3. Change one letter of the key and ask again: a red "not valid" message with a Settings button.
+
 ## Days 8–10 — 2026-12-11
 
 Built:
@@ -15,9 +52,9 @@ Built:
 - New chat button (asks first), "jump to latest" button when you scroll up, message limit of 4,000 characters, mic button (voice arrives in Month 2).
 - AURIX's AI gateway design: the chat asks one gateway for an answer; Days 11–15 plug Gemini, Groq and offline replies into it. Until then a demo brain answers.
 
-Tests: Markdown parsing, chat controller (send, stream, stop, retry, errors, history limit, clear), chat screen (suggestions, sending, stop, retry, copy, new chat). 62 in total. Screenshots: empty chat and a conversation.
+Tests: Markdown parsing, chat controller (send, stream, stop, retry, errors, history limit, clear), chat screen (suggestions, sending, stop, retry, copy, new chat). 62 in total, all passing on the first CI run. Screenshots: empty chat and a conversation.
 
-Status: waiting for CI.
+Status: Built. CI build 9 published AURIX-0.1.9.apk. Not yet verified on a phone.
 
 Phone check for Days 8–10:
 1. Open the Chat tab: it greets you by name with four suggestions.
