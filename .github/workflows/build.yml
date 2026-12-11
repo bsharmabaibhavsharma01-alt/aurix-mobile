@@ -1,0 +1,250 @@
+name: AURIX build
+
+# Every push to main: analyze, test, take screenshots, build the Android APK
+# and publish it as a GitHub release. The iPhone build runs when the commit
+# message contains [ios], or from the Actions tab.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ios:
+        description: "Also build for iPhone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aurix-build
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  android:
+    name: Android - checks, tests and APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Version for this build
+        id: version
+        run: |
+          echo "version=0.1.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          mkdir -p ci-report
+          { flutter --version; java -version 2>&1; } | tee ci-report/versions.txt
+
+      - name: Create Android and iOS project folders (first run only)
+        id: bootstrap
+        run: |
+          if [ -d android ] && [ -d ios ]; then
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          flutter create --platforms=android,ios --org com.baibhav \
+            --project-name aurix --description "AURIX Life Assistant" . \
+            2>&1 | tee ci-report/bootstrap.txt
+          # App name shown under the icon.
+          sed -i 's/android:label="aurix"/android:label="AURIX"/' android/app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("ios/Runner/Info.plist")
+          s = p.read_text()
+          for key in ("CFBundleDisplayName", "CFBundleName"):
+              s = re.sub(r"(<key>%s</key>\s*<string>)[^<]*(</string>)" % key, r"\1AURIX\2", s)
+          p.write_text(s)
+          PY
+          echo "created=true" >> "$GITHUB_OUTPUT"
+
+      - name: Get packages
+        run: flutter pub get 2>&1 | tee ci-report/pub_get.txt
+
+      - name: App icon and native splash
+        id: branding
+        if: steps.bootstrap.outputs.created == 'true' || contains(github.event.head_commit.message, '[branding]')
+        continue-on-error: true
+        run: |
+          dart run flutter_launcher_icons 2>&1 | tee ci-report/icons.txt
+          dart run flutter_native_splash:create 2>&1 | tee ci-report/splash.txt
+
+      - name: Save generated project files to the repo
+        id: save
+        continue-on-error: true
+        run: |
+          git config user.name "aurix-ci"
+          git config user.email "aurix-ci@users.noreply.github.com"
+          for p in android ios .metadata pubspec.lock; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "ci: generated Android/iOS project files [skip ci]"
+            git push origin HEAD:main 2>&1 | tee ci-report/save.txt || echo "Push skipped: main has moved on." | tee -a ci-report/save.txt
+          fi
+
+      - name: Analyze code
+        id: analyze
+        continue-on-error: true
+        run: flutter analyze --no-fatal-infos 2>&1 | tee ci-report/analyze.txt
+
+      - name: Unit and widget tests
+        id: tests
+        continue-on-error: true
+        run: flutter test --exclude-tags golden 2>&1 | tee ci-report/tests.txt
+
+      - name: Screenshots at four phone sizes
+        id: screenshots
+        continue-on-error: true
+        run: flutter test --tags golden --update-goldens 2>&1 | tee ci-report/screenshots.txt
+
+      - name: Build Android APK
+        id: apk
+        if: steps.analyze.outcome == 'success' && steps.tests.outcome == 'success'
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          # Same development key every build, so new APKs install over old ones.
+          mkdir -p ~/.android
+          cp tooling/signing/aurix-dev.keystore ~/.android/debug.keystore
+          flutter build apk --release \
+            --build-name="$VERSION" --build-number="${{ github.run_number }}" \
+            --dart-define=AURIX_VERSION="$VERSION" \
+            --dart-define=AURIX_BUILD="${{ github.run_number }}" \
+            2>&1 | tee ci-report/build_apk.txt
+          cp build/app/outputs/flutter-apk/app-release.apk "AURIX-$VERSION.apk"
+          ls -la "AURIX-$VERSION.apk" | tee -a ci-report/build_apk.txt
+
+      - name: Publish the APK as a GitHub release
+        id: release
+        if: steps.apk.outcome == 'success'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v${{ steps.version.outputs.version }}
+          name: AURIX ${{ steps.version.outputs.version }} for Android
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: AURIX-${{ steps.version.outputs.version }}.apk
+          body: |
+            **Install on your phone:** tap AURIX-${{ steps.version.outputs.version }}.apk below, then open it.
+            The first time, allow "Install unknown apps" for your browser.
+
+            Changes: ${{ github.event.head_commit.message }}
+
+      - name: Send the report to the ci-report branch
+        if: always()
+        run: |
+          set +e
+          R="$RUNNER_TEMP/report"
+          mkdir -p "$R/screenshots"
+          cp -r ci-report/. "$R/" 2>/dev/null
+          cp test/goldens/screens/*.png "$R/screenshots/" 2>/dev/null
+          VERSION="${{ steps.version.outputs.version }}"
+          cat > "$R/status.md" <<EOF
+          # Build ${{ github.run_number }} (v$VERSION)
+
+          | Step | Result |
+          | --- | --- |
+          | Project folders created this run | ${{ steps.bootstrap.outputs.created }} |
+          | Icon and splash | ${{ steps.branding.outcome }} |
+          | Saved generated files | ${{ steps.save.outcome }} |
+          | Analyze | ${{ steps.analyze.outcome }} |
+          | Unit and widget tests | ${{ steps.tests.outcome }} |
+          | Screenshots | ${{ steps.screenshots.outcome }} |
+          | APK build | ${{ steps.apk.outcome }} |
+          | Release | ${{ steps.release.outcome }} |
+
+          - Commit: ${{ github.sha }}
+          - Release page: https://github.com/${{ github.repository }}/releases/tag/android-v$VERSION
+          - Finished: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+          EOF
+          cd "$R"
+          git init -q -b ci-report
+          git config user.name "aurix-ci"
+          git config user.email "aurix-ci@users.noreply.github.com"
+          git add -A
+          git commit -qm "CI report for build ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-report:ci-report
+
+      - name: Fail the run if a check failed
+        if: steps.analyze.outcome != 'success' || steps.tests.outcome != 'success' || steps.apk.outcome != 'success'
+        run: |
+          echo "analyze=${{ steps.analyze.outcome }} tests=${{ steps.tests.outcome }} apk=${{ steps.apk.outcome }}"
+          exit 1
+
+  ios:
+    name: iPhone - build check (unsigned)
+    needs: android
+    if: (github.event_name == 'workflow_dispatch' && inputs.ios) || contains(github.event.head_commit.message, '[ios]')
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build for iPhone without signing
+        id: ios
+        run: |
+          set -o pipefail
+          VERSION="${{ needs.android.outputs.version }}"
+          mkdir -p ios-report
+          flutter pub get 2>&1 | tee ios-report/ios_pub_get.txt
+          flutter build ios --release --no-codesign \
+            --build-name="$VERSION" --build-number="${{ github.run_number }}" \
+            --dart-define=AURIX_VERSION="$VERSION" \
+            --dart-define=AURIX_BUILD="${{ github.run_number }}" \
+            2>&1 | tee ios-report/ios_build.txt
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry "AURIX-$VERSION-iphone-unsigned.ipa" Payload
+          ls -la "AURIX-$VERSION-iphone-unsigned.ipa" | tee -a ios-report/ios_build.txt
+
+      - name: Publish the unsigned iPhone build
+        if: steps.ios.outcome == 'success'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-v${{ needs.android.outputs.version }}
+          name: AURIX ${{ needs.android.outputs.version }} for iPhone (unsigned)
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: AURIX-${{ needs.android.outputs.version }}-iphone-unsigned.ipa
+          body: |
+            Unsigned iPhone build. It must be signed (for example with a free Apple ID through AltStore or SideStore) before it can be installed.
+
+      - name: Add the iPhone result to the ci-report branch
+        if: always()
+        run: |
+          set +e
+          R="$RUNNER_TEMP/report"
+          git clone -q --depth 1 --branch ci-report "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$R"
+          cp -r ios-report/. "$R/" 2>/dev/null
+          echo "- iPhone build: ${{ steps.ios.outcome }}" >> "$R/status.md"
+          cd "$R"
+          git config user.name "aurix-ci"
+          git config user.email "aurix-ci@users.noreply.github.com"
+          git add -A
+          git commit -qm "iPhone result for build ${{ github.run_number }}"
+          git push -q origin ci-report

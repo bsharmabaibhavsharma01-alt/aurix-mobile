@@ -1,0 +1,27 @@
+# Feature tracker
+
+**Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone). Only Verified counts as done.
+
+| Feature | When | Status |
+| --- | --- | --- |
+| Project structure and CI pipeline | Day 1 | Built (CI pending) |
+| App icon, Android and iPhone | Day 1 | Built (CI pending) |
+| Native start screen | Day 1 | Built (CI pending) |
+| Animated splash | Day 1 | Built (CI pending) |
+| Home, Day 1 version | Day 1 | Built (CI pending) |
+| Design system | Day 2 | Planned |
+| Navigation and tabs | Day 3 | Planned |
+| Home dashboard | Days 4–5 | Planned |
+| Settings: language, API keys | Days 6–7 | Planned |
+| Chat screen | Days 8–10 | Planned |
+| AI gateway: Gemini | Days 11–13 | Planned |
+| Groq backup, offline message | Days 14–15 | Planned |
+| Encrypted chat history | Days 16–18 | Planned |
+| Personality and reply language | Days 19–20 | Planned |
+| Safety gate v1 | Days 21–22 | Planned |
+| Voice, memory | Month 2 | Planned |
+| Reminders, alarms, calendar, study | Month 3 | Planned |
+| Files, documents, research, news | Month 4 | Planned |
+| AI agent, phone integrations | Month 5 | Planned |
+| Personalisation, goals, automation, security | Month 6 | Planned |
+| Testing, optimisation, V1 release | Month 7 | Planned |

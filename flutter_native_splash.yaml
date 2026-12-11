@@ -1,0 +1,11 @@
+# The first frame you see while the app starts (before the animated splash).
+# CI runs: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#05030A"
+  image: assets/branding/splash_logo.png
+  android_12:
+    image: assets/branding/splash_android12.png
+    color: "#05030A"
+  android: true
+  ios: true
+  web: false

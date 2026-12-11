@@ -1,0 +1,105 @@
+@Tags(['golden'])
+library;
+
+import 'dart:convert';
+
+import 'package:aurix/app/theme/aurix_theme.dart';
+import 'package:aurix/features/home/home_screen.dart';
+import 'package:aurix/features/splash/splash_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+// Screenshots of each screen at phone sizes that cover the OPPO phones and
+// the iPhone 16 Pro. CI runs these with --update-goldens and sends the
+// images back for review (see .github/workflows/build.yml).
+
+class _Device {
+  const _Device(this.name, this.size, {required this.top, required this.bottom});
+
+  final String name;
+
+  /// Screen size in logical pixels.
+  final Size size;
+
+  /// Status bar / camera cut-out and home-indicator space.
+  final double top;
+  final double bottom;
+}
+
+const _devices = <_Device>[
+  _Device('small_360x800', Size(360, 800), top: 32, bottom: 24),
+  _Device('medium_393x852', Size(393, 852), top: 36, bottom: 24),
+  _Device('iphone16pro_402x874', Size(402, 874), top: 62, bottom: 34),
+  _Device('large_412x915', Size(412, 915), top: 36, bottom: 24),
+];
+
+/// Loads every font in the app's font manifest (Orbitron, Inter and the
+/// Material icons) so screenshots show real text instead of boxes.
+Future<void> _loadAppFonts() async {
+  final manifest = json.decode(
+    await rootBundle.loadString('FontManifest.json'),
+  ) as List<dynamic>;
+  for (final family in manifest.cast<Map<String, dynamic>>()) {
+    final loader = FontLoader(family['family'] as String);
+    final fonts = (family['fonts'] as List<dynamic>).cast<Map<String, dynamic>>();
+    for (final font in fonts) {
+      loader.addFont(rootBundle.load(font['asset'] as String));
+    }
+    await loader.load();
+  }
+}
+
+void _useDevice(WidgetTester tester, _Device device) {
+  const ratio = 2.0;
+  final padding = FakeViewPadding(
+    top: device.top * ratio,
+    bottom: device.bottom * ratio,
+  );
+  tester.view.devicePixelRatio = ratio;
+  tester.view.physicalSize = device.size * ratio;
+  tester.view.padding = padding;
+  tester.view.viewPadding = padding;
+  addTearDown(tester.view.reset);
+}
+
+void main() {
+  setUpAll(_loadAppFonts);
+
+  for (final device in _devices) {
+    testWidgets('Splash screen on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AurixTheme.dark(),
+          home: const SplashScreen(
+            duration: Duration(hours: 1),
+            next: SizedBox.shrink(),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 1700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/splash_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Home screen on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AurixTheme.dark(),
+          home: const HomeScreen(),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/home_${device.name}.png'),
+      );
+    });
+  }
+}
