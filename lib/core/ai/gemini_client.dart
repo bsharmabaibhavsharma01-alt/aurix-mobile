@@ -18,6 +18,30 @@ class GeminiClient {
   String model;
 
   static const String defaultModel = 'gemini-flash-latest';
+
+  /// Send the key in the link (?key=) instead of the x-goog-api-key header.
+  /// Google's newer "AQ." auth keys are refused in one place by some
+  /// accounts, so AURIX tries the other place once and keeps what works.
+  bool keyInQuery = false;
+
+  /// The link and headers that carry [apiKey] one way or the other.
+  static ({Uri uri, Map<String, String> headers}) authFor(
+    Uri uri,
+    String apiKey, {
+    required bool inQuery,
+  }) {
+    final key = apiKey.trim();
+    if (!inQuery) return (uri: uri, headers: {'x-goog-api-key': key});
+    return (
+      uri: uri.replace(queryParameters: {...uri.queryParameters, 'key': key}),
+      headers: const <String, String>{},
+    );
+  }
+
+  /// True when an AQ key was refused and the other way is worth one try.
+  static bool shouldRetryAuth(int status, String apiKey) =>
+      (status == 400 || status == 401 || status == 403) &&
+      apiKey.trim().toUpperCase().startsWith('AQ');
   static const String _base =
       'https://generativelanguage.googleapis.com/v1beta';
 
@@ -93,17 +117,28 @@ class GeminiClient {
 
   /// Streams the answer as text pieces. Throws AiException on failure.
   Stream<String> stream(AiRequest request, String apiKey) async* {
-    final uri = Uri.parse('$_base/models/$model:streamGenerateContent?alt=sse');
-    final req = http.Request('POST', uri)
-      ..headers.addAll({
-        'content-type': 'application/json',
-        'x-goog-api-key': apiKey,
-      })
-      ..body = jsonEncode(body(request));
+    final payload = jsonEncode(body(request));
+    Future<http.StreamedResponse> send(bool inQuery) {
+      final auth = authFor(
+        Uri.parse('$_base/models/$model:streamGenerateContent?alt=sse'),
+        apiKey,
+        inQuery: inQuery,
+      );
+      final req = http.Request('POST', auth.uri)
+        ..headers.addAll({'content-type': 'application/json', ...auth.headers})
+        ..body = payload;
+      return _http.send(req).timeout(firstByteTimeout);
+    }
 
     http.StreamedResponse res;
     try {
-      res = await _http.send(req).timeout(firstByteTimeout);
+      res = await send(keyInQuery);
+      if (shouldRetryAuth(res.statusCode, apiKey)) {
+        await res.stream.drain<void>().catchError((_) {});
+        final retry = await send(!keyInQuery);
+        if (retry.statusCode == 200) keyInQuery = !keyInQuery;
+        res = retry;
+      }
     } catch (e) {
       throw mapNetworkError('Gemini', e);
     }
@@ -149,12 +184,25 @@ class GeminiClient {
 
   /// Lists the Gemini models this key can use for chat, best first.
   Future<List<String>> chatModels(String apiKey) async {
-    final http.Response res;
-    try {
-      res = await _http.get(
+    Future<http.Response> get(bool inQuery) {
+      final auth = authFor(
         Uri.parse('$_base/models?pageSize=200'),
-        headers: {'x-goog-api-key': apiKey},
-      ).timeout(firstByteTimeout);
+        apiKey,
+        inQuery: inQuery,
+      );
+      return _http
+          .get(auth.uri, headers: auth.headers)
+          .timeout(firstByteTimeout);
+    }
+
+    http.Response res;
+    try {
+      res = await get(keyInQuery);
+      if (shouldRetryAuth(res.statusCode, apiKey)) {
+        final retry = await get(!keyInQuery);
+        if (retry.statusCode == 200) keyInQuery = !keyInQuery;
+        res = retry;
+      }
     } catch (e) {
       throw mapNetworkError('Gemini', e);
     }

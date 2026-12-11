@@ -476,3 +476,8 @@ Phone check for Day 1:
 2. The black start screen shows the AURIX ring, then the animated splash, then Home.
 3. Home fits the screen with no cut-off text; tapping a tile shows when it arrives.
 4. Tell me the Android version of each phone (Settings → About phone).
+
+## Fix — Gemini with new "AQ." keys (11 Dec 2026)
+- Google AI Studio now gives "AQ." auth keys. If one is refused when sent in the `x-goog-api-key` header (400/401/403), AURIX tries once more with the key in the link (`?key=`) and remembers the way that works, for chat and for the key test.
+- The "did not accept the API key" message now shows Google's own reason, so a wrong or blocked key is easier to fix.
+- Status: Built (tests). Not yet verified on a phone.

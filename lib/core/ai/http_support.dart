@@ -79,9 +79,12 @@ AiException errorForStatus(String service, int status, String body) {
     );
   }
   if (status == 401 || status == 403) {
+    final why = detail.isEmpty
+        ? ''
+        : ' ($status: ${detail.length > 160 ? '${detail.substring(0, 160)}…' : detail})';
     return AiException(
       AiErrorKind.badKey,
-      '$service did not accept the API key. Check it in Settings.',
+      '$service did not accept the API key. Check it in Settings.$why',
       statusCode: status,
     );
   }
