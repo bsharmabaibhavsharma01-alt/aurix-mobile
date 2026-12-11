@@ -109,7 +109,20 @@ jobs:
       - name: Unit and widget tests
         id: tests
         continue-on-error: true
-        run: flutter test --exclude-tags golden 2>&1 | tee ci-report/tests.txt
+        run: |
+          set -o pipefail
+          flutter test --exclude-tags golden --coverage 2>&1 | tee ci-report/tests.txt
+          python3 - <<'PY' | tee ci-report/coverage.txt
+          hit = total = 0
+          for rec in open('coverage/lcov.info').read().split('end_of_record'):
+              if '.g.dart' in rec:
+                  continue
+              for line in rec.splitlines():
+                  if line.startswith('DA:'):
+                      total += 1
+                      hit += not line.endswith(',0')
+          print(f"{100 * hit / max(total, 1):.1f}% of {total} lines")
+          PY
 
       - name: Screenshots at four phone sizes
         id: screenshots
@@ -172,6 +185,7 @@ jobs:
           | APK build | ${{ steps.apk.outcome }} |
           | Release | ${{ steps.release.outcome }} |
 
+          - Test coverage: $(cat ci-report/coverage.txt 2>/dev/null || echo unknown)
           - Commit: ${{ github.sha }}
           - Release page: https://github.com/${{ github.repository }}/releases/tag/android-v$VERSION
           - Finished: $(date -u +%Y-%m-%dT%H:%M:%SZ)

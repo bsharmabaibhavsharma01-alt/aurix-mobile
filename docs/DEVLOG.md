@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 26–28 — 2026-12-11
+
+Built (tests):
+- A full "first day" journey test: welcome in Hinglish, add a Gemini key from the Home card, ask a question answered by (mocked) Gemini, find it in History, delete it through the safety question, and check the audit log.
+- New tests for Markdown rendering and code copy, pinning and renaming chats, a blocked action during emergency stop, declining the safety question, error-message helpers, and Groq retiring a model.
+- CI now measures test coverage (generated code left out) and writes it in the build report: 95% of 3,378 lines here, 136 tests.
+
+Status: waiting for CI.
+
 ## Days 23–25 — 2026-12-11
 
 Built (polish):
@@ -11,9 +20,9 @@ Built (polish):
 - Copy on an AURIX answer copies clean text (no **, #, ` signs).
 - Typing dots stay still when the phone's "remove animations" setting is on.
 
-Tests: plain-text copy, day labels, the Continue chat card, text-size cap; screenshots of Home at 1.4x text on all four sizes.
+Tests: plain-text copy, day labels, the Continue chat card, text-size cap; screenshots of Home at 1.4x text on all four sizes. 128 tests passed on CI.
 
-Status: waiting for CI.
+Status: Built. CI build 14 published AURIX-0.1.14.apk. Not yet verified on a phone.
 
 Phone check for Days 23–25:
 1. Phone Settings → Display → Font size → largest. Open AURIX: nothing is cut off or overlapping.

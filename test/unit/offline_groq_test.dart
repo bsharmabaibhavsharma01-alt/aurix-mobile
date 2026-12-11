@@ -289,4 +289,36 @@ void main() {
       expect(groqCalls, 0);
     });
   });
+
+  test('A retired Groq model is swapped and remembered', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final groq = GroqClient(
+      MockClient.streaming((request, _) async {
+        if (request.method == 'GET') {
+          return _res(200, jsonEncode({
+            'data': [
+              {'id': 'llama-3.3-70b-versatile'},
+              {'id': 'openai/gpt-oss-120b'},
+            ],
+          }));
+        }
+        final body = jsonDecode((request as http.Request).body) as Map;
+        if (body['model'] == 'llama-3.3-70b-versatile') {
+          return _res(400, '{"error":{"code":"model_decommissioned"}}');
+        }
+        return _res(200, _groqSse(['new model']));
+      }),
+    );
+    final g = AurixGateway(
+      loadKeys: () async => const AiKeys(groq: 'gsk_'),
+      gemini: GeminiClient(MockClient((_) async => http.Response('', 500))),
+      groq: groq,
+      prefs: prefs,
+      offline: () => OfflineBrain(now: DateTime(2026, 12, 11)),
+    );
+    final events = await g.reply(_ask('Hi')).toList();
+    expect(events.whereType<AiText>().single.delta, 'new model');
+    expect(prefs.getString(groqModelPrefKey), 'openai/gpt-oss-120b');
+  });
 }
