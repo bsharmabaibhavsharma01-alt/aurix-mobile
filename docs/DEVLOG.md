@@ -2,6 +2,24 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Day 2 — 2026-12-11
+
+Built:
+- Design system: spacing, radius, timing and glow tokens (`lib/core/design/aurix_tokens.dart`) and a full type scale (Orbitron display, Inter text).
+- Shared parts in `lib/core/widgets/`: AurixButton (primary, secondary, ghost, danger; loading and disabled states, press animation, haptic tick), AurixCard, AurixBadge, AurixIconBadge, AurixTextField, AurixSectionHeader, plus the existing GlowCard.
+- Design system preview screen, opened from Home.
+- Home now uses the shared parts.
+- Releases page shows only Android APKs; iPhone builds become run artifacts.
+
+Tests: 5 new component and navigation tests; screenshot tests now include the preview screen.
+
+Status: waiting for CI.
+
+Phone check for Day 2:
+1. Install the newest APK from Releases (marked Latest).
+2. On Home, tap "View the design system"; buttons shrink slightly when pressed, and the text box turns cyan when you type.
+3. Back arrow returns to Home.
+
 ## Day 1 — 2026-12-11
 
 Built:

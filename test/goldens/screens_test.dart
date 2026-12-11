@@ -4,6 +4,7 @@ library;
 import 'dart:convert';
 
 import 'package:aurix/app/theme/aurix_theme.dart';
+import 'package:aurix/features/design_system/design_system_screen.dart';
 import 'package:aurix/features/home/home_screen.dart';
 import 'package:aurix/features/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -99,6 +100,22 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('screens/home_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Design system on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AurixTheme.dark(),
+          home: const DesignSystemScreen(),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/design_${device.name}.png'),
       );
     });
   }

@@ -14,7 +14,7 @@ Blueprint (architecture, stack, roadmap): https://claude.ai/artifact/6NzVowKhZzr
 4. The run's report (step results, logs, screenshots) is pushed to the
    `ci-report` branch.
 
-Add `[ios]` to a commit message to also build an unsigned iPhone version.
+Add `[ios]` to a commit message to also build an unsigned iPhone version. It is kept as a run artifact on the Actions tab, not on Releases, so Releases only lists Android APKs.
 
 ## Install on an Android phone
 

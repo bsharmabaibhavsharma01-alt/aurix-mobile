@@ -9,7 +9,7 @@
 | Native start screen | Day 1 | Built (CI passed, awaiting phone check) |
 | Animated splash | Day 1 | Built (CI passed, awaiting phone check) |
 | Home, Day 1 version | Day 1 | Built (CI passed, awaiting phone check) |
-| Design system | Day 2 | Planned |
+| Design system and preview screen | Day 2 | Built (CI pending) |
 | Navigation and tabs | Day 3 | Planned |
 | Home dashboard | Days 4–5 | Planned |
 | Settings: language, API keys | Days 6–7 | Planned |

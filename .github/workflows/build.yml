@@ -140,7 +140,8 @@ jobs:
           tag_name: android-v${{ steps.version.outputs.version }}
           name: AURIX ${{ steps.version.outputs.version }} for Android
           target_commitish: ${{ github.sha }}
-          prerelease: true
+          prerelease: false
+          make_latest: "true"
           files: AURIX-${{ steps.version.outputs.version }}.apk
           body: |
             **Install on your phone:** tap AURIX-${{ steps.version.outputs.version }}.apk below, then open it.
@@ -222,17 +223,15 @@ jobs:
           zip -qry "AURIX-$VERSION-iphone-unsigned.ipa" Payload
           ls -la "AURIX-$VERSION-iphone-unsigned.ipa" | tee -a ios-report/ios_build.txt
 
-      - name: Publish the unsigned iPhone build
+      # iPhone files stay off the Releases page (that page is for Android APKs).
+      # Download from the run's Artifacts on the Actions tab.
+      - name: Keep the unsigned iPhone build as a run artifact
         if: steps.ios.outcome == 'success'
-        uses: softprops/action-gh-release@v2
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ios-v${{ needs.android.outputs.version }}
-          name: AURIX ${{ needs.android.outputs.version }} for iPhone (unsigned)
-          target_commitish: ${{ github.sha }}
-          prerelease: true
-          files: AURIX-${{ needs.android.outputs.version }}-iphone-unsigned.ipa
-          body: |
-            Unsigned iPhone build. It must be signed (for example with a free Apple ID through AltStore or SideStore) before it can be installed.
+          name: AURIX-${{ needs.android.outputs.version }}-iphone-unsigned
+          path: AURIX-${{ needs.android.outputs.version }}-iphone-unsigned.ipa
+          retention-days: 30
 
       - name: Add the iPhone result to the ci-report branch
         if: always()

@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../../app/build_info.dart';
 import '../../app/theme/aurix_colors.dart';
+import '../../core/design/aurix_tokens.dart';
 import '../../core/widgets/aurix_background.dart';
+import '../../core/widgets/aurix_badge.dart';
+import '../../core/widgets/aurix_button.dart';
+import '../../core/widgets/aurix_card.dart';
+import '../../core/widgets/aurix_icon_badge.dart';
 import '../../core/widgets/aurix_logo.dart';
 import '../../core/widgets/aurix_wordmark.dart';
 import '../../core/widgets/glow_card.dart';
+import '../design_system/design_system_screen.dart';
 import 'upcoming_features.dart';
 
 /// Day 1 home: who AURIX is, how far the build has come, and what is next.
@@ -73,6 +79,23 @@ class _HomeScreenState extends State<HomeScreen>
                     sliver: const SliverToBoxAdapter(child: _ProgressCard()),
                   ),
                   SliverPadding(
+                    padding: EdgeInsets.fromLTRB(side, AurixSpacing.lg, side, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: AurixButton(
+                        key: const Key('open-design-system'),
+                        label: 'View the design system',
+                        icon: Icons.palette_outlined,
+                        variant: AurixButtonVariant.secondary,
+                        expand: true,
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const DesignSystemScreen(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SliverPadding(
                     padding: EdgeInsets.fromLTRB(side, 28, side, 12),
                     sliver: SliverToBoxAdapter(
                       child: Text(
@@ -135,25 +158,7 @@ class _Header extends StatelessWidget {
         const SizedBox(width: 10),
         const AurixWordmark(fontSize: 20),
         const Spacer(),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: AurixColors.cyan.withValues(alpha: 0.5),
-            ),
-            color: AurixColors.cyan.withValues(alpha: 0.08),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Text(
-              'Day ${BuildInfo.devDay}',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: AurixColors.cyan,
-                    fontWeight: FontWeight.w600,
-                  ),
-            ),
-          ),
-        ),
+        const AurixBadge(label: 'Day ${BuildInfo.devDay}'),
       ],
     );
   }
@@ -200,15 +205,8 @@ class _ProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AurixColors.surface.withValues(alpha: 0.85),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AurixColors.outline),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
+    return AurixCard(
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -247,7 +245,6 @@ class _ProgressCard extends StatelessWidget {
               ),
             ),
           ],
-        ),
       ),
     );
   }
@@ -295,37 +292,13 @@ class _FeatureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Material(
-      color: AurixColors.surface.withValues(alpha: 0.9),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: AurixColors.outline),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
+    return AurixCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(AurixSpacing.lg),
+      child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AurixColors.purple.withValues(alpha: 0.16),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AurixColors.purple.withValues(alpha: 0.35),
-                      blurRadius: 16,
-                      spreadRadius: -4,
-                    ),
-                  ],
-                ),
-                child: SizedBox.square(
-                  dimension: 40,
-                  child: Icon(feature.icon, color: AurixColors.cyan, size: 22),
-                ),
-              ),
+              AurixIconBadge(icon: feature.icon),
               const Spacer(),
               Text(
                 feature.title,
@@ -344,8 +317,6 @@ class _FeatureTile extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
       ),
     );
   }

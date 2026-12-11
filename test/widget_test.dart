@@ -1,4 +1,5 @@
 import 'package:aurix/app/app.dart';
+import 'package:aurix/app/build_info.dart';
 import 'package:aurix/app/theme/aurix_theme.dart';
 import 'package:aurix/features/home/home_screen.dart';
 import 'package:aurix/features/splash/splash_screen.dart';
@@ -33,7 +34,10 @@ void main() {
 
     expect(find.text("Hello, I'm AURIX"), findsOneWidget);
     expect(find.text('Development progress'), findsOneWidget);
-    expect(find.text('Day 1 of 210'), findsOneWidget);
+    expect(
+      find.text('Day ${BuildInfo.devDay} of ${BuildInfo.plannedDays}'),
+      findsOneWidget,
+    );
     expect(find.text('AI chat'), findsOneWidget);
   });
 
