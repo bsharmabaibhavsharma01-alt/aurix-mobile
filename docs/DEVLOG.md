@@ -10,9 +10,9 @@ Built:
 - Today card: shows "0 tasks" until the Planner arrives in Month 3, with an Open Planner button.
 - The old welcome card and the design system button are replaced by the greeting card and the quick actions.
 
-Tests: greeting and date/time unit tests, quick action and Today card navigation tests; screenshots use a fixed time so they are repeatable.
+Tests: greeting and date/time unit tests, quick action and Today card navigation tests; screenshots use a fixed time so they are repeatable. 22 tests in total, all passing on the first run.
 
-Status: waiting for CI.
+Status: Built. CI build 6 published AURIX-0.1.6.apk. Not yet verified on a phone.
 
 Phone check for Day 4:
 1. The greeting matches the time of day, and the date and time are right.

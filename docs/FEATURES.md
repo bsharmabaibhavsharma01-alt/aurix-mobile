@@ -11,7 +11,7 @@
 | Home, Day 1 version | Day 1 | Built (CI passed, awaiting phone check) |
 | Design system and preview screen | Day 2 | Built (CI passed, awaiting phone check) |
 | Navigation and tabs | Day 3 | Built (CI passed, awaiting phone check) |
-| Home dashboard | Days 4–5 | Day 4 built (CI pending) |
+| Home dashboard | Days 4–5 | Day 4 built (CI passed, awaiting phone check) |
 | Settings: language, API keys | Days 6–7 | Planned |
 | Chat screen | Days 8–10 | Planned |
 | AI gateway: Gemini | Days 11–13 | Planned |
