@@ -2,6 +2,25 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 19–20 — 2026-12-11
+
+Built:
+- AURIX personality (Settings → AURIX personality), five styles with a sample line: Dost (friendly buddy), Mentor (patient teacher, step by step), Coach (motivating and direct), Professional (formal, crisp), Funny (witty, still helpful).
+- Reply length: Short, Balanced or Detailed.
+- Reply language: Auto (same as your message, Hinglish included), English, हिन्दी (Devanagari) or Hinglish (Hindi in English letters, the way people text).
+- Emojis on or off.
+- "About you" notes (up to 600 characters), like "I study ICSE Class 10, explain maths step by step". AURIX uses them to personalise every answer, and they cannot override its safety rules.
+- One prompt builder gives Gemini, Groq and any future brain the same instructions: your name, the date and time on your phone, the style, length and language, phone-friendly formatting, and honesty rules (say when unsure; never invent facts, numbers or links; for health, legal or money decisions suggest a qualified person).
+
+Tests: prompt builder for every language, length, personality and notes; saving and loading choices; unknown saved values; a full flow from Settings to the instructions the AI receives. Screenshots of the personality settings.
+
+Status: waiting for CI.
+
+Phone check for Days 19–20:
+1. Settings → AURIX personality → Coach, Short, Hinglish. Ask "Mujhe padhai mein focus kaise karna chahiye?": the reply is short, direct and in Hinglish.
+2. Switch to Mentor + Detailed + English and ask the same: a longer, step-by-step English answer.
+3. Write something in "About you", tap Save, and ask "What do you know about me?".
+
 ## Days 16–18 — 2026-12-11
 
 Built:
@@ -13,9 +32,9 @@ Built:
 - Settings → Chat history: number of saved chats and Delete all (asks first).
 - Note: the plan said SQLCipher. The sqlcipher_flutter_libs package is now end-of-life, and package:sqlite3 3.x bundles SQLite3 Multiple Ciphers instead: same idea (whole-file AES/ChaCha20 encryption), no OpenSSL, smaller.
 
-Tests: encryption (the raw file does not contain the text; a wrong key cannot open it; the right key can), save and read back, list order and pinning, search (with % as plain text), rename and delete, the chat saving to history, reopening, retry and stop, history screen, Settings delete all. 110 tests and 44 screenshots in total.
+Tests: encryption (the raw file does not contain the text; a wrong key cannot open it; the right key can), save and read back, list order and pinning, search (with % as plain text), rename and delete, the chat saving to history, reopening, retry and stop, history screen, Settings delete all. 110 tests and 44 screenshots in total, all passing on the first CI run.
 
-Status: waiting for CI.
+Status: Built. CI build 11 published AURIX-0.1.11.apk (64.4 MB; it now carries libsqlite3mc.so for arm64, armeabi-v7a and x86_64, about 2 MB each). Not yet verified on a phone.
 
 Phone check for Days 16–18:
 1. Ask two questions, tap New chat, ask another. Tap the clock icon: both chats are there.

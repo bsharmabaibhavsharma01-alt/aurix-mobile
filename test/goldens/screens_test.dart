@@ -285,5 +285,34 @@ void main() {
         matchesGoldenFile('screens/history_${device.name}.png'),
       );
     });
+
+    testWidgets('Personality settings on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpScreen(
+        tester,
+        const SettingsScreen(),
+        prefs: {
+          ...onboardedPrefs,
+          'persona.personality': 'mentor',
+          'persona.language': 'hinglish',
+        },
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('length-short')),
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('settings-list')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/personality_${device.name}.png'),
+      );
+    });
   }
 }

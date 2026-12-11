@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ai/ai_gateway.dart';
 import '../../core/ai/ai_types.dart';
+import '../../core/ai/persona.dart';
+import '../../core/ai/prompt_builder.dart';
 import '../../core/settings/settings_controller.dart';
 import 'chat_message.dart';
 import 'chat_repository.dart';
@@ -69,20 +71,13 @@ class ChatController extends Notifier<ChatState> {
     return '${_now().microsecondsSinceEpoch}-$_counter';
   }
 
-  /// The instructions sent with every question. Days 19–20 replace this
-  /// with the personality and reply-language builder.
-  String systemPrompt() {
-    final settings = ref.read(settingsProvider);
-    final name = settings.firstName;
-    final now = _now();
-    return [
-      'You are AURIX, a friendly personal AI life assistant on a phone.',
-      if (name.isNotEmpty) 'The user\'s name is $name.',
-      'Current date and time: ${now.toIso8601String()}.',
-      'Keep answers clear and useful. Use short paragraphs and bullet points '
-          'when they help.',
-    ].join('\n');
-  }
+  /// The instructions sent with every question: personality, reply
+  /// language and length, the user's name and notes, and the date.
+  String systemPrompt() => buildSystemPrompt(
+        settings: ref.read(settingsProvider),
+        persona: ref.read(personaProvider),
+        now: _now(),
+      );
 
   /// Sends the user's message and starts AURIX's answer.
   void send(String text) {

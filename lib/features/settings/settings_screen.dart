@@ -15,6 +15,7 @@ import '../chat/chat_controller.dart';
 import '../chat/chat_repository.dart';
 import 'api_key_card.dart';
 import 'language_picker.dart';
+import 'personality_section.dart';
 
 /// Settings: your name, language, AI keys, privacy and app details.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -188,6 +189,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onChanged: (l) =>
                       ref.read(settingsProvider.notifier).setLanguage(l),
                 ),
+                const SizedBox(height: AurixSpacing.xxl),
+                const PersonalitySection(),
                 const SizedBox(height: AurixSpacing.xxl),
                 const AurixSectionHeader(
                   title: 'AI keys',
