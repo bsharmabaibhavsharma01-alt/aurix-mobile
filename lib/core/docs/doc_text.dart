@@ -8,7 +8,16 @@ import 'package:pdfrx/pdfrx.dart';
 import 'package:xml/xml.dart';
 
 /// Kinds of files AURIX can read.
-const readableKinds = ['pdf', 'docx', 'txt', 'md', 'csv', 'json'];
+const readableKinds = [
+  'pdf',
+  'docx',
+  'xlsx',
+  'pptx',
+  'txt',
+  'md',
+  'csv',
+  'json',
+];
 
 /// Largest file AURIX reads, in bytes (20 MB).
 const maxFileBytes = 20 * 1024 * 1024;
@@ -93,11 +102,21 @@ Future<DocText> extractText(
       result = DocText(utf8.decode(bytes, allowMalformed: true));
     case 'docx':
       result = DocText(docxText(bytes));
+    case 'xlsx':
+      result = DocText(xlsxText(bytes));
+    case 'pptx':
+      final slides = pptxSlides(bytes);
+      result = DocText(
+        [
+          for (final (i, t) in slides.indexed) 'Slide ${i + 1}\n$t',
+        ].join('\n\n'),
+        pages: slides.length,
+      );
     case 'pdf':
       result = await pdf.read(bytes);
     default:
       throw DocReadException(
-        'AURIX can read PDF, Word (.docx) and text files. '
+        'AURIX can read PDF, Word, Excel, PowerPoint and text files. '
         '"${kind.isEmpty ? name : '.$kind'}" files are not supported yet.',
       );
   }
@@ -116,19 +135,102 @@ Future<DocText> extractText(
   );
 }
 
+Archive _openZip(Uint8List bytes, String what) {
+  try {
+    return ZipDecoder().decodeBytes(bytes);
+  } catch (_) {
+    throw DocReadException('This $what file could not be opened.');
+  }
+}
+
+String _entry(ArchiveFile f) => utf8.decode(f.content as List<int>);
+
+/// Text of an Excel .xlsx file: each sheet as rows of cells, tab-separated.
+String xlsxText(Uint8List bytes) {
+  final zip = _openZip(bytes, 'Excel');
+  final shared = <String>[];
+  final sst = zip.findFile('xl/sharedStrings.xml');
+  if (sst != null) {
+    for (final si in XmlDocument.parse(_entry(sst)).findAllElements('si')) {
+      shared.add(si.findAllElements('t').map((t) => t.innerText).join());
+    }
+  }
+  final names = <String>[];
+  final book = zip.findFile('xl/workbook.xml');
+  if (book != null) {
+    for (final s in XmlDocument.parse(_entry(book)).findAllElements('sheet')) {
+      names.add(s.getAttribute('name') ?? 'Sheet ${names.length + 1}');
+    }
+  }
+  final sheets = zip.files
+      .where((f) => RegExp(r'^xl/worksheets/sheet\d+\.xml$').hasMatch(f.name))
+      .toList()
+    ..sort((a, b) {
+      int n(String s) =>
+          int.parse(RegExp(r'(\d+)\.xml$').firstMatch(s)!.group(1)!);
+      return n(a.name).compareTo(n(b.name));
+    });
+  final out = StringBuffer();
+  for (final (i, sheet) in sheets.indexed) {
+    out.writeln('Sheet: ${i < names.length ? names[i] : 'Sheet ${i + 1}'}');
+    final xml = XmlDocument.parse(_entry(sheet));
+    for (final row in xml.findAllElements('row')) {
+      final cells = <String>[];
+      for (final c in row.findElements('c')) {
+        final type = c.getAttribute('t');
+        String value;
+        if (type == 'inlineStr') {
+          value = c.findAllElements('t').map((t) => t.innerText).join();
+        } else {
+          final v = c.getElement('v')?.innerText ?? '';
+          value = type == 's'
+              ? (int.tryParse(v) != null && int.parse(v) < shared.length
+                  ? shared[int.parse(v)]
+                  : '')
+              : v;
+        }
+        cells.add(value);
+      }
+      while (cells.isNotEmpty && cells.last.isEmpty) {
+        cells.removeLast();
+      }
+      if (cells.isNotEmpty) out.writeln(cells.join('\t'));
+      if (out.length > maxDocChars) break;
+    }
+    out.writeln();
+  }
+  return out.toString();
+}
+
+/// Text of each PowerPoint .pptx slide, in order.
+List<String> pptxSlides(Uint8List bytes) {
+  final zip = _openZip(bytes, 'PowerPoint');
+  final slides = zip.files
+      .where((f) => RegExp(r'^ppt/slides/slide\d+\.xml$').hasMatch(f.name))
+      .toList()
+    ..sort((a, b) {
+      int n(String s) =>
+          int.parse(RegExp(r'(\d+)\.xml$').firstMatch(s)!.group(1)!);
+      return n(a.name).compareTo(n(b.name));
+    });
+  return [
+    for (final slide in slides)
+      XmlDocument.parse(_entry(slide))
+          .findAllElements('a:p')
+          .map((p) => p.findAllElements('a:t').map((t) => t.innerText).join())
+          .where((line) => line.trim().isNotEmpty)
+          .join('\n'),
+  ];
+}
+
 /// Text of a Word .docx file: one line per paragraph.
 String docxText(Uint8List bytes) {
-  final Archive zip;
-  try {
-    zip = ZipDecoder().decodeBytes(bytes);
-  } catch (_) {
-    throw const DocReadException('This Word file could not be opened.');
-  }
+  final zip = _openZip(bytes, 'Word');
   final entry = zip.findFile('word/document.xml');
   if (entry == null) {
     throw const DocReadException('This Word file has no text part.');
   }
-  final xml = XmlDocument.parse(utf8.decode(entry.content as List<int>));
+  final xml = XmlDocument.parse(_entry(entry));
   final out = StringBuffer();
   for (final p in xml.findAllElements('w:p')) {
     final line = StringBuffer();

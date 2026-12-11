@@ -47,6 +47,38 @@ void main() {
     expect(p.text, contains('Page two'));
   });
 
+  test('Reads Excel sheets and PowerPoint slides', () async {
+    Uint8List zip(Map<String, String> files) {
+      final a = Archive();
+      files.forEach(
+          (name, xml) => a.add(ArchiveFile.bytes(name, utf8.encode(xml))));
+      return Uint8List.fromList(ZipEncoder().encodeBytes(a));
+    }
+
+    final xlsx = zip({
+      'xl/workbook.xml':
+          '<workbook><sheets><sheet name="Marks"/></sheets></workbook>',
+      'xl/sharedStrings.xml':
+          '<sst><si><t>Subject</t></si><si><t>Maths</t></si></sst>',
+      'xl/worksheets/sheet1.xml': '<worksheet><sheetData>'
+          '<row><c t="s"><v>0</v></c><c t="inlineStr"><is><t>Score</t></is></c></row>'
+          '<row><c t="s"><v>1</v></c><c><v>92</v></c></row>'
+          '</sheetData></worksheet>',
+    });
+    final sheet = await extractText('marks.xlsx', xlsx, pdf: pdf);
+    expect(sheet.text, 'Sheet: Marks\nSubject\tScore\nMaths\t92');
+
+    final pptx = zip({
+      'ppt/slides/slide2.xml': '<p:sld xmlns:p="p" xmlns:a="a"><a:p><a:r>'
+          '<a:t>Second</a:t></a:r></a:p></p:sld>',
+      'ppt/slides/slide1.xml': '<p:sld xmlns:p="p" xmlns:a="a"><a:p><a:r>'
+          '<a:t>Water </a:t></a:r><a:r><a:t>cycle</a:t></a:r></a:p></p:sld>',
+    });
+    final slides = await extractText('cycle.pptx', pptx, pdf: pdf);
+    expect(slides.pages, 2);
+    expect(slides.text, 'Slide 1\nWater cycle\n\nSlide 2\nSecond');
+  });
+
   test('Clear messages for files AURIX cannot read', () async {
     Future<String> fail(String name, Uint8List b) async {
       try {

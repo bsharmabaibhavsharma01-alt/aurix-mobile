@@ -9,7 +9,10 @@ import '../../app/router.dart';
 import '../../app/theme/aurix_colors.dart';
 import '../../core/ai/ai_status.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
+import '../../core/study/focus_timer.dart';
+import '../planner/plan_format.dart';
 import '../chat/chat_controller.dart';
 import '../chat/chat_repository.dart';
 import '../../core/settings/app_settings.dart';
@@ -307,9 +310,19 @@ class _Header extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        const AurixWordmark(fontSize: 20),
+        // Shrinks a little with very large text and three-digit days.
+        const Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: AurixWordmark(fontSize: 20),
+          ),
+        ),
         const Spacer(),
-        const AurixBadge(label: 'Day ${BuildInfo.devDay}'),
+        const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: AurixBadge(label: 'Day ${BuildInfo.devDay}'),
+        ),
         const SizedBox(width: AurixSpacing.xs),
         IconButton(
           key: const Key('home-settings'),
@@ -595,12 +608,15 @@ class _RecentChatCard extends ConsumerWidget {
   }
 }
 
-class _TodayCard extends StatelessWidget {
+class _TodayCard extends ConsumerWidget {
   const _TodayCard();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
+    final now = ref.watch(plannerClockProvider)();
+    final today = todayItems(ref.watch(plannerProvider), now);
+    final focus = ref.watch(focusTimerProvider);
     return AurixCard(
       key: const Key('home-today'),
       child: Column(
@@ -609,27 +625,88 @@ class _TodayCard extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text('Today', style: textTheme.titleMedium)),
-              const AurixBadge(label: '0 tasks', tone: AurixTone.accent),
+              AurixBadge(
+                key: const Key('home-today-count'),
+                label: today.length == 1 ? '1 item' : '${today.length} items',
+                tone: today.any((i) => isOverdue(i, now))
+                    ? AurixTone.warning
+                    : AurixTone.accent,
+              ),
             ],
           ),
           const SizedBox(height: AurixSpacing.md),
-          Text(
-            'Nothing planned yet. Tasks and reminders will show here '
-            'once the Planner arrives in Month 3.',
-            style: textTheme.bodyMedium?.copyWith(
-              color: AurixColors.textSecondary,
+          if (today.isEmpty)
+            Text(
+              'Nothing planned for today. Tell AURIX "remind me to … at 5 '
+              'pm", or add it in Planner.',
+              style: textTheme.bodyMedium?.copyWith(
+                color: AurixColors.textSecondary,
+              ),
+            )
+          else
+            for (final i in today.take(4))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  children: [
+                    Icon(
+                      switch (i.kind) {
+                        PlanKind.task => Icons.check_circle_outline,
+                        PlanKind.reminder => Icons.notifications_none,
+                        PlanKind.alarm => Icons.alarm,
+                      },
+                      size: 18,
+                      color: isOverdue(i, now)
+                          ? AurixColors.warning
+                          : AurixColors.cyan,
+                    ),
+                    const SizedBox(width: AurixSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        i.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodyMedium,
+                      ),
+                    ),
+                    Text(
+                      whenText(i, now).replaceFirst('Today, ', ''),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: AurixColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          if (focus.sessionsToday > 0)
+            Text(
+              'Focus today: ${focus.minutesToday} minutes',
+              key: const Key('home-focus'),
+              style: textTheme.bodySmall?.copyWith(
+                color: AurixColors.textSecondary,
+              ),
             ),
-          ),
           const SizedBox(height: AurixSpacing.lg),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: AurixButton(
-              key: const Key('today-open-planner'),
-              label: 'Open Planner',
-              icon: Icons.calendar_today_outlined,
-              variant: AurixButtonVariant.secondary,
-              onPressed: () => context.go(AurixRoutes.planner),
-            ),
+          Wrap(
+            spacing: AurixSpacing.sm,
+            runSpacing: AurixSpacing.sm,
+            children: [
+              AurixButton(
+                key: const Key('today-open-planner'),
+                label: 'Open Planner',
+                icon: Icons.calendar_today_outlined,
+                variant: AurixButtonVariant.secondary,
+                onPressed: () => context.go(AurixRoutes.planner),
+              ),
+              AurixButton(
+                key: const Key('today-news'),
+                label: 'News',
+                icon: Icons.newspaper,
+                variant: AurixButtonVariant.ghost,
+                onPressed: () =>
+                    context.push('${AurixRoutes.research}?tab=news'),
+              ),
+            ],
           ),
         ],
       ),

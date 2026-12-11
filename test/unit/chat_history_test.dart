@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
+import 'package:aurix/core/docs/documents.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -180,6 +181,7 @@ void main() {
           chatRepositoryProvider.overrideWithValue(repo),
           memoryStoreProvider.overrideWithValue(DriftMemoryStore(db)),
           plannerStoreProvider.overrideWithValue(InMemoryPlannerStore()),
+          docStoreProvider.overrideWithValue(InMemoryDocStore()),
           reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
           aiGatewayProvider.overrideWithValue(gateway),
         ],

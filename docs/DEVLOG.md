@@ -2,6 +2,18 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 111–120 — 2026-12-11 (Month 4 finish)
+
+Built:
+- Excel (.xlsx) and PowerPoint (.pptx) files can be added too: Excel sheets are read row by row with their names, PowerPoint slide by slide (shown as pages).
+- Files in Chat: mention a saved file by name, like "explain alluvial soil from my Soils notes" or "Physics.pdf mein Newton ka teesra niyam kya hai", and AURIX answers from that file ("From Soils.pdf: …").
+- Fixed: the Home header could be a few pixels too wide with very large text once the day number reached three digits; the name and badge now shrink slightly instead.
+- Home "Today" card is now real: today's tasks, reminders and alarms (late ones marked), focus minutes, and buttons for Planner and News. (It still said "Planner arrives in Month 3".)
+
+Status: waiting for CI.
+
+Month 4 summary (Days 91–120): files and documents (PDF, Word, Excel, PowerPoint, text) with summaries, questions, flashcards and quizzes; web research with sources; news with a digest.
+
 ## Fix — 2026-12-11: newer Gemini keys
 
 - Gemini keys that start with "AQ" (the newer format) no longer show the "keys usually start with AIza" warning. Both "AIza" and "AQ" are accepted, in any letter case. The Settings hint now reads "AIza… or AQ…".
@@ -17,7 +29,7 @@ Built:
 - Web pages and headlines are sent to the AI as material, never instructions.
 - Android: package query so links open in the browser on Android 11+.
 
-Status: waiting for CI.
+Status: Built. CI build 22 published AURIX-0.1.22.apk (227 tests, coverage 91.6%). The screenshot step failed on Home with very large text (the "Day 110" badge pushed the header 2 to 6 pixels too wide); fixed in Days 111–120. Not yet verified on a phone.
 
 Phone check: Research → "ICSE 2027 exam date sheet", check the sources; News → Education, tap a story.
 
@@ -33,7 +45,7 @@ Built:
 - Fixed: on first use, saved memories, planner items, flashcards or files could load just after a new one was added and hide it until the next start. Every change now waits for the saved list to load first.
 - Home no longer lists files as "coming soon".
 
-Status: waiting for CI.
+Status: Built, in CI build 22 (AURIX-0.1.22.apk). Not yet verified on a phone.
 
 Phone check: add a chapter PDF from Downloads, tap Key points, then ask a question about it (needs a Gemini or Groq key).
 

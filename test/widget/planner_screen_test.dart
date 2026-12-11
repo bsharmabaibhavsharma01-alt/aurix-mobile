@@ -1,4 +1,5 @@
 import 'package:aurix/core/planner/planner.dart';
+import 'package:aurix/features/home/home_screen.dart';
 import 'package:aurix/features/planner/planner_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,5 +153,34 @@ void main() {
     await tester.tap(find.byKey(const Key('planner-tab-upcoming')));
     await settle(tester);
     expect(find.text('Science project'), findsOneWidget);
+  });
+
+  testWidgets('Home shows today\'s items and opens News', (tester) async {
+    final store = InMemoryPlannerStore([
+      PlanItem(
+        id: 'a',
+        title: 'Call Ma',
+        createdAt: now,
+        kind: PlanKind.reminder,
+        due: DateTime(2026, 12, 11, 17),
+        hasTime: true,
+      ),
+      PlanItem(
+          id: 'b',
+          title: 'Old task',
+          createdAt: now,
+          due: DateTime(2026, 12, 9)),
+    ]);
+    await pumpScreen(
+      tester,
+      const HomeScreen(),
+      planner: store,
+      extra: [plannerClockProvider.overrideWithValue(() => now)],
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await scrollTo(tester, find.byKey(const Key('home-today')));
+    expect(find.text('2 items'), findsOneWidget);
+    expect(find.text('Call Ma'), findsOneWidget);
+    expect(find.text('5:00 PM'), findsOneWidget);
   });
 }

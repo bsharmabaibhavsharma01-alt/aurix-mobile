@@ -12,6 +12,7 @@ import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
+import 'package:aurix/core/docs/documents.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,6 +33,7 @@ Future<ProviderContainer> makeContainer({
       chatRepositoryProvider.overrideWithValue(MemoryChatRepository()),
       memoryStoreProvider.overrideWithValue(store ?? InMemoryMemoryStore()),
       plannerStoreProvider.overrideWithValue(InMemoryPlannerStore()),
+      docStoreProvider.overrideWithValue(InMemoryDocStore()),
       reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
       auditLogProvider.overrideWithValue(MemoryAuditLog()),
       aiGatewayProvider.overrideWithValue(gateway ?? FakeGateway()),

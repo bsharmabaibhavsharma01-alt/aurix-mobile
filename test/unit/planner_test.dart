@@ -1,4 +1,5 @@
 import 'package:aurix/core/ai/ai_gateway.dart';
+import 'package:aurix/core/ai/ai_types.dart';
 import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
@@ -10,6 +11,7 @@ import 'package:aurix/features/chat/chat_repository.dart';
 import 'package:aurix/features/planner/calendar_view.dart';
 import 'package:aurix/features/planner/plan_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:aurix/core/docs/documents.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,6 +38,7 @@ Future<(ProviderContainer, FakeReminderScheduler, InMemoryPlannerStore)>
       chatRepositoryProvider.overrideWithValue(MemoryChatRepository()),
       memoryStoreProvider.overrideWithValue(InMemoryMemoryStore()),
       plannerStoreProvider.overrideWithValue(store),
+      docStoreProvider.overrideWithValue(InMemoryDocStore()),
       reminderSchedulerProvider.overrideWithValue(rings),
       auditLogProvider.overrideWithValue(MemoryAuditLog()),
       aiGatewayProvider.overrideWithValue(gateway ?? FakeGateway()),
@@ -204,5 +207,32 @@ void main() {
     final (c, _, _) = await makeContainer(gateway: gateway);
     c.read(chatProvider.notifier).send('aaj ka plan kya hai?');
     expect(gateway.requests, hasLength(1));
+  });
+
+  test('Chat answers about a saved file by its name', () async {
+    final gateway = FakeGateway();
+    final (c, _, _) = await makeContainer(gateway: gateway);
+    await c.read(documentsProvider.notifier).add(
+          name: 'Soils.pdf',
+          kind: 'pdf',
+          text: 'Alluvial soil is found in river plains.',
+        );
+    c
+        .read(chatProvider.notifier)
+        .send('Explain alluvial soil from my Soils notes');
+    await pumpEventQueue();
+    final request = gateway.requests.single;
+    expect(request.turns.single.text, contains('<file>'));
+    expect(request.system, contains('Soils.pdf'));
+    gateway.last
+      ..add(const AiStarted(AiEngine.gemini))
+      ..add(const AiText('It forms in river plains.'));
+    await gateway.last.close();
+    await pumpEventQueue();
+    expect(c.read(chatProvider).messages.last.text,
+        startsWith('From **Soils.pdf**'));
+
+    c.read(chatProvider.notifier).send('What is soil erosion?');
+    expect(gateway.requests.last.turns.last.text, 'What is soil erosion?');
   });
 }

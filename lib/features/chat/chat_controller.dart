@@ -12,6 +12,9 @@ import '../../core/memory/memory_commands.dart';
 import '../../core/planner/planner.dart';
 import '../../core/planner/when_parser.dart';
 import '../../core/research/research.dart';
+import '../../core/docs/doc_ai.dart';
+import '../../core/docs/documents.dart';
+import '../../core/study/ai_study.dart';
 import '../planner/plan_format.dart';
 import '../../core/safety/safety.dart';
 import '../../core/settings/app_language.dart';
@@ -75,6 +78,7 @@ class ChatController extends Notifier<ChatState> {
     // Load saved memories now, so the first question already uses them.
     ref.listen(memoriesProvider, (_, __) {});
     ref.listen(plannerProvider, (_, __) {});
+    ref.listen(documentsProvider, (_, __) {});
     return const ChatState();
   }
 
@@ -144,6 +148,11 @@ class ChatController extends Notifier<ChatState> {
     }
     final scope = parsePlanList(limited);
     if (scope != null && _answerPlanList(scope)) return;
+    final doc = _docMentioned(limited);
+    if (doc != null) {
+      _answerDoc(doc, limited);
+      return;
+    }
     final research = parseResearch(limited);
     if (research != null) {
       _answerResearch(research);
@@ -296,6 +305,74 @@ class ChatController extends Notifier<ChatState> {
       '${plannedLine(item, _now(), result)}\n'
       '${_say('You can change it in Planner.', 'Planner mein badal sakte ho.', 'प्लानर में बदल सकते हैं।')}',
     );
+  }
+
+  static final _docWords = RegExp(
+    r'\b(?:file|pdf|doc|docx|document|notes|sheet|slides?|ppt|summar\w*|'
+    r'explain|key points|according to|in my|mein|se)\b',
+    caseSensitive: false,
+  );
+
+  /// A saved file the message asks about, by its name ("summarise my
+  /// Biology notes", "Soils.pdf mein alluvial kya hai").
+  DocItem? _docMentioned(String text) {
+    final lower = text.toLowerCase();
+    if (!_docWords.hasMatch(lower)) return null;
+    for (final d in ref.read(documentsProvider)) {
+      final name = d.name.toLowerCase();
+      final dot = name.lastIndexOf('.');
+      final base = dot > 0 ? name.substring(0, dot) : name;
+      if (base.length >= 3 &&
+          (lower.contains(name) ||
+              RegExp('(^|[^a-z0-9])${RegExp.escape(base)}(\$|[^a-z0-9])')
+                  .hasMatch(lower))) {
+        return d;
+      }
+    }
+    return null;
+  }
+
+  Future<void> _answerDoc(DocItem doc, String question) async {
+    final answer = ChatMessage(
+      id: _newId(),
+      author: ChatAuthor.aurix,
+      text: '',
+      createdAt: _now(),
+      state: MessageState.streaming,
+    );
+    state = _with([...state.messages, answer]);
+    try {
+      final text = await askDoc(ref.read(aiGatewayProvider), doc, question);
+      if (!ref.mounted) return;
+      _update(
+        answer.id,
+        (m) => m.copyWith(
+          text: '${_say('From', 'From', 'फ़ाइल')} **${doc.name}**:\n\n$text',
+          state: MessageState.done,
+        ),
+      );
+    } on StudyAiException catch (e) {
+      if (!ref.mounted) return;
+      _update(
+        answer.id,
+        (m) => m.copyWith(
+          state: MessageState.failed,
+          error: e.message,
+          errorKind: AiErrorKind.noKey,
+        ),
+      );
+    } catch (_) {
+      if (!ref.mounted) return;
+      _update(
+        answer.id,
+        (m) => m.copyWith(
+          state: MessageState.failed,
+          error: 'Could not read "${doc.name}". Please try again.',
+          errorKind: AiErrorKind.unknown,
+        ),
+      );
+    }
+    _saveAnswer(answer.id);
   }
 
   /// Answers from today's web (Gemini with Google Search) and lists the
