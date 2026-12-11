@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/chat/chat_screen.dart';
+import '../features/design_system/design_system_screen.dart';
+import '../features/home/home_screen.dart';
+import '../features/more/more_screen.dart';
+import '../features/planner/planner_screen.dart';
+import '../features/shell/animated_branch_container.dart';
+import '../features/shell/app_shell.dart';
+import '../features/splash/splash_screen.dart';
+import '../features/study/study_screen.dart';
+
+/// Screen addresses used with context.go / context.push.
+abstract final class AurixRoutes {
+  static const String splash = '/splash';
+  static const String home = '/home';
+  static const String chat = '/chat';
+  static const String planner = '/planner';
+  static const String study = '/study';
+  static const String more = '/more';
+  static const String design = '/design';
+}
+
+/// How long the animated splash stays. Tests override it with a short time.
+final splashDurationProvider = Provider<Duration>(
+  (ref) => const Duration(milliseconds: 2600),
+);
+
+/// The app's router, created once per ProviderScope.
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = buildRouter(splashDuration: ref.watch(splashDurationProvider));
+  ref.onDispose(router.dispose);
+  return router;
+});
+
+/// Splash, then five tabs (Home, Chat, Planner, Study, More). Each tab keeps
+/// its own history. Full-screen pages such as the design system open above
+/// the tab bar.
+GoRouter buildRouter({required Duration splashDuration}) {
+  final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+  late final GoRouter router;
+
+  router = GoRouter(
+    navigatorKey: rootKey,
+    initialLocation: AurixRoutes.splash,
+    routes: [
+      GoRoute(
+        path: AurixRoutes.splash,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: SplashScreen(
+            duration: splashDuration,
+            onFinished: () => router.go(AurixRoutes.home),
+          ),
+        ),
+      ),
+      StatefulShellRoute(
+        pageBuilder: (context, state, shell) => CustomTransitionPage<void>(
+          key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 500),
+          child: AppShell(shell: shell),
+          transitionsBuilder: (context, animation, secondary, child) =>
+              FadeTransition(
+            opacity: animation.drive(CurveTween(curve: Curves.easeOut)),
+            child: child,
+          ),
+        ),
+        navigatorContainerBuilder: (context, shell, children) =>
+            AnimatedBranchContainer(
+          currentIndex: shell.currentIndex,
+          children: children,
+        ),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AurixRoutes.home,
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AurixRoutes.chat,
+                builder: (context, state) => const ChatScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AurixRoutes.planner,
+                builder: (context, state) => const PlannerScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AurixRoutes.study,
+                builder: (context, state) => const StudyScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AurixRoutes.more,
+                builder: (context, state) => const MoreScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AurixRoutes.design,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const DesignSystemScreen(),
+      ),
+    ],
+  );
+  return router;
+}

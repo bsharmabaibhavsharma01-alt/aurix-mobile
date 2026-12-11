@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/build_info.dart';
+import '../../app/router.dart';
 import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
 import '../../core/widgets/aurix_background.dart';
@@ -11,7 +13,6 @@ import '../../core/widgets/aurix_icon_badge.dart';
 import '../../core/widgets/aurix_logo.dart';
 import '../../core/widgets/aurix_wordmark.dart';
 import '../../core/widgets/glow_card.dart';
-import '../design_system/design_system_screen.dart';
 import 'upcoming_features.dart';
 
 /// Day 1 home: who AURIX is, how far the build has come, and what is next.
@@ -87,11 +88,7 @@ class _HomeScreenState extends State<HomeScreen>
                         icon: Icons.palette_outlined,
                         variant: AurixButtonVariant.secondary,
                         expand: true,
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const DesignSystemScreen(),
-                          ),
-                        ),
+                        onPressed: () => context.push(AurixRoutes.design),
                       ),
                     ),
                   ),

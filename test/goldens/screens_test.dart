@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/app_harness.dart';
+
 // Screenshots of each screen at phone sizes that cover the OPPO phones and
 // the iPhone 16 Pro. CI runs these with --update-goldens and sends the
 // images back for review (see .github/workflows/build.yml).
@@ -74,9 +76,9 @@ void main() {
         MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: AurixTheme.dark(),
-          home: const SplashScreen(
-            duration: Duration(hours: 1),
-            next: SizedBox.shrink(),
+          home: SplashScreen(
+            duration: const Duration(hours: 1),
+            onFinished: () {},
           ),
         ),
       );
@@ -100,6 +102,26 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('screens/home_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Home with tab bar on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpAurixApp(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/app_home_${device.name}.png'),
+      );
+    });
+
+    testWidgets('More tab on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpAurixApp(tester);
+      await tester.tap(find.byKey(const Key('tab-more')));
+      await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/app_more_${device.name}.png'),
       );
     });
 

@@ -9,16 +9,16 @@ import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_logo.dart';
 import '../../core/widgets/aurix_wordmark.dart';
 
-/// Animated launch screen: the ring spins up, the name glows in,
-/// then [next] fades in.
+/// Animated launch screen: the ring spins up and the name glows in,
+/// then [onFinished] runs (the router opens Home).
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
-    required this.next,
+    required this.onFinished,
     this.duration = const Duration(milliseconds: 2600),
   });
 
-  final Widget next;
+  final VoidCallback onFinished;
   final Duration duration;
 
   @override
@@ -47,18 +47,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _openNext() {
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder<void>(
-        transitionDuration: const Duration(milliseconds: 500),
-        pageBuilder: (context, animation, secondaryAnimation) => widget.next,
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: animation.drive(CurveTween(curve: Curves.easeOut)),
-            child: child,
-          );
-        },
-      ),
-    );
+    widget.onFinished();
   }
 
   @override

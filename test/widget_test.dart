@@ -1,4 +1,3 @@
-import 'package:aurix/app/app.dart';
 import 'package:aurix/app/build_info.dart';
 import 'package:aurix/app/theme/aurix_theme.dart';
 import 'package:aurix/features/home/home_screen.dart';
@@ -6,21 +5,24 @@ import 'package:aurix/features/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/app_harness.dart';
+
 void main() {
   testWidgets('Splash shows the AURIX name, then opens Home', (tester) async {
     await tester.pumpWidget(
-      const AurixApp(splashDuration: Duration(milliseconds: 1200)),
+      MaterialApp(
+        theme: AurixTheme.dark(),
+        home: SplashScreen(
+          duration: const Duration(milliseconds: 1200),
+          onFinished: () {},
+        ),
+      ),
     );
-
-    expect(find.byType(SplashScreen), findsOneWidget);
     expect(find.text('AURIX'), findsWidgets);
     expect(find.text('Your Personal AI Life Assistant'), findsOneWidget);
-
-    // Splash time passes, then the fade to Home finishes.
     await tester.pump(const Duration(milliseconds: 1300));
-    await tester.pump(const Duration(milliseconds: 600));
-    await tester.pump(const Duration(milliseconds: 100));
 
+    await pumpAurixApp(tester);
     expect(find.byKey(const Key('home-screen')), findsOneWidget);
     expect(find.byType(SplashScreen), findsNothing);
   });

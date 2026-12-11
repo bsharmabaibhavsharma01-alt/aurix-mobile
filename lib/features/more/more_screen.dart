@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../app/router.dart';
+import '../../app/theme/aurix_colors.dart';
+import '../../core/design/aurix_tokens.dart';
+import '../../core/widgets/aurix_background.dart';
+import '../../core/widgets/aurix_badge.dart';
+import '../../core/widgets/aurix_card.dart';
+import '../../core/widgets/aurix_icon_badge.dart';
+
+class _MoreItem {
+  const _MoreItem({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    this.arrives,
+    this.route,
+  });
+
+  final String id;
+  final String title;
+  final String subtitle;
+  final IconData icon;
+
+  /// When it is planned; null when it already works.
+  final String? arrives;
+
+  /// Where it opens, when it already works.
+  final String? route;
+}
+
+const List<_MoreItem> _items = [
+  _MoreItem(
+    id: 'files',
+    title: 'Files and documents',
+    subtitle: 'PDF, Word, Excel and PowerPoint help',
+    icon: Icons.description_outlined,
+    arrives: 'Month 4',
+  ),
+  _MoreItem(
+    id: 'research',
+    title: 'Research and news',
+    subtitle: 'Web answers and daily news summaries',
+    icon: Icons.travel_explore,
+    arrives: 'Month 4',
+  ),
+  _MoreItem(
+    id: 'goals',
+    title: 'Goals and productivity',
+    subtitle: 'Track goals, habits and focus time',
+    icon: Icons.flag_outlined,
+    arrives: 'Month 6',
+  ),
+  _MoreItem(
+    id: 'settings',
+    title: 'Settings',
+    subtitle: 'Language, AI keys, privacy and permissions',
+    icon: Icons.settings_outlined,
+    arrives: 'Days 6–7',
+  ),
+  _MoreItem(
+    id: 'design',
+    title: 'Design system',
+    subtitle: 'Colours, text, buttons and cards',
+    icon: Icons.palette_outlined,
+    route: AurixRoutes.design,
+  ),
+];
+
+/// More tab: everything that is not one of the four main tabs.
+class MoreScreen extends StatelessWidget {
+  const MoreScreen({super.key});
+
+  void _open(BuildContext context, _MoreItem item) {
+    final route = item.route;
+    if (route != null) {
+      context.push(route);
+      return;
+    }
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text('${item.title} arrives in ${item.arrives}.')),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Scaffold(
+      key: const Key('screen-more'),
+      body: AurixBackground(
+        child: SafeArea(
+          bottom: false,
+          child: ListView(
+            padding: const EdgeInsets.all(AurixSpacing.xl),
+            children: [
+              Text('More', style: textTheme.headlineMedium),
+              const SizedBox(height: AurixSpacing.xs),
+              Text(
+                'Everything else AURIX can do, now and soon.',
+                style: textTheme.bodyMedium?.copyWith(
+                  color: AurixColors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: AurixSpacing.xl),
+              for (final item in _items) ...[
+                AurixCard(
+                  key: Key('more-${item.id}'),
+                  padding: const EdgeInsets.all(AurixSpacing.lg),
+                  onTap: () => _open(context, item),
+                  child: Row(
+                    children: [
+                      AurixIconBadge(icon: item.icon),
+                      const SizedBox(width: AurixSpacing.lg),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(item.title, style: textTheme.titleMedium),
+                            const SizedBox(height: 2),
+                            Text(
+                              item.subtitle,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: AurixColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: AurixSpacing.sm),
+                      if (item.arrives != null)
+                        AurixBadge(label: item.arrives!, tone: AurixTone.accent)
+                      else
+                        const Icon(
+                          Icons.chevron_right,
+                          color: AurixColors.textSecondary,
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AurixSpacing.md),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

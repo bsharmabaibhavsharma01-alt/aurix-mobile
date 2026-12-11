@@ -3,9 +3,10 @@ import 'package:aurix/core/widgets/aurix_badge.dart';
 import 'package:aurix/core/widgets/aurix_button.dart';
 import 'package:aurix/core/widgets/aurix_text_field.dart';
 import 'package:aurix/features/design_system/design_system_screen.dart';
-import 'package:aurix/features/home/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/app_harness.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
       theme: AurixTheme.dark(),
@@ -61,23 +62,23 @@ void main() {
   });
 
   testWidgets('Home opens the design system screen', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(theme: AurixTheme.dark(), home: const HomeScreen()),
-    );
-    await tester.pump(const Duration(milliseconds: 200));
-
+    await pumpAurixApp(tester);
     final button = find.text('View the design system');
-    await tester.scrollUntilVisible(button, 120);
+    await tester.scrollUntilVisible(
+      button,
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('home-screen')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(button);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 400));
+    await settle(tester);
 
-    expect(
-      find.byType(DesignSystemScreen, skipOffstage: false),
-      findsOneWidget,
-    );
-    expect(find.text('Colours', skipOffstage: false), findsOneWidget);
+    expect(find.byType(DesignSystemScreen), findsOneWidget);
+    expect(find.text('Colours'), findsOneWidget);
   });
 }

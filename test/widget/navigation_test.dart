@@ -1,0 +1,77 @@
+import 'package:aurix/features/design_system/design_system_screen.dart';
+import 'package:aurix/features/shell/aurix_tab_bar.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/app_harness.dart';
+
+int _selectedTab(WidgetTester tester) =>
+    tester.widget<AurixTabBar>(find.byType(AurixTabBar)).currentIndex;
+
+void main() {
+  testWidgets('App opens on Home with five tabs', (tester) async {
+    await pumpAurixApp(tester);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
+    for (final tab in aurixTabs) {
+      expect(find.byKey(Key('tab-${tab.id}')), findsOneWidget);
+    }
+    expect(_selectedTab(tester), 0);
+  });
+
+  testWidgets('Each tab opens its screen', (tester) async {
+    await pumpAurixApp(tester);
+    const screens = {
+      'chat': 'screen-chat',
+      'planner': 'screen-planner',
+      'study': 'screen-study',
+      'more': 'screen-more',
+    };
+    var index = 1;
+    for (final entry in screens.entries) {
+      await tester.tap(find.byKey(Key('tab-${entry.key}')));
+      await settle(tester);
+      expect(find.byKey(Key(entry.value)), findsOneWidget);
+      expect(_selectedTab(tester), index);
+      index++;
+    }
+  });
+
+  testWidgets('Back on another tab returns to Home', (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('tab-study')));
+    await settle(tester);
+    expect(_selectedTab(tester), 3);
+
+    await pressBack(tester);
+    expect(_selectedTab(tester), 0);
+  });
+
+  testWidgets('Back on Home asks once more before closing', (tester) async {
+    await pumpAurixApp(tester);
+    await pressBack(tester);
+    expect(find.text('Press back again to close AURIX'), findsWidgets);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
+  });
+
+  testWidgets('More opens the design system, and back returns', (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('more-design')));
+    await settle(tester);
+    expect(find.byType(DesignSystemScreen), findsOneWidget);
+
+    await pressBack(tester);
+    expect(find.byType(DesignSystemScreen), findsNothing);
+    expect(_selectedTab(tester), 4);
+  });
+
+  testWidgets('A planned item in More says when it arrives', (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('more-files')));
+    await settle(tester);
+    expect(find.text('Files and documents arrives in Month 4.'), findsWidgets);
+  });
+}

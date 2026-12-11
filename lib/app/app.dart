@@ -1,31 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../features/home/home_screen.dart';
-import '../features/splash/splash_screen.dart';
+import 'router.dart';
 import 'theme/aurix_theme.dart';
 
-/// Root widget: dark AURIX theme, animated splash, then Home.
-class AurixApp extends StatelessWidget {
-  const AurixApp({
-    super.key,
-    this.splashDuration = const Duration(milliseconds: 2600),
-  });
-
-  /// How long the animated splash stays before Home opens.
-  final Duration splashDuration;
+/// Root widget: dark AURIX theme and the router (splash, then tabs).
+/// Must sit inside a ProviderScope (see main.dart).
+class AurixApp extends ConsumerWidget {
+  const AurixApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       title: 'AURIX',
       debugShowCheckedModeBanner: false,
       theme: AurixTheme.dark(),
       darkTheme: AurixTheme.dark(),
       themeMode: ThemeMode.dark,
-      home: SplashScreen(
-        duration: splashDuration,
-        next: const HomeScreen(),
-      ),
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }

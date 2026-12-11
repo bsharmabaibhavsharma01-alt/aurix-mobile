@@ -10,7 +10,7 @@
 | Animated splash | Day 1 | Built (CI passed, awaiting phone check) |
 | Home, Day 1 version | Day 1 | Built (CI passed, awaiting phone check) |
 | Design system and preview screen | Day 2 | Built (CI passed, awaiting phone check) |
-| Navigation and tabs | Day 3 | Planned |
+| Navigation and tabs | Day 3 | Built (CI pending) |
 | Home dashboard | Days 4–5 | Planned |
 | Settings: language, API keys | Days 6–7 | Planned |
 | Chat screen | Days 8–10 | Planned |

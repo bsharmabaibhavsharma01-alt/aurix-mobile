@@ -2,6 +2,26 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Day 3 — 2026-12-11
+
+Built:
+- Navigation with go_router: splash, then five tabs (Home, Chat, Planner, Study, More). Each tab keeps its own history and scroll position.
+- Neon bottom tab bar: the selected tab glows cyan with a pill behind it; light haptic tick on tap; tapping the current tab returns it to its first screen.
+- Tabs fade and slide when switching; hidden tabs pause their animations to save battery.
+- Android back: on another tab it goes to Home; on Home it asks "Press back again to close AURIX".
+- Riverpod added (ProviderScope); the router and splash time are providers.
+- Chat, Planner and Study tabs show what is coming and when; More lists Files, Research, Goals, Settings and the Design system (which opens full screen).
+
+Tests: 6 new navigation tests; screenshots of Home with the tab bar and the More tab at four sizes.
+
+Status: waiting for CI.
+
+Phone check for Day 3:
+1. Tap each tab: the screen changes smoothly and the tab glows.
+2. Scroll Home down, switch to Chat, come back: Home is where you left it.
+3. On Chat, press back: you go to Home. On Home, press back once: a message appears; press again quickly: the app closes.
+4. More → Design system opens full screen; back returns to More.
+
 ## Day 2 — 2026-12-11
 
 Built:
