@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/phone/phone_actions.dart';
 import '../../core/voice/voice.dart';
 import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_button.dart';
@@ -253,6 +254,20 @@ class _VoiceModeScreenState extends ConsumerState<VoiceModeScreen> {
                     ),
                   ),
                 ),
+                if (ref.watch(phoneOfferProvider) case final phone?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AurixSpacing.md),
+                    child: AurixButton(
+                      key: const Key('voice-phone-open'),
+                      label: 'Open: ${phone.label}',
+                      icon: Icons.open_in_new,
+                      onPressed: () async {
+                        _loop = false;
+                        ref.read(phoneOfferProvider.notifier).dismiss();
+                        await runPhoneAction(context, ref, phone);
+                      },
+                    ),
+                  ),
                 const Spacer(),
                 Text(
                   _hint,

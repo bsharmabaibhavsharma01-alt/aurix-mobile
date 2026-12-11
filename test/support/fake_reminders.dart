@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aurix/core/planner/reminders.dart';
 
 /// Records reminders instead of using the phone's notifications.
@@ -9,6 +11,14 @@ class FakeReminderScheduler implements ReminderScheduler {
   final Map<int, ({String title, DateTime at, bool alarm, RepeatRule repeat})>
       scheduled = {};
   final List<int> cancelled = [];
+  final _taps = StreamController<ReminderTap>.broadcast();
+
+  @override
+  Stream<ReminderTap> get taps => _taps.stream;
+
+  /// Acts as if the user tapped a notification button.
+  void tap(String itemId, String? action) =>
+      _taps.add(ReminderTap(itemId: itemId, action: action));
 
   @override
   Future<bool> requestPermission() async {
@@ -24,6 +34,7 @@ class FakeReminderScheduler implements ReminderScheduler {
     required DateTime at,
     bool alarm = false,
     RepeatRule repeat = RepeatRule.none,
+    String? payload,
   }) async {
     if (!allowed) return false;
     scheduled[id] = (title: title, at: at, alarm: alarm, repeat: repeat);

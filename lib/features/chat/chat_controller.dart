@@ -12,6 +12,7 @@ import '../../core/memory/memory_commands.dart';
 import '../../core/planner/planner.dart';
 import '../../core/planner/when_parser.dart';
 import '../../core/research/research.dart';
+import '../../core/phone/phone_actions.dart';
 import '../../core/docs/doc_ai.dart';
 import '../../core/docs/documents.dart';
 import '../../core/study/ai_study.dart';
@@ -148,6 +149,15 @@ class ChatController extends Notifier<ChatState> {
     }
     final scope = parsePlanList(limited);
     if (scope != null && _answerPlanList(scope)) return;
+    final phone = parsePhoneAction(limited);
+    if (phone != null) {
+      ref.read(phoneOfferProvider.notifier).offer(phone);
+      _localAnswer(
+        '${phone.label}${phone.text.isEmpty ? '' : ': "${phone.text}"'}\n'
+        '${_say('Tap **Open** below. AURIX fills it in; you press Call or Send yourself.', 'Neeche **Open** dabao. AURIX sab bhar dega; Call ya Send aap khud dabana.', 'नीचे **Open** दबाइए। AURIX सब भर देगा; Call या Send आप खुद दबाइए।')}',
+      );
+      return;
+    }
     final doc = _docMentioned(limited);
     if (doc != null) {
       _answerDoc(doc, limited);

@@ -55,5 +55,7 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Avoids a known crash on Android 12L+ when desugaring is on.
     implementation("androidx.window:window:1.0.0")
+    // AppCompat theme needed by the fingerprint / face app lock.
+    implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.window:window-java:1.0.0")
 }

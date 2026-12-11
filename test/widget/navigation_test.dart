@@ -67,7 +67,17 @@ void main() {
     expect(_selectedTab(tester), 4);
   });
 
-  testWidgets('A planned item in More says when it arrives', (tester) async {
+  testWidgets('Smart home says it comes after V1', (tester) async {
+    await pumpAurixApp(tester);
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await settle(tester);
+    await scrollTo(tester, find.byKey(const Key('more-home')));
+    await tester.tap(find.byKey(const Key('more-home')));
+    await tester.pump();
+    expect(find.text('Smart home arrives in after V1.'), findsOneWidget);
+  });
+
+  testWidgets('More opens Goals and habits', (tester) async {
     await pumpAurixApp(tester);
     await tester.tap(find.byKey(const Key('tab-more')));
     await settle(tester);
@@ -83,8 +93,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('more-goals')));
     await settle(tester);
-    expect(
-        find.text('Goals and productivity arrives in Month 6.'), findsWidgets);
+    expect(find.byKey(const Key('screen-goals')), findsOneWidget);
   });
 
   testWidgets('More opens Files and documents', (tester) async {

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:aurix/core/db/app_database.dart';
 import 'package:aurix/core/docs/documents.dart';
+import 'package:aurix/core/goals/goals.dart' as g;
 import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
@@ -151,5 +152,56 @@ void main() {
     expect((await store.all()).single.name, 'My notes');
     await store.remove('x');
     expect(await store.all(), isEmpty);
+  });
+
+  test('A version 6 database gets habits and goals, and keeps files',
+      () async {
+    final dir = await Directory.systemTemp.createTemp('aurix-db');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/aurix.db');
+    var db = AppDatabase(NativeDatabase(file));
+    await DriftDocStore(db).put(DocItem(
+      id: 'd',
+      name: 'Old.pdf',
+      kind: 'pdf',
+      text: 'kept',
+      pages: 1,
+      addedAt: DateTime(2026, 12, 1),
+    ));
+    await db.customStatement('DROP TABLE habits');
+    await db.customStatement('DROP TABLE habit_checks');
+    await db.customStatement('DROP TABLE goals');
+    await db.customStatement('PRAGMA user_version = 6');
+    await db.close();
+
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    expect((await DriftDocStore(db).all()).single.text, 'kept');
+    final store = g.DriftGoalStore(db);
+    final t = DateTime(2026, 12, 11);
+    await store.putHabit(g.Habit(
+      id: 'h',
+      name: 'Read',
+      createdAt: t,
+      days: g.weekdaysOnly,
+      remindAt: 7 * 60,
+      notifyId: 42,
+    ));
+    await store.setCheck('h', '2026-12-11', true);
+    await store.putGoal(g.Goal(id: 'g', title: 'Score 95%', createdAt: t,
+        progress: 40));
+    var all = await store.load();
+    expect(all.habits.single.remindAt, 7 * 60);
+    expect(all.habits.single.days, g.weekdaysOnly);
+    expect(all.checks['h'], {'2026-12-11'});
+    expect(all.goals.single.progress, 40);
+
+    await store.setCheck('h', '2026-12-11', false);
+    await store.removeGoal('g');
+    await store.removeHabit('h');
+    all = await store.load();
+    expect(all.habits, isEmpty);
+    expect(all.goals, isEmpty);
+    expect(all.checks['h'] ?? const <String>{}, isEmpty);
   });
 }

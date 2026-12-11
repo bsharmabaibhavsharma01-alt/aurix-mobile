@@ -52,13 +52,14 @@ void main() {
     await pumpScreen(tester, const HomeScreen());
     await tester.pump(const Duration(milliseconds: 200));
 
-    final tile = find.text('AI task agent');
+    final tile = find.text('Smart home');
     await tester.scrollUntilVisible(tile, 150);
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(tile);
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('AI task agent arrives in Month 5.'), findsOneWidget);
+    expect(find.text('Smart home arrives in Month 8, after V1.'),
+        findsOneWidget);
   });
 
   testWidgets('Pull down on Home refreshes it', (tester) async {

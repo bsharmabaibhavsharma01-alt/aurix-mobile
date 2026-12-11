@@ -18,13 +18,13 @@ class UpcomingFeature {
 /// Order follows the roadmap.
 const List<UpcomingFeature> upcomingFeatures = [
   UpcomingFeature(
-    title: 'AI task agent',
-    arrives: 'Month 5',
-    icon: Icons.auto_awesome,
+    title: 'Contacts and phone calendar',
+    arrives: 'Month 7',
+    icon: Icons.contacts_outlined,
   ),
   UpcomingFeature(
-    title: 'Goals and productivity',
-    arrives: 'Month 6',
-    icon: Icons.flag_outlined,
+    title: 'Smart home',
+    arrives: 'Month 8, after V1',
+    icon: Icons.home_outlined,
   ),
 ];

@@ -45,4 +45,21 @@ void main() {
     expect(gradle, contains('isCoreLibraryDesugaringEnabled = true'));
     expect(gradle, contains('desugar_jdk_libs'));
   });
+
+  test('App lock can use fingerprint, face or the phone PIN', () {
+    expect(manifest, contains('android.permission.USE_BIOMETRIC'));
+    final activity = File(
+      'android/app/src/main/kotlin/com/baibhav/aurix/MainActivity.kt',
+    ).readAsStringSync();
+    expect(activity, contains('FlutterFragmentActivity'));
+    expect(activity, contains('FLAG_SECURE'));
+    for (final dir in ['values', 'values-night', 'values-v31',
+        'values-night-v31']) {
+      final styles = File('android/app/src/main/res/$dir/styles.xml')
+          .readAsStringSync();
+      expect(styles, contains('Theme.AppCompat'), reason: dir);
+    }
+    final plist = File('ios/Runner/Info.plist').readAsStringSync();
+    expect(plist, contains('NSFaceIDUsageDescription'));
+  });
 }

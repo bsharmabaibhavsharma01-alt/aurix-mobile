@@ -21,6 +21,8 @@ import '../features/voice/voice_mode_screen.dart';
 import '../features/memory/memory_screen.dart';
 import '../features/docs/docs_screen.dart';
 import '../features/research/research_screen.dart';
+import '../features/agent/agent_screen.dart';
+import '../features/goals/goals_screen.dart';
 
 /// Screen addresses used with context.go / context.push.
 abstract final class AurixRoutes {
@@ -40,6 +42,8 @@ abstract final class AurixRoutes {
   static const String memory = '/memory';
   static const String docs = '/docs';
   static const String research = '/research';
+  static const String agent = '/agent';
+  static const String goals = '/goals';
 }
 
 /// How long the animated splash stays. Tests override it with a short time.
@@ -173,6 +177,16 @@ GoRouter buildRouter({
         path: AurixRoutes.audit,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const AuditScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.goals,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const GoalsScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.agent,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const AgentScreen(),
       ),
       GoRoute(
         path: AurixRoutes.research,

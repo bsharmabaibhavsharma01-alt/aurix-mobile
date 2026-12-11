@@ -21,6 +21,7 @@ import '../chat/chat_repository.dart';
 import 'api_key_card.dart';
 import 'language_picker.dart';
 import 'personality_section.dart';
+import 'security_section.dart';
 import 'voice_section.dart';
 
 /// Settings: your name, language, AI keys, privacy and app details.
@@ -222,6 +223,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ],
                   ),
                 ),
+                const SizedBox(height: AurixSpacing.xxl),
+                const SecuritySection(),
                 const SizedBox(height: AurixSpacing.xxl),
                 const AurixSectionHeader(
                   title: 'Memory',

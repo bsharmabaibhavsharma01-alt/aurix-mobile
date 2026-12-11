@@ -8,6 +8,10 @@ import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
 import 'package:aurix/core/docs/doc_text.dart';
+import 'package:aurix/core/goals/goals.dart';
+import 'package:aurix/core/security/app_lock.dart';
+import 'package:aurix/core/phone/app_shortcuts.dart';
+import 'package:aurix/core/phone/phone_actions.dart';
 import 'package:aurix/core/docs/documents.dart';
 import 'package:aurix/core/study/flashcards.dart';
 import 'package:aurix/core/voice/voice.dart';
@@ -20,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_files.dart';
+import 'fake_lock.dart';
 import 'fake_reminders.dart';
 import 'fake_voice.dart';
 
@@ -39,6 +44,10 @@ Future<List<Override>> testOverrides({
   FlashcardStore? flashcards,
   DocStore? docs,
   FilePickerService? files,
+  TextSharer? sharer,
+  AppShortcuts? shortcuts,
+  GoalStore? goals,
+  DeviceAuth? lock,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -58,6 +67,11 @@ Future<List<Override>> testOverrides({
     docStoreProvider.overrideWithValue(docs ?? InMemoryDocStore()),
     filePickerProvider.overrideWithValue(files ?? FakeFilePicker()),
     pdfTextReaderProvider.overrideWithValue(FakePdfReader()),
+    appShortcutsProvider.overrideWithValue(shortcuts ?? NoShortcuts()),
+    goalStoreProvider.overrideWithValue(goals ?? InMemoryGoalStore()),
+    deviceAuthProvider.overrideWithValue(lock ?? FakeDeviceAuth()),
+    secureScreenProvider.overrideWithValue(FakeSecureScreen()),
+    textSharerProvider.overrideWithValue(sharer ?? RecordingSharer()),
     reminderSchedulerProvider.overrideWithValue(
       reminders ?? FakeReminderScheduler(),
     ),
@@ -81,6 +95,10 @@ Future<void> pumpScreen(
   FlashcardStore? flashcards,
   DocStore? docs,
   FilePickerService? files,
+  TextSharer? sharer,
+  AppShortcuts? shortcuts,
+  GoalStore? goals,
+  DeviceAuth? lock,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -98,6 +116,10 @@ Future<void> pumpScreen(
       flashcards: flashcards,
       docs: docs,
       files: files,
+      sharer: sharer,
+      shortcuts: shortcuts,
+      goals: goals,
+      lock: lock,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -130,6 +152,10 @@ Future<void> pumpAurixApp(
   FlashcardStore? flashcards,
   DocStore? docs,
   FilePickerService? files,
+  TextSharer? sharer,
+  AppShortcuts? shortcuts,
+  GoalStore? goals,
+  DeviceAuth? lock,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -146,6 +172,10 @@ Future<void> pumpAurixApp(
       flashcards: flashcards,
       docs: docs,
       files: files,
+      sharer: sharer,
+      shortcuts: shortcuts,
+      goals: goals,
+      lock: lock,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -204,4 +234,20 @@ Future<void> scrollTo(
     scrollable: scrollable ?? find.byType(Scrollable).first,
   );
   await tester.pump();
+}
+
+/// Records the shortcut handler instead of using the launcher.
+class NoShortcuts implements AppShortcuts {
+  void Function(String route)? open;
+
+  @override
+  Future<void> start(void Function(String route) onOpen) async => open = onOpen;
+}
+
+/// Records what would be shared.
+class RecordingSharer implements TextSharer {
+  final List<String> shared = [];
+
+  @override
+  Future<void> share(String text, {String? subject}) async => shared.add(text);
 }

@@ -2,6 +2,47 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 151–160 — 2026-12-11 (Month 6 starts: goals, habits, app lock)
+
+Built (goals and habits, Days 151–155):
+- More → Goals and productivity. Habits: pick the days (every day, Mon to Fri, or your own), tick today, see the streak (days that are not habit days do not break it). An optional daily reminder rings on the habit days.
+- Goals: a title, why it matters, a target date, and progress from 0 to 100%.
+- Saved in the encrypted database (version 7; older databases upgrade and keep everything).
+
+Built (security, Days 156–160):
+- Settings → Lock and data → App lock: AURIX asks for your fingerprint, face or phone PIN when it opens, and again when you come back (right away, after 1 minute or after 5 minutes). Turning it on or off also asks, so nobody can lock you out or switch it off. A phone with no screen lock is told to set one first. The phone's PIN always works, so a wet finger never locks you out.
+- Hide in recent apps (Android): blocks screenshots and the preview in the app switcher.
+- Copy out my data: a readable text file (memories, planner, study cards, habits, goals, chats, file names) sent with any app you pick. AI keys are never in it.
+- Delete everything: shows how many chats, memories, tasks, cards, files, habits and goals will go, asks, then deletes them and their reminders. AI keys and settings stay.
+- Android: MainActivity is now a FlutterFragmentActivity with an AppCompat theme (needed for the fingerprint prompt), USE_BIOMETRIC permission. iPhone: Face ID usage text.
+- Smart home shows in More as coming after V1.
+
+Status: waiting for CI.
+
+Phone check: turn on App lock, close AURIX, open it again and unlock with fingerprint and then with the PIN.
+
+## Days 121–150 — 2026-12-11 (Month 5: AI task agent and phone integrations)
+
+Built (agent, Days 121–135):
+- AI task agent (More → AI task agent): write a goal like "Plan my ICSE preboard revision for the next 2 weeks". AURIX makes a short plan of steps (tasks, reminders, alarms, facts to remember, flashcard decks, web searches, notes), shows them with times, and you untick any you do not want. Only then does it carry them out, one by one, showing the result of each.
+- The agent works only inside AURIX: it can never send, call, pay, share or delete. Unknown actions and reminders in the past are dropped from a plan before you see it. Emergency stop keeps it from acting. Every step still goes through Safety and the audit log.
+
+Built (phone, Days 136–150):
+- In Chat (or by voice): "call 98765 43210", "9876543210 pe call karo", "sms 9876543210 kal milte hain", "whatsapp karo: reaching in 10 min", "email teacher@school.in about leave: …", "navigate to India Gate", "Connaught Place ka rasta batao". AURIX shows a card; Open → the safety question shows exactly what will be filled in → the phone, Messages, WhatsApp, email or Maps app opens with it filled in. You press Call or Send yourself; AURIX never sends on its own.
+- Share any AURIX answer with the share button under it (follows "Share your data" in Safety).
+- Long-press the AURIX icon for shortcuts: Talk to AURIX, Ask AURIX, Planner, Study and focus.
+- Reminder and alarm notifications now have Done and Snooze 10 min buttons. Done ticks the item in Planner; Snooze moves it 10 minutes later (a repeating one rings once more without changing its time).
+- In voice mode, a spoken "call …" shows an Open button.
+- Android: package queries for the phone, Messages and email apps (Android 11+).
+
+Planned (needs the phone itself): calling or messaging a contact by name (contacts permission), reading the phone's calendar, a home-screen widget.
+
+Status: waiting for CI.
+
+Phone check: try "sms 98xxxxxxxx test" with your own number and check Messages opens with the text and does not send. Set a reminder for 2 minutes and tap Snooze on the notification.
+
+Month 5 summary (Days 121–150): AI task agent, phone actions that open other apps filled in, sharing, icon shortcuts, reminder buttons.
+
 ## Days 111–120 — 2026-12-11 (Month 4 finish)
 
 Built:
@@ -10,7 +51,7 @@ Built:
 - Fixed: the Home header could be a few pixels too wide with very large text once the day number reached three digits; the name and badge now shrink slightly instead.
 - Home "Today" card is now real: today's tasks, reminders and alarms (late ones marked), focus minutes, and buttons for Planner and News. (It still said "Planner arrives in Month 3".)
 
-Status: waiting for CI.
+Status: Built. CI build 25 published AURIX-0.1.25.apk (230 tests, coverage 91.4%, all screenshots pass again). Not yet verified on a phone.
 
 Month 4 summary (Days 91–120): files and documents (PDF, Word, Excel, PowerPoint, text) with summaries, questions, flashcards and quizzes; web research with sources; news with a digest.
 

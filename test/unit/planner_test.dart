@@ -235,4 +235,39 @@ void main() {
     c.read(chatProvider.notifier).send('What is soil erosion?');
     expect(gateway.requests.last.turns.last.text, 'What is soil erosion?');
   });
+
+  test('Done and Snooze buttons on a reminder', () async {
+    final (c, rings, _) = await makeContainer();
+    final planner = c.read(plannerProvider.notifier);
+    final item = planner.draft('Drink water',
+        kind: PlanKind.reminder,
+        due: DateTime(2026, 12, 11, 11),
+        hasTime: true);
+    await planner.add(item);
+    expect(rings.scheduled.values.single, isNotNull);
+
+    rings.tap(item.id, 'snooze');
+    await pumpEventQueue();
+    expect(c.read(plannerProvider).single.due, DateTime(2026, 12, 11, 10, 10));
+    expect(rings.scheduled.values.single.at, DateTime(2026, 12, 11, 10, 10));
+
+    rings.tap(item.id, 'done');
+    await pumpEventQueue();
+    expect(c.read(plannerProvider).single.done, isTrue);
+    expect(rings.scheduled, isEmpty);
+
+    final gym = planner.draft('Gym',
+        kind: PlanKind.reminder,
+        due: DateTime(2026, 12, 11, 18),
+        hasTime: true,
+        repeat: RepeatRule.daily);
+    await planner.add(gym);
+    rings.tap(gym.id, 'snooze');
+    await pumpEventQueue();
+    expect(rings.scheduled, hasLength(2));
+    expect(c.read(plannerProvider).firstWhere((i) => i.id == gym.id).due,
+        DateTime(2026, 12, 11, 18));
+    rings.tap('unknown', 'done');
+    await pumpEventQueue();
+  });
 }

@@ -142,6 +142,46 @@ class Documents extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Habits to do on some weekdays (Month 6).
+class Habits extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+
+  /// Weekdays as bits: Monday = 1, Tuesday = 2, … Sunday = 64.
+  IntColumn get days => integer().withDefault(const Constant(127))();
+
+  /// Reminder time as minutes after midnight, or null for none.
+  IntColumn get remindAt => integer().nullable()();
+  IntColumn get notifyId => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// One tick of a habit on one day ("2026-12-11").
+class HabitChecks extends Table {
+  TextColumn get habitId =>
+      text().references(Habits, #id, onDelete: KeyAction.cascade)();
+  TextColumn get day => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {habitId, day};
+}
+
+/// Bigger goals with a target date and progress.
+class Goals extends Table {
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  TextColumn get why => text().withDefault(const Constant(''))();
+  DateTimeColumn get target => dateTime().nullable()();
+  IntColumn get progress => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     Conversations,
@@ -152,13 +192,16 @@ class Documents extends Table {
     StudyDecks,
     StudyCards,
     Documents,
+    Habits,
+    HabitChecks,
+    Goals,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -171,6 +214,11 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(studyCards);
           }
           if (from < 6) await m.createTable(documents);
+          if (from < 7) {
+            await m.createTable(habits);
+            await m.createTable(habitChecks);
+            await m.createTable(goals);
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

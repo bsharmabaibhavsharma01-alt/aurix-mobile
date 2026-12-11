@@ -20,6 +20,7 @@ class MessageBubble extends StatelessWidget {
     this.onOpenSettings,
     this.onSpeak,
     this.speaking = false,
+    this.onShare,
     this.cursorVisible = true,
   });
 
@@ -35,6 +36,9 @@ class MessageBubble extends StatelessWidget {
   /// Read this answer aloud (or stop, when [speaking]).
   final VoidCallback? onSpeak;
   final bool speaking;
+
+  /// Share this answer with another app.
+  final VoidCallback? onShare;
 
   /// Blinking cursor state while streaming.
   final bool cursorVisible;
@@ -168,6 +172,24 @@ class MessageBubble extends StatelessWidget {
                     ),
                   ),
                 ],
+                if (!user &&
+                    onShare != null &&
+                    !message.isStreaming &&
+                    message.text.isNotEmpty)
+                  InkWell(
+                    key: Key('share-${message.id}'),
+                    customBorder: const CircleBorder(),
+                    onTap: onShare,
+                    child: const Padding(
+                      padding: EdgeInsets.all(4),
+                      child: Icon(
+                        Icons.share_outlined,
+                        size: 16,
+                        color: AurixColors.textSecondary,
+                        semanticLabel: 'Share',
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

@@ -75,11 +75,18 @@ const List<_MoreItem> _items = [
     route: AurixRoutes.research,
   ),
   _MoreItem(
+    id: 'agent',
+    title: 'AI task agent',
+    subtitle: 'Turn a goal into tasks, reminders and study steps',
+    icon: Icons.auto_awesome,
+    route: AurixRoutes.agent,
+  ),
+  _MoreItem(
     id: 'goals',
     title: 'Goals and productivity',
     subtitle: 'Track goals, habits and focus time',
     icon: Icons.flag_outlined,
-    arrives: 'Month 6',
+    route: AurixRoutes.goals,
   ),
   _MoreItem(
     id: 'design',
@@ -87,6 +94,13 @@ const List<_MoreItem> _items = [
     subtitle: 'Colours, text, buttons and cards',
     icon: Icons.palette_outlined,
     route: AurixRoutes.design,
+  ),
+  _MoreItem(
+    id: 'home',
+    title: 'Smart home',
+    subtitle: 'Lights, fans and plugs by voice',
+    icon: Icons.home_outlined,
+    arrives: 'after V1',
   ),
 ];
 

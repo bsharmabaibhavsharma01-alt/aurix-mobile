@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,8 +21,23 @@ enum RepeatRule {
       .firstWhere((r) => r.name == name, orElse: () => RepeatRule.none);
 }
 
+/// The user tapped a reminder, or one of its buttons.
+@immutable
+class ReminderTap {
+  const ReminderTap({required this.itemId, this.action});
+
+  /// The planner item's id (the notification's payload).
+  final String itemId;
+
+  /// "done", "snooze", or null for a tap on the notification itself.
+  final String? action;
+}
+
 /// Shows reminders and alarms as phone notifications at a set time.
 abstract interface class ReminderScheduler {
+  /// Taps on AURIX notifications and their Done / Snooze buttons.
+  Stream<ReminderTap> get taps;
+
   /// Asks for notification (and exact alarm) permission. True when allowed.
   Future<bool> requestPermission();
 
@@ -33,6 +50,7 @@ abstract interface class ReminderScheduler {
     required DateTime at,
     bool alarm = false,
     RepeatRule repeat = RepeatRule.none,
+    String? payload,
   });
 
   Future<void> cancel(int id);
@@ -41,7 +59,21 @@ abstract interface class ReminderScheduler {
 /// The phone's notifications, through flutter_local_notifications.
 class DeviceReminderScheduler implements ReminderScheduler {
   final _plugin = FlutterLocalNotificationsPlugin();
+  final _taps = StreamController<ReminderTap>.broadcast();
   Future<void>? _ready;
+
+  @override
+  Stream<ReminderTap> get taps {
+    // Listening sets up notifications, so taps that opened the app arrive.
+    _init();
+    return _taps.stream;
+  }
+
+  void _onResponse(NotificationResponse r) {
+    final id = r.payload;
+    if (id == null || id.isEmpty) return;
+    _taps.add(ReminderTap(itemId: id, action: r.actionId));
+  }
 
   Future<void> _init() => _ready ??= () async {
         tzdata.initializeTimeZones();
@@ -52,15 +84,42 @@ class DeviceReminderScheduler implements ReminderScheduler {
           tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
         }
         await _plugin.initialize(
-          settings: const InitializationSettings(
-            android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          settings: InitializationSettings(
+            android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
             iOS: DarwinInitializationSettings(
               requestAlertPermission: false,
               requestBadgePermission: false,
               requestSoundPermission: false,
+              notificationCategories: [
+                DarwinNotificationCategory(
+                  'aurix_reminder',
+                  actions: [
+                    DarwinNotificationAction.plain(
+                      'done',
+                      'Done',
+                      options: {DarwinNotificationActionOption.foreground},
+                    ),
+                    DarwinNotificationAction.plain(
+                      'snooze',
+                      'Snooze 10 min',
+                      options: {DarwinNotificationActionOption.foreground},
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
+          onDidReceiveNotificationResponse: _onResponse,
         );
+        // A tap that started the app.
+        final launch = await _plugin.getNotificationAppLaunchDetails();
+        final response = launch?.notificationResponse;
+        if (launch?.didNotificationLaunchApp == true && response != null) {
+          Future<void>.delayed(
+            const Duration(milliseconds: 500),
+            () => _onResponse(response),
+          );
+        }
       }();
 
   @override
@@ -101,11 +160,20 @@ class DeviceReminderScheduler implements ReminderScheduler {
     required DateTime at,
     bool alarm = false,
     RepeatRule repeat = RepeatRule.none,
+    String? payload,
   }) async {
     await _init();
     if (repeat == RepeatRule.none && !at.isAfter(DateTime.now())) {
       return false;
     }
+    const buttons = <AndroidNotificationAction>[
+      AndroidNotificationAction('done', 'Done', showsUserInterface: true),
+      AndroidNotificationAction(
+        'snooze',
+        'Snooze 10 min',
+        showsUserInterface: true,
+      ),
+    ];
     final details = NotificationDetails(
       android: alarm
           ? const AndroidNotificationDetails(
@@ -117,6 +185,7 @@ class DeviceReminderScheduler implements ReminderScheduler {
               category: AndroidNotificationCategory.alarm,
               fullScreenIntent: true,
               audioAttributesUsage: AudioAttributesUsage.alarm,
+              actions: buttons,
             )
           : const AndroidNotificationDetails(
               'aurix_reminders',
@@ -125,9 +194,11 @@ class DeviceReminderScheduler implements ReminderScheduler {
               importance: Importance.high,
               priority: Priority.high,
               category: AndroidNotificationCategory.reminder,
+              actions: buttons,
             ),
       iOS: DarwinNotificationDetails(
         presentSound: true,
+        categoryIdentifier: payload == null ? null : 'aurix_reminder',
         interruptionLevel:
             alarm ? InterruptionLevel.timeSensitive : InterruptionLevel.active,
       ),
@@ -140,6 +211,7 @@ class DeviceReminderScheduler implements ReminderScheduler {
         body: body,
         scheduledDate: tz.TZDateTime.from(when, tz.local),
         notificationDetails: details,
+        payload: payload,
         androidScheduleMode: await _mode(),
         matchDateTimeComponents: switch (repeat) {
           RepeatRule.none => null,

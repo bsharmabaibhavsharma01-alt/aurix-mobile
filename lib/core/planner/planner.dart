@@ -203,7 +203,35 @@ class PlannerController extends Notifier<List<PlanItem>> {
   @override
   List<PlanItem> build() {
     _loading = _load();
+    final sub = ref.read(reminderSchedulerProvider).taps.listen(handleTap);
+    ref.onDispose(sub.cancel);
     return const [];
+  }
+
+  /// A tap on a reminder's Done or Snooze button.
+  Future<void> handleTap(ReminderTap tap) async {
+    await ready();
+    final item = state.where((i) => i.id == tap.itemId).firstOrNull;
+    if (item == null) return;
+    switch (tap.action) {
+      case 'done':
+        if (!item.done) await toggleDone(item.id);
+      case 'snooze':
+        final at = _now().add(const Duration(minutes: 10));
+        if (item.repeat == RepeatRule.none) {
+          await update(item.copyWith(due: at, hasTime: true));
+        } else {
+          // A repeating reminder keeps its time; one extra ring in 10 min.
+          await _rings.schedule(
+            id: (item.notifyId + 7) & 0x7fffffff,
+            title: item.title,
+            body: 'Snoozed reminder',
+            at: at,
+            alarm: item.kind == PlanKind.alarm,
+            payload: item.id,
+          );
+        }
+    }
   }
 
   Future<void> _load() async {
@@ -319,6 +347,7 @@ class PlannerController extends Notifier<List<PlanItem>> {
       at: due,
       alarm: item.kind == PlanKind.alarm,
       repeat: item.repeat,
+      payload: item.id,
     );
     return ok ? RingResult.scheduled : RingResult.notAllowed;
   }
