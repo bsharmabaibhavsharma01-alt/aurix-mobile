@@ -29,11 +29,9 @@ void main() {
 
   testWidgets('Home greets by time of day and shows progress',
       (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AurixTheme.dark(),
-        home: HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 5)),
-      ),
+    await pumpScreen(
+      tester,
+      HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 5)),
     );
     await tester.pump(const Duration(milliseconds: 200));
 
@@ -48,9 +46,7 @@ void main() {
   });
 
   testWidgets('Tapping a feature tile says when it arrives', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(theme: AurixTheme.dark(), home: const HomeScreen()),
-    );
+    await pumpScreen(tester, const HomeScreen());
     await tester.pump(const Duration(milliseconds: 200));
 
     final tile = find.text('AI chat');
@@ -63,9 +59,7 @@ void main() {
   });
 
   testWidgets('Pull down on Home refreshes it', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(theme: AurixTheme.dark(), home: const HomeScreen()),
-    );
+    await pumpScreen(tester, const HomeScreen());
     await tester.pump(const Duration(seconds: 1));
 
     await tester.fling(
@@ -82,14 +76,12 @@ void main() {
 
   testWidgets('Home skips the entrance animation when animations are off',
       (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AurixTheme.dark(),
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(disableAnimations: true),
-          child: child!,
-        ),
-        home: const HomeScreen(),
+    await pumpScreen(
+      tester,
+      const HomeScreen(),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: true),
+        child: child!,
       ),
     );
     await tester.pump();

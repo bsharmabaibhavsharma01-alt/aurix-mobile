@@ -8,5 +8,8 @@ void registerFontLicenses() {
     yield LicenseEntryWithLineBreaks(const ['Orbitron font'], orbitron);
     final inter = await rootBundle.loadString('assets/fonts/OFL-Inter.txt');
     yield LicenseEntryWithLineBreaks(const ['Inter font'], inter);
+    final hindi =
+        await rootBundle.loadString('assets/fonts/OFL-NotoSansDevanagari.txt');
+    yield LicenseEntryWithLineBreaks(const ['Noto Sans Devanagari font'], hindi);
   });
 }

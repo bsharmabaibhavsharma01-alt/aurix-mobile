@@ -5,8 +5,11 @@ import 'dart:convert';
 
 import 'package:aurix/app/theme/aurix_theme.dart';
 import 'package:aurix/features/design_system/design_system_screen.dart';
+import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/features/home/home_screen.dart';
+import 'package:aurix/features/settings/settings_screen.dart';
 import 'package:aurix/features/splash/splash_screen.dart';
+import 'package:aurix/features/welcome/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,12 +94,10 @@ void main() {
 
     testWidgets('Home screen on ${device.name}', (tester) async {
       _useDevice(tester, device);
-      await tester.pumpWidget(
-        MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: AurixTheme.dark(),
-          home: HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 30)),
-        ),
+      await pumpScreen(
+        tester,
+        HomeScreen(clock: () => DateTime(2026, 12, 11, 9, 30)),
+        prefs: {...onboardedPrefs, 'settings.name': 'Baibhav Sharma'},
       );
       await tester.pump(const Duration(milliseconds: 1000));
       await expectLater(
@@ -138,6 +139,55 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('screens/design_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Welcome screen on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpScreen(tester, WelcomeScreen(onDone: () {}), prefs: const {});
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/welcome_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Settings screen on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpScreen(
+        tester,
+        const SettingsScreen(),
+        prefs: {
+          ...onboardedPrefs,
+          'settings.name': 'Baibhav Sharma',
+          'settings.language': 'hi',
+        },
+        secrets: MemorySecretStore({
+          'ai.key.gemini': 'AIzaSyEXAMPLEONLY000000000AB12',
+        }),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/settings_${device.name}.png'),
+      );
+    });
+
+    testWidgets('Home in Hindi on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      await pumpScreen(
+        tester,
+        HomeScreen(clock: () => DateTime(2026, 12, 11, 19, 30)),
+        prefs: {
+          ...onboardedPrefs,
+          'settings.name': 'Baibhav',
+          'settings.language': 'hi',
+        },
+      );
+      await tester.pump(const Duration(milliseconds: 1000));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/home_hindi_${device.name}.png'),
       );
     });
   }

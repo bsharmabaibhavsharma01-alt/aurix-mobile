@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/build_info.dart';
 import '../../app/router.dart';
 import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/settings/app_settings.dart';
+import '../../core/settings/settings_controller.dart';
 import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_badge.dart';
 import '../../core/widgets/aurix_button.dart';
@@ -20,17 +23,17 @@ import 'upcoming_features.dart';
 
 /// Home dashboard: greeting with live date and time, quick actions,
 /// today's plan, build progress and what is coming next.
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key, this.clock = DateTime.now});
 
   /// Source of the current time (tests pass a fixed one).
   final DateTime Function() clock;
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen>
+class _HomeScreenState extends ConsumerState<HomeScreen>
     with TickerProviderStateMixin {
   late final AnimationController _pulse;
 
@@ -116,6 +119,7 @@ class _HomeScreenState extends State<HomeScreen>
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final textTheme = Theme.of(context).textTheme;
+    final settings = ref.watch(settingsProvider);
 
     return Scaffold(
       key: const Key('home-screen'),
@@ -153,7 +157,14 @@ class _HomeScreenState extends State<HomeScreen>
                   SliverPadding(
                     padding: row(AurixSpacing.xl),
                     sliver: SliverToBoxAdapter(
-                      child: enter(1, _GreetingCard(now: _now, pulse: _pulse)),
+                      child: enter(
+                        1,
+                        _GreetingCard(
+                          now: _now,
+                          pulse: _pulse,
+                          settings: settings,
+                        ),
+                      ),
                     ),
                   ),
                   SliverPadding(
@@ -278,16 +289,31 @@ class _Header extends StatelessWidget {
         const AurixWordmark(fontSize: 20),
         const Spacer(),
         const AurixBadge(label: 'Day ${BuildInfo.devDay}'),
+        const SizedBox(width: AurixSpacing.xs),
+        IconButton(
+          key: const Key('home-settings'),
+          tooltip: 'Settings',
+          icon: const Icon(
+            Icons.settings_outlined,
+            color: AurixColors.textSecondary,
+          ),
+          onPressed: () => context.push(AurixRoutes.settings),
+        ),
       ],
     );
   }
 }
 
 class _GreetingCard extends StatelessWidget {
-  const _GreetingCard({required this.now, required this.pulse});
+  const _GreetingCard({
+    required this.now,
+    required this.pulse,
+    required this.settings,
+  });
 
   final DateTime now;
   final Animation<double> pulse;
+  final AppSettings settings;
 
   @override
   Widget build(BuildContext context) {
@@ -302,13 +328,17 @@ class _GreetingCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  greetingFor(now),
+                  greetingFor(
+                    now,
+                    language: settings.language,
+                    name: settings.firstName,
+                  ),
                   key: const Key('home-greeting'),
                   style: textTheme.headlineSmall,
                 ),
                 const SizedBox(height: AurixSpacing.xs),
                 Text(
-                  formatLongDate(now),
+                  formatLongDate(now, language: settings.language),
                   key: const Key('home-date'),
                   style: textTheme.bodyLarge?.copyWith(
                     color: AurixColors.textSecondary,

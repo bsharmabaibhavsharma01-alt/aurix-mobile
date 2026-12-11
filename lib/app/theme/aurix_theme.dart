@@ -8,6 +8,11 @@ abstract final class AurixTheme {
   static const String bodyFont = 'Inter';
   static const String displayFont = 'Orbitron';
 
+  /// Bundled Hindi (Devanagari) font. Inter and Orbitron have no Hindi
+  /// letters, so Flutter falls back to this one for them.
+  static const String hindiFont = 'NotoSansDevanagari';
+  static const List<String> fallbackFonts = [hindiFont];
+
   /// Type scale. Display styles use Orbitron; everything else uses Inter.
   static const TextTheme textTheme = TextTheme(
     displayLarge: TextStyle(
@@ -100,6 +105,7 @@ abstract final class AurixTheme {
       scaffoldBackgroundColor: AurixColors.background,
       // No fontFamily here: it would replace Orbitron in the display styles.
       textTheme: textTheme,
+      fontFamilyFallback: fallbackFonts,
       splashFactory: InkRipple.splashFactory,
     );
 
@@ -107,12 +113,14 @@ abstract final class AurixTheme {
       textTheme: base.textTheme.apply(
         bodyColor: AurixColors.textPrimary,
         displayColor: AurixColors.textPrimary,
+        fontFamilyFallback: fallbackFonts,
       ),
       snackBarTheme: const SnackBarThemeData(
         backgroundColor: AurixColors.surfaceHigh,
         behavior: SnackBarBehavior.floating,
         contentTextStyle: TextStyle(
           fontFamily: bodyFont,
+          fontFamilyFallback: fallbackFonts,
           fontSize: 14,
           color: AurixColors.textPrimary,
         ),

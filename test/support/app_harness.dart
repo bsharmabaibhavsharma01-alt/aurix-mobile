@@ -1,14 +1,74 @@
 import 'package:aurix/app/app.dart';
 import 'package:aurix/app/router.dart';
+import 'package:aurix/app/theme/aurix_theme.dart';
+import 'package:aurix/core/security/secret_store.dart';
+import 'package:aurix/core/settings/settings_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-/// Starts the full app with a short splash and waits until Home is showing.
-Future<void> pumpAurixApp(WidgetTester tester) async {
+/// Saved settings for a user who finished the welcome screen.
+const Map<String, Object> onboardedPrefs = {'settings.onboarded': true};
+
+/// Provider overrides every test needs: app storage (in memory) and an
+/// in-memory secret store instead of the phone's Keystore.
+Future<List<Override>> testOverrides({
+  Map<String, Object> prefs = onboardedPrefs,
+  SecretStore? secrets,
+  List<Override> extra = const [],
+}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final instance = await SharedPreferences.getInstance();
+  return [
+    sharedPreferencesProvider.overrideWithValue(instance),
+    secretStoreProvider.overrideWithValue(secrets ?? MemorySecretStore()),
+    ...extra,
+  ];
+}
+
+/// Shows one screen inside the AURIX theme with test providers.
+Future<void> pumpScreen(
+  WidgetTester tester,
+  Widget screen, {
+  Map<String, Object> prefs = onboardedPrefs,
+  SecretStore? secrets,
+  List<Override> extra = const [],
+  TransitionBuilder? builder,
+}) async {
+  final overrides = await tester.runAsync(
+    () => testOverrides(prefs: prefs, secrets: secrets, extra: extra),
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: overrides!,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AurixTheme.dark(),
+        builder: builder,
+        home: screen,
+      ),
+    ),
+  );
+}
+
+/// Starts the full app with a short splash and waits until Home is showing
+/// (or the welcome screen, for a first run).
+Future<void> pumpAurixApp(
+  WidgetTester tester, {
+  Map<String, Object> prefs = onboardedPrefs,
+  SecretStore? secrets,
+  List<Override> extra = const [],
+}) async {
+  final overrides = await tester.runAsync(
+    () => testOverrides(prefs: prefs, secrets: secrets, extra: extra),
+  );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        ...overrides!,
         splashDurationProvider.overrideWithValue(
           const Duration(milliseconds: 100),
         ),
@@ -43,4 +103,19 @@ Future<void> pressBack(WidgetTester tester) async {
     (_) {},
   );
   await settle(tester);
+}
+
+/// Scrolls the first scrollable on screen (or [scrollable]) until [finder]
+/// is built and visible.
+Future<void> scrollTo(
+  WidgetTester tester,
+  Finder finder, {
+  Finder? scrollable,
+}) async {
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: scrollable ?? find.byType(Scrollable).first,
+  );
+  await tester.pump();
 }

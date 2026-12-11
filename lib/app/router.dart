@@ -6,11 +6,14 @@ import '../features/chat/chat_screen.dart';
 import '../features/design_system/design_system_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/more/more_screen.dart';
+import '../core/settings/settings_controller.dart';
 import '../features/planner/planner_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/shell/animated_branch_container.dart';
 import '../features/shell/app_shell.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/study/study_screen.dart';
+import '../features/welcome/welcome_screen.dart';
 
 /// Screen addresses used with context.go / context.push.
 abstract final class AurixRoutes {
@@ -21,6 +24,8 @@ abstract final class AurixRoutes {
   static const String study = '/study';
   static const String more = '/more';
   static const String design = '/design';
+  static const String settings = '/settings';
+  static const String welcome = '/welcome';
 }
 
 /// How long the animated splash stays. Tests override it with a short time.
@@ -30,7 +35,10 @@ final splashDurationProvider = Provider<Duration>(
 
 /// The app's router, created once per ProviderScope.
 final routerProvider = Provider<GoRouter>((ref) {
-  final router = buildRouter(splashDuration: ref.watch(splashDurationProvider));
+  final router = buildRouter(
+    splashDuration: ref.watch(splashDurationProvider),
+    isOnboarded: () => ref.read(settingsProvider).onboarded,
+  );
   ref.onDispose(router.dispose);
   return router;
 });
@@ -38,7 +46,10 @@ final routerProvider = Provider<GoRouter>((ref) {
 /// Splash, then five tabs (Home, Chat, Planner, Study, More). Each tab keeps
 /// its own history. Full-screen pages such as the design system open above
 /// the tab bar.
-GoRouter buildRouter({required Duration splashDuration}) {
+GoRouter buildRouter({
+  required Duration splashDuration,
+  bool Function()? isOnboarded,
+}) {
   final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
   late final GoRouter router;
 
@@ -52,8 +63,22 @@ GoRouter buildRouter({required Duration splashDuration}) {
           key: state.pageKey,
           child: SplashScreen(
             duration: splashDuration,
-            onFinished: () => router.go(AurixRoutes.home),
+            onFinished: () => router.go(
+              (isOnboarded?.call() ?? true)
+                  ? AurixRoutes.home
+                  : AurixRoutes.welcome,
+            ),
           ),
+        ),
+      ),
+      GoRoute(
+        path: AurixRoutes.welcome,
+        pageBuilder: (context, state) => CustomTransitionPage<void>(
+          key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 500),
+          child: WelcomeScreen(onDone: () => router.go(AurixRoutes.home)),
+          transitionsBuilder: (context, animation, secondary, child) =>
+              FadeTransition(opacity: animation, child: child),
         ),
       ),
       StatefulShellRoute(
@@ -119,6 +144,11 @@ GoRouter buildRouter({required Duration splashDuration}) {
         path: AurixRoutes.design,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const DesignSystemScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.settings,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
   );

@@ -2,6 +2,26 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 6–7 — 2026-12-11
+
+Built:
+- Settings screen (gear on Home, or More → Settings): your name, language, AI keys, privacy notes, version and open-source licences, and Reset settings.
+- First-run welcome after the splash: asks your name and language; can be skipped. Shown once.
+- Home greets you by first name, in the chosen language: English ("Good evening, Baibhav"), Hindi ("शुभ संध्या, Baibhav", with a Hindi date) or Hinglish ("Shubh sandhya, Baibhav").
+- Gemini and Groq API key boxes. Keys are saved with flutter_secure_storage (Android Keystore, iPhone Keychain), shown masked ("AIza••••••AB12"), and can be changed or removed. A gentle warning appears if a key has a space or the wrong start.
+- Hindi font bundled (Noto Sans Devanagari, SIL OFL) as the fallback for Hindi letters, so Hindi looks the same on every phone and in screenshots.
+- New packages: shared_preferences (settings), flutter_secure_storage (keys), http (for the AI on Days 11–15).
+- Flutter is now also installed in Claude's workspace, so every test runs before each push.
+
+Tests: settings, greeting, Hindi date, key masking and warnings, secret store, welcome flow, Settings → Home name and language, key save/remove. Screenshots: welcome, settings, Home in Hindi.
+
+Status: waiting for CI.
+
+Phone check for Days 6–7:
+1. Install the new APK over the old one. The welcome screen appears once: type your name, pick a language, tap "Let's go".
+2. Home says "Good …, <your first name>". Pick हिन्दी in Settings: the greeting and date turn Hindi.
+3. Settings → paste a Gemini key → Save key: it shows as AIza••••••last4. Close and reopen the app: still saved.
+
 ## Day 5 — 2026-12-11
 
 Built:

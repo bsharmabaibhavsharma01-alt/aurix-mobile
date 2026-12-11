@@ -33,6 +33,13 @@ class _MoreItem {
 
 const List<_MoreItem> _items = [
   _MoreItem(
+    id: 'settings',
+    title: 'Settings',
+    subtitle: 'Language, AI keys, privacy and permissions',
+    icon: Icons.settings_outlined,
+    route: AurixRoutes.settings,
+  ),
+  _MoreItem(
     id: 'files',
     title: 'Files and documents',
     subtitle: 'PDF, Word, Excel and PowerPoint help',
@@ -52,13 +59,6 @@ const List<_MoreItem> _items = [
     subtitle: 'Track goals, habits and focus time',
     icon: Icons.flag_outlined,
     arrives: 'Month 6',
-  ),
-  _MoreItem(
-    id: 'settings',
-    title: 'Settings',
-    subtitle: 'Language, AI keys, privacy and permissions',
-    icon: Icons.settings_outlined,
-    arrives: 'Days 6–7',
   ),
   _MoreItem(
     id: 'design',
