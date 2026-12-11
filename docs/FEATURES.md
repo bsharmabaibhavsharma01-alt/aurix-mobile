@@ -30,10 +30,11 @@
 | Files and documents: PDF, Word, text; summary, key points, questions, flashcards, quiz | Days 91–100 | Built (CI passed, awaiting phone check) |
 | Research: web answers with sources (Gemini + Google Search); news by topic with a digest | Days 101–110 | Built (CI passed, awaiting phone check) |
 | Excel and PowerPoint files, today's plan on Home, files in chat | Days 111–120 | Built (CI passed, awaiting phone check) |
-| AI task agent: goal → steps you approve → tasks, reminders, memory, flashcards, web search | Days 121–135 | Built (CI pending) |
-| Phone: call, SMS, WhatsApp, email, maps (filled in, you press Send); share answers; icon shortcuts; Done/Snooze on reminders | Days 136–150 | Built (CI pending) |
+| AI task agent: goal → steps you approve → tasks, reminders, memory, flashcards, web search | Days 121–135 | Built (CI passed, awaiting phone check) |
+| Phone: call, SMS, WhatsApp, email, maps (filled in, you press Send); share answers; icon shortcuts; Done/Snooze on reminders | Days 136–150 | Built (CI passed, awaiting phone check) |
 | Contacts by name, phone calendar sync, home-screen widget | Month 5 | Planned (needs phone permissions and testing on a phone) |
-| Goals and habits: habits with days, streaks and a daily reminder; goals with progress | Days 151–155 | Built (CI pending) |
-| App lock (fingerprint, face or phone PIN), hide in recent apps, copy out my data, delete everything | Days 156–160 | Built (CI pending) |
-| Routines (automation), personalised Home | Days 161–180 | Planned |
+| Goals and habits: habits with days, streaks and a daily reminder; goals with progress | Days 151–155 | Built (CI passed, awaiting phone check) |
+| App lock (fingerprint, face or phone PIN), hide in recent apps, copy out my data, delete everything | Days 156–160 | Built (CI passed, awaiting phone check) |
+| Routines: steps that run together (Morning, Study session, Wind down or your own), by tap, by chat or from a daily notification | Days 161–170 | Built (CI pending) |
+| Home you can arrange (show, hide, move cards); habits and routines card | Days 171–180 | Built (CI pending) |
 | Testing, optimisation, V1 release | Month 7 | Planned |

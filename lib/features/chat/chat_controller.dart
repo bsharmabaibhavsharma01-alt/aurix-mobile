@@ -12,6 +12,7 @@ import '../../core/memory/memory_commands.dart';
 import '../../core/planner/planner.dart';
 import '../../core/planner/when_parser.dart';
 import '../../core/research/research.dart';
+import '../../core/routines/routines.dart';
 import '../../core/phone/phone_actions.dart';
 import '../../core/docs/doc_ai.dart';
 import '../../core/docs/documents.dart';
@@ -140,6 +141,11 @@ class ChatController extends Notifier<ChatState> {
         errorKind: AiErrorKind.blocked,
       );
       state = _with([...state.messages, blocked]);
+      return;
+    }
+    final routine = parseRoutineCommand(limited, ref.read(routinesProvider));
+    if (routine != null) {
+      _runRoutine(routine);
       return;
     }
     final plan = parsePlanRequest(limited, _now());
@@ -437,6 +443,31 @@ class ChatController extends Notifier<ChatState> {
         ),
       );
     }
+    _saveAnswer(answer.id);
+  }
+
+  /// Runs a routine by name and writes each step's result into one answer.
+  Future<void> _runRoutine(Routine routine) async {
+    final answer = ChatMessage(
+      id: _newId(),
+      author: ChatAuthor.aurix,
+      text: '**${routine.name}**',
+      createdAt: _now(),
+      state: MessageState.streaming,
+      engine: AiEngine.offline,
+    );
+    state = _with([...state.messages, answer]);
+    final lines = <String>['**${routine.name}**'];
+    await for (final r in ref.read(routineRunnerProvider).run(routine)) {
+      if (!ref.mounted) return;
+      // "Open a screen" steps become a suggestion in chat.
+      lines.add(r.route != null
+          ? '${_say('Next', 'Ab', 'अब')}: ${r.lines.first}'
+          : r.lines.join('\n'));
+      _update(answer.id, (m) => m.copyWith(text: lines.join('\n\n')));
+    }
+    if (!ref.mounted) return;
+    _update(answer.id, (m) => m.copyWith(state: MessageState.done));
     _saveAnswer(answer.id);
   }
 

@@ -89,6 +89,13 @@ const List<_MoreItem> _items = [
     route: AurixRoutes.goals,
   ),
   _MoreItem(
+    id: 'routines',
+    title: 'Routines',
+    subtitle: 'Morning, study and night steps in one tap',
+    icon: Icons.playlist_play,
+    route: AurixRoutes.routines,
+  ),
+  _MoreItem(
     id: 'design',
     title: 'Design system',
     subtitle: 'Colours, text, buttons and cards',

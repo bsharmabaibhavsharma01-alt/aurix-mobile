@@ -23,6 +23,7 @@ import '../features/docs/docs_screen.dart';
 import '../features/research/research_screen.dart';
 import '../features/agent/agent_screen.dart';
 import '../features/goals/goals_screen.dart';
+import '../features/routines/routines_screen.dart';
 
 /// Screen addresses used with context.go / context.push.
 abstract final class AurixRoutes {
@@ -44,6 +45,7 @@ abstract final class AurixRoutes {
   static const String research = '/research';
   static const String agent = '/agent';
   static const String goals = '/goals';
+  static const String routines = '/routines';
 }
 
 /// How long the animated splash stays. Tests override it with a short time.
@@ -198,6 +200,17 @@ GoRouter buildRouter({
         path: AurixRoutes.docs,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const DocsScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.routines,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const RoutinesScreen(),
+      ),
+      GoRoute(
+        path: '${AurixRoutes.routines}/run/:id',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) =>
+            RoutineRunScreen(routineId: state.pathParameters['id'] ?? ''),
       ),
       GoRoute(
         path: AurixRoutes.memory,

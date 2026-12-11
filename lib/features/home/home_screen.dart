@@ -16,6 +16,9 @@ import '../planner/plan_format.dart';
 import '../chat/chat_controller.dart';
 import '../chat/chat_repository.dart';
 import '../../core/settings/app_settings.dart';
+import '../../core/settings/home_layout.dart';
+import '../../core/goals/goals.dart';
+import '../../core/routines/routines.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_badge.dart';
@@ -25,6 +28,7 @@ import '../../core/widgets/aurix_icon_badge.dart';
 import '../../core/widgets/aurix_logo.dart';
 import '../../core/widgets/aurix_wordmark.dart';
 import '../../core/widgets/glow_card.dart';
+import 'arrange_home.dart';
 import 'greeting.dart';
 import 'upcoming_features.dart';
 
@@ -127,6 +131,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final textTheme = Theme.of(context).textTheme;
     final settings = ref.watch(settingsProvider);
+    final layout = ref.watch(homeLayoutProvider);
 
     return Scaffold(
       key: const Key('home-screen'),
@@ -174,77 +179,89 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         ),
                       ),
                     ),
-                    SliverPadding(
-                      padding: row(AurixSpacing.lg),
-                      sliver: SliverToBoxAdapter(
-                        child: enter(2, const _QuickActions()),
-                      ),
-                    ),
                     if (ref.watch(safetyProvider).emergencyStop)
                       SliverPadding(
                         padding: row(AurixSpacing.lg),
                         sliver: const SliverToBoxAdapter(child: _StopBanner()),
                       ),
-                    SliverPadding(
-                      padding: row(AurixSpacing.lg),
-                      sliver: SliverToBoxAdapter(
-                        child: enter(3, const _AiCard()),
-                      ),
-                    ),
-                    SliverPadding(
-                      padding: row(AurixSpacing.lg),
-                      sliver: SliverToBoxAdapter(
-                        child: enter(3, const _RecentChatCard()),
-                      ),
-                    ),
-                    SliverPadding(
-                      padding: row(AurixSpacing.lg),
-                      sliver: SliverToBoxAdapter(
-                        child: enter(3, const _TodayCard()),
-                      ),
-                    ),
-                    SliverPadding(
-                      padding: row(AurixSpacing.lg),
-                      sliver: SliverToBoxAdapter(
-                        child: enter(4, const _ProgressCard()),
-                      ),
-                    ),
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(side, 28, side, 12),
-                      sliver: SliverToBoxAdapter(
-                        child: enter(
-                          5,
-                          Text('Coming to AURIX', style: textTheme.titleLarge),
-                        ),
-                      ),
-                    ),
+                    // The cards, in the order and with the ones chosen in
+                    // "Arrange Home".
+                    for (final card in layout.shown)
+                      ...switch (card) {
+                        HomeCard.coming => [
+                            SliverPadding(
+                              padding: EdgeInsets.fromLTRB(side, 28, side, 12),
+                              sliver: SliverToBoxAdapter(
+                                child: enter(
+                                  5,
+                                  Text('Coming to AURIX',
+                                      style: textTheme.titleLarge),
+                                ),
+                              ),
+                            ),
+                            SliverPadding(
+                              padding: EdgeInsets.fromLTRB(side, 0, side, 0),
+                              sliver: SliverGrid(
+                                gridDelegate:
+                                    const SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 220,
+                                  mainAxisExtent: 150,
+                                  mainAxisSpacing: 12,
+                                  crossAxisSpacing: 12,
+                                ),
+                                delegate: SliverChildBuilderDelegate(
+                                  (context, index) {
+                                    final feature = upcomingFeatures[index];
+                                    return enter(
+                                      6,
+                                      _FeatureTile(
+                                        feature: feature,
+                                        onTap: () => _showComingSoon(feature),
+                                      ),
+                                    );
+                                  },
+                                  childCount: upcomingFeatures.length,
+                                ),
+                              ),
+                            ),
+                          ],
+                        _ => [
+                            SliverPadding(
+                              padding: row(AurixSpacing.lg),
+                              sliver: SliverToBoxAdapter(
+                                child: enter(
+                                  card == HomeCard.quick
+                                      ? 2
+                                      : (card == HomeCard.progress ? 4 : 3),
+                                  switch (card) {
+                                    HomeCard.quick => const _QuickActions(),
+                                    HomeCard.ai => const _AiCard(),
+                                    HomeCard.recent => const _RecentChatCard(),
+                                    HomeCard.today => const _TodayCard(),
+                                    HomeCard.habits => const _HabitsCard(),
+                                    _ => const _ProgressCard(),
+                                  },
+                                ),
+                              ),
+                            ),
+                          ],
+                      },
                     SliverPadding(
                       padding: EdgeInsets.fromLTRB(
                         side,
-                        0,
+                        AurixSpacing.lg,
                         side,
                         32 + bottomInset,
                       ),
-                      sliver: SliverGrid(
-                        gridDelegate:
-                            const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 220,
-                          mainAxisExtent: 150,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                        ),
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            final feature = upcomingFeatures[index];
-                            return enter(
-                              6,
-                              _FeatureTile(
-                                feature: feature,
-                                onTap: () => _showComingSoon(feature),
-                              ),
-                            );
-                          },
-                          childCount: upcomingFeatures.length,
+                      sliver: SliverToBoxAdapter(
+                        child: Center(
+                          child: AurixButton(
+                            key: const Key('home-arrange'),
+                            label: 'Arrange Home',
+                            icon: Icons.dashboard_customize_outlined,
+                            variant: AurixButtonVariant.ghost,
+                            onPressed: () => showArrangeHome(context),
+                          ),
                         ),
                       ),
                     ),
@@ -706,6 +723,97 @@ class _TodayCard extends ConsumerWidget {
                 onPressed: () =>
                     context.push('${AurixRoutes.research}?tab=news'),
               ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Habits left today and the routines, each one tap away.
+class _HabitsCard extends ConsumerWidget {
+  const _HabitsCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textTheme = Theme.of(context).textTheme;
+    final now = ref.watch(goalsClockProvider)();
+    final goals = ref.watch(goalsProvider);
+    final routines = ref.watch(routinesProvider);
+    final due = goals.habits.where((h) => h.on(now)).toList();
+    final done = due.where((h) => goals.checked(h.id, now)).length;
+    return AurixCard(
+      key: const Key('home-habits'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text('Habits and routines',
+                    style: textTheme.titleMedium),
+              ),
+              if (due.isNotEmpty)
+                AurixBadge(
+                  key: const Key('home-habits-count'),
+                  label: '$done of ${due.length} done',
+                  tone: done == due.length
+                      ? AurixTone.success
+                      : AurixTone.accent,
+                ),
+            ],
+          ),
+          const SizedBox(height: AurixSpacing.sm),
+          if (goals.habits.isEmpty && routines.isEmpty)
+            Text(
+              'Build a habit streak or a one-tap morning routine.',
+              style: textTheme.bodyMedium
+                  ?.copyWith(color: AurixColors.textSecondary),
+            ),
+          for (final h in due.where((h) => !goals.checked(h.id, now)).take(3))
+            Material(
+              type: MaterialType.transparency,
+              child: CheckboxListTile(
+                key: Key('home-habit-${h.id}'),
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: false,
+                title: Text(h.name, style: textTheme.bodyMedium),
+                onChanged: (_) =>
+                    ref.read(goalsProvider.notifier).toggle(h.id, now),
+              ),
+            ),
+          const SizedBox(height: AurixSpacing.sm),
+          Wrap(
+            spacing: AurixSpacing.sm,
+            runSpacing: AurixSpacing.sm,
+            children: [
+              for (final r in routines.take(3))
+                AurixButton(
+                  key: Key('home-routine-${r.id}'),
+                  label: r.name,
+                  icon: Icons.play_arrow,
+                  variant: AurixButtonVariant.secondary,
+                  onPressed: () =>
+                      context.push('${AurixRoutes.routines}/run/${r.id}'),
+                ),
+              AurixButton(
+                key: const Key('home-open-goals'),
+                label: goals.habits.isEmpty ? 'Add a habit' : 'Goals',
+                icon: Icons.flag_outlined,
+                variant: AurixButtonVariant.ghost,
+                onPressed: () => context.push(AurixRoutes.goals),
+              ),
+              if (routines.isEmpty)
+                AurixButton(
+                  key: const Key('home-open-routines'),
+                  label: 'Routines',
+                  icon: Icons.playlist_play,
+                  variant: AurixButtonVariant.ghost,
+                  onPressed: () => context.push(AurixRoutes.routines),
+                ),
             ],
           ),
         ],

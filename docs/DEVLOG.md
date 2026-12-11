@@ -2,6 +2,23 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 161–180 — 2026-12-11 (Month 6 finish: routines and personalisation)
+
+Built (routines, Days 161–170):
+- More → Routines. Start from Morning (greeting, today's plan, habits left, India headlines, 7 AM), Study session (focus timer, then Study) or Wind down (habits left, a note, then Planner, 10 PM), or build your own with up to 10 steps: say something, today's plan, habits left, add a task, start a focus session, top headlines by topic, open a screen.
+- Run it with a tap, by saying "run my morning routine" / "study session shuru karo" in Chat, or let it remind you every day or Mon to Fri. Tapping the notification opens the routine and runs it. "Read it aloud" speaks each step.
+- Routines only work inside AURIX: they never send, call, pay, share or delete. Adding a task still follows Safety, and emergency stop keeps them from running.
+
+Built (personalisation, Days 171–180):
+- Home → Arrange Home: switch cards on or off and move them up or down (Quick actions, AI brain, Recent chat, Today, Habits and routines, Build progress, Coming to AURIX). Reset puts everything back.
+- New Home card: habits left today with a tick box each, and one-tap buttons for your routines.
+
+Status: waiting for CI.
+
+Phone check: make a Morning routine for 2 minutes from now, wait for the notification, tap it and check the routine runs.
+
+Month 6 summary (Days 151–180): goals and habits, app lock, copy out or delete your data, routines, a Home you can arrange.
+
 ## Fix — 2026-12-11: back button closed the app
 
 - Problem: after opening a screen inside Study (decks, quizzes) or other screens opened on top (documents, dialogs, sheets), the phone's back button closed the whole app instead of going back. The app then had to be opened again.
@@ -24,7 +41,7 @@ Built (security, Days 156–160):
 - Android: MainActivity is now a FlutterFragmentActivity with an AppCompat theme (needed for the fingerprint prompt), USE_BIOMETRIC permission. iPhone: Face ID usage text.
 - Smart home shows in More as coming after V1.
 
-Status: waiting for CI.
+Status: Built. CI build 26 published AURIX-0.1.26.apk (264 tests, coverage 90.8%; the APK builds with the new fingerprint-ready activity). Not yet verified on a phone.
 
 Phone check: turn on App lock, close AURIX, open it again and unlock with fingerprint and then with the PIN.
 
@@ -44,7 +61,7 @@ Built (phone, Days 136–150):
 
 Planned (needs the phone itself): calling or messaging a contact by name (contacts permission), reading the phone's calendar, a home-screen widget.
 
-Status: waiting for CI.
+Status: Built. CI build 26 published AURIX-0.1.26.apk (264 tests, coverage 90.8%; the APK builds with the new fingerprint-ready activity). Not yet verified on a phone.
 
 Phone check: try "sms 98xxxxxxxx test" with your own number and check Messages opens with the text and does not send. Set a reminder for 2 minutes and tap Snooze on the notification.
 

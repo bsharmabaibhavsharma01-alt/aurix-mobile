@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/phone/app_shortcuts.dart';
+import '../core/planner/reminders.dart';
+import '../core/routines/routines.dart';
 import '../features/security/lock_gate.dart';
 import 'back_button.dart';
 import 'router.dart';
@@ -17,9 +21,17 @@ class AurixApp extends ConsumerStatefulWidget {
 }
 
 class _AurixAppState extends ConsumerState<AurixApp> {
+  StreamSubscription<ReminderTap>? _taps;
+
   @override
   void initState() {
     super.initState();
+    // A tap on a routine's daily notification opens it and runs it.
+    _taps = ref.read(reminderSchedulerProvider).taps.listen((tap) {
+      final id = routineIdFromPayload(tap.itemId);
+      if (id == null || tap.action != null) return;
+      ref.read(routerProvider).push('${AurixRoutes.routines}/run/$id');
+    });
     // Long-press shortcuts on the app icon open a screen directly.
     ref.read(appShortcutsProvider).start((route) {
       final router = ref.read(routerProvider);
@@ -29,6 +41,12 @@ class _AurixAppState extends ConsumerState<AurixApp> {
         router.go(route);
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _taps?.cancel();
+    super.dispose();
   }
 
   @override
