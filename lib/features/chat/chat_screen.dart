@@ -13,7 +13,9 @@ import '../../core/widgets/aurix_logo.dart';
 import 'chat_controller.dart';
 import 'chat_message.dart';
 import 'chat_suggestions.dart';
+import '../home/greeting.dart';
 import 'widgets/chat_input.dart';
+import 'widgets/markdown_lite.dart';
 import 'widgets/message_bubble.dart';
 
 /// Chat with AURIX: message bubbles, streamed answers, starter suggestions.
@@ -115,7 +117,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
               ),
             ListTile(
               key: const Key('action-delete'),
-              leading: const Icon(Icons.delete_outline, color: AurixColors.danger),
+              leading:
+                  const Icon(Icons.delete_outline, color: AurixColors.danger),
               title: const Text('Delete message'),
               onTap: () => Navigator.pop(context, 'delete'),
             ),
@@ -126,7 +129,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     if (!mounted) return;
     switch (action) {
       case 'copy':
-        await Clipboard.setData(ClipboardData(text: message.text));
+        await Clipboard.setData(
+          ClipboardData(
+            text: message.isUser ? message.text : plainText(message.text),
+          ),
+        );
         _snack('Copied');
       case 'retry':
         controller.retry();
@@ -192,25 +199,44 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                   messages[messages.length - 1 - index];
                               final isLast = index == 0;
                               final isLastAnswer = isLast && !message.isUser;
+                              final older = index + 1 < messages.length
+                                  ? messages[messages.length - 2 - index]
+                                  : null;
+                              final newDay = older == null ||
+                                  !_sameDay(older.createdAt, message.createdAt);
                               return Padding(
                                 padding: const EdgeInsets.only(top: 14),
-                                child: AnimatedBuilder(
-                                  animation: _cursor,
-                                  builder: (context, _) => MessageBubble(
-                                    message: message,
-                                    cursorVisible: _cursor.value < 0.5,
-                                    onLongPress: message.isStreaming
-                                        ? null
-                                        : () => _showActions(
-                                              message,
-                                              isLastAnswer,
-                                            ),
-                                    onRetry: isLastAnswer && !chat.isReplying
-                                        ? ref.read(chatProvider.notifier).retry
-                                        : null,
-                                    onOpenSettings: () =>
-                                        context.push(AurixRoutes.settings),
-                                  ),
+                                child: Column(
+                                  children: [
+                                    if (newDay)
+                                      _DaySeparator(
+                                        label: dayLabel(
+                                          message.createdAt,
+                                          ref.read(clockProvider)(),
+                                        ),
+                                      ),
+                                    AnimatedBuilder(
+                                      animation: _cursor,
+                                      builder: (context, _) => MessageBubble(
+                                        message: message,
+                                        cursorVisible: _cursor.value < 0.5,
+                                        onLongPress: message.isStreaming
+                                            ? null
+                                            : () => _showActions(
+                                                  message,
+                                                  isLastAnswer,
+                                                ),
+                                        onRetry:
+                                            isLastAnswer && !chat.isReplying
+                                                ? ref
+                                                    .read(chatProvider.notifier)
+                                                    .retry
+                                                : null,
+                                        onOpenSettings: () =>
+                                            context.push(AurixRoutes.settings),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               );
                             },
@@ -246,6 +272,48 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+bool _sameDay(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;
+
+/// "Today", "Yesterday", or "Friday, 11 December".
+String dayLabel(DateTime at, DateTime now) {
+  final today = DateTime(now.year, now.month, now.day);
+  final day = DateTime(at.year, at.month, at.day);
+  final diff = today.difference(day).inDays;
+  if (diff == 0) return 'Today';
+  if (diff == 1) return 'Yesterday';
+  final label = formatLongDate(at);
+  return at.year == now.year ? label : '$label ${at.year}';
+}
+
+class _DaySeparator extends StatelessWidget {
+  const _DaySeparator({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          const Expanded(child: Divider(color: AurixColors.outline)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AurixColors.textSecondary,
+                  ),
+            ),
+          ),
+          const Expanded(child: Divider(color: AurixColors.outline)),
+        ],
       ),
     );
   }

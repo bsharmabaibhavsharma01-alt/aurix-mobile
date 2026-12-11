@@ -2,6 +2,23 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 23–25 — 2026-12-11
+
+Built (polish):
+- Text size: AURIX follows the phone's text size up to 1.4x, so very large settings never break a screen. Home quick-action labels wrap to two lines instead of being cut.
+- Home "Continue chat" card: the latest saved chat with its last line; one tap opens it in Chat.
+- Chat day separators ("Today", "Yesterday", "Tuesday, 1 December") when a saved chat spans several days.
+- Copy on an AURIX answer copies clean text (no **, #, ` signs).
+- Typing dots stay still when the phone's "remove animations" setting is on.
+
+Tests: plain-text copy, day labels, the Continue chat card, text-size cap; screenshots of Home at 1.4x text on all four sizes.
+
+Status: waiting for CI.
+
+Phone check for Days 23–25:
+1. Phone Settings → Display → Font size → largest. Open AURIX: nothing is cut off or overlapping.
+2. After chatting, Home shows "Continue chat"; tap it.
+
 ## Days 21–22 — 2026-12-11
 
 Built:
@@ -11,9 +28,9 @@ Built:
 - Existing risky steps now go through the gate: deleting all chats, deleting one chat, removing an AI key and resetting settings.
 - More now lists Safety and Chat history.
 
-Tests: levels and minimums, decisions for each level, emergency stop, audit log in the database and in memory, the safety screen, locked levels, the audit screen, emergency stop pausing the chat. Screenshot of the Safety screen.
+Tests: levels and minimums, decisions for each level, emergency stop, audit log in the database and in memory, the safety screen, locked levels, the audit screen, emergency stop pausing the chat. Screenshot of the Safety screen. 124 tests passed on CI.
 
-Status: waiting for CI.
+Status: Built. CI build 13 published AURIX-0.1.13.apk. Not yet verified on a phone.
 
 Phone check for Days 21–22:
 1. Settings → Safety → turn on Emergency stop. Home shows a red banner; Chat says AURIX is paused.

@@ -17,7 +17,19 @@ class _TypingDotsState extends State<TypingDots>
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
-  )..repeat();
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Still dots when the phone asks for fewer animations.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.value = 0.25;
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
 
   @override
   void dispose() {

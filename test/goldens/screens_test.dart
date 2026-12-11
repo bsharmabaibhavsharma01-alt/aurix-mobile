@@ -329,5 +329,17 @@ void main() {
         matchesGoldenFile('screens/safety_${device.name}.png'),
       );
     });
+
+    testWidgets('Home with large text on ${device.name}', (tester) async {
+      _useDevice(tester, device);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.4;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpAurixApp(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('screens/app_home_large_text_${device.name}.png'),
+      );
+      expect(tester.takeException(), isNull);
+    });
   }
 }

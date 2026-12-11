@@ -10,6 +10,8 @@ import '../../app/theme/aurix_colors.dart';
 import '../../core/ai/ai_status.dart';
 import '../../core/design/aurix_tokens.dart';
 import '../../core/safety/safety.dart';
+import '../chat/chat_controller.dart';
+import '../chat/chat_repository.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/widgets/aurix_background.dart';
@@ -148,96 +150,102 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 backgroundColor: AurixColors.surfaceHigh,
                 onRefresh: _refresh,
                 child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(side, 12, side, 0),
-                    sliver: SliverToBoxAdapter(
-                      child: enter(0, _Header(pulse: _pulse)),
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(side, 12, side, 0),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(0, _Header(pulse: _pulse)),
+                      ),
                     ),
-                  ),
-                  SliverPadding(
-                    padding: row(AurixSpacing.xl),
-                    sliver: SliverToBoxAdapter(
-                      child: enter(
-                        1,
-                        _GreetingCard(
-                          now: _now,
-                          pulse: _pulse,
-                          settings: settings,
+                    SliverPadding(
+                      padding: row(AurixSpacing.xl),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(
+                          1,
+                          _GreetingCard(
+                            now: _now,
+                            pulse: _pulse,
+                            settings: settings,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  SliverPadding(
-                    padding: row(AurixSpacing.lg),
-                    sliver: SliverToBoxAdapter(
-                      child: enter(2, const _QuickActions()),
-                    ),
-                  ),
-                  if (ref.watch(safetyProvider).emergencyStop)
                     SliverPadding(
                       padding: row(AurixSpacing.lg),
-                      sliver: const SliverToBoxAdapter(child: _StopBanner()),
-                    ),
-                  SliverPadding(
-                    padding: row(AurixSpacing.lg),
-                    sliver: SliverToBoxAdapter(
-                      child: enter(3, const _AiCard()),
-                    ),
-                  ),
-                  SliverPadding(
-                    padding: row(AurixSpacing.lg),
-                    sliver: SliverToBoxAdapter(
-                      child: enter(3, const _TodayCard()),
-                    ),
-                  ),
-                  SliverPadding(
-                    padding: row(AurixSpacing.lg),
-                    sliver: SliverToBoxAdapter(
-                      child: enter(4, const _ProgressCard()),
-                    ),
-                  ),
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(side, 28, side, 12),
-                    sliver: SliverToBoxAdapter(
-                      child: enter(
-                        5,
-                        Text('Coming to AURIX', style: textTheme.titleLarge),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(2, const _QuickActions()),
                       ),
                     ),
-                  ),
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      side,
-                      0,
-                      side,
-                      32 + bottomInset,
-                    ),
-                    sliver: SliverGrid(
-                      gridDelegate:
-                          const SliverGridDelegateWithMaxCrossAxisExtent(
-                        maxCrossAxisExtent: 220,
-                        mainAxisExtent: 150,
-                        mainAxisSpacing: 12,
-                        crossAxisSpacing: 12,
+                    if (ref.watch(safetyProvider).emergencyStop)
+                      SliverPadding(
+                        padding: row(AurixSpacing.lg),
+                        sliver: const SliverToBoxAdapter(child: _StopBanner()),
                       ),
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          final feature = upcomingFeatures[index];
-                          return enter(
-                            6,
-                            _FeatureTile(
-                              feature: feature,
-                              onTap: () => _showComingSoon(feature),
-                            ),
-                          );
-                        },
-                        childCount: upcomingFeatures.length,
+                    SliverPadding(
+                      padding: row(AurixSpacing.lg),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(3, const _AiCard()),
                       ),
                     ),
-                  ),
-                ],
+                    SliverPadding(
+                      padding: row(AurixSpacing.lg),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(3, const _RecentChatCard()),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: row(AurixSpacing.lg),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(3, const _TodayCard()),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: row(AurixSpacing.lg),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(4, const _ProgressCard()),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(side, 28, side, 12),
+                      sliver: SliverToBoxAdapter(
+                        child: enter(
+                          5,
+                          Text('Coming to AURIX', style: textTheme.titleLarge),
+                        ),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(
+                        side,
+                        0,
+                        side,
+                        32 + bottomInset,
+                      ),
+                      sliver: SliverGrid(
+                        gridDelegate:
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 220,
+                          mainAxisExtent: 150,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                        ),
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) {
+                            final feature = upcomingFeatures[index];
+                            return enter(
+                              6,
+                              _FeatureTile(
+                                feature: feature,
+                                onTap: () => _showComingSoon(feature),
+                              ),
+                            );
+                          },
+                          childCount: upcomingFeatures.length,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               );
             },
@@ -430,7 +438,7 @@ class _QuickActions extends StatelessWidget {
                   const SizedBox(height: AurixSpacing.sm),
                   Text(
                     _quickActions[i].label,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: textTheme.labelMedium,
@@ -525,6 +533,62 @@ class _AiCard extends ConsumerWidget {
             label: status.needsKey ? 'Add key' : 'Ask',
             tone: status.needsKey ? AurixTone.warning : AurixTone.info,
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The latest saved chat, one tap to continue it. Hidden when there is none.
+class _RecentChatCard extends ConsumerWidget {
+  const _RecentChatCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final list = ref.watch(conversationsProvider).value ?? const [];
+    if (list.isEmpty) return const SizedBox.shrink();
+    final recent = [...list]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final c = recent.first;
+    final textTheme = Theme.of(context).textTheme;
+    return AurixCard(
+      key: const Key('home-recent-chat'),
+      padding: const EdgeInsets.all(AurixSpacing.lg),
+      onTap: () async {
+        await ref.read(chatProvider.notifier).open(c.id);
+        if (context.mounted) context.go(AurixRoutes.chat);
+      },
+      child: Row(
+        children: [
+          const AurixIconBadge(icon: Icons.forum_outlined),
+          const SizedBox(width: AurixSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Continue chat',
+                    style: textTheme.labelMedium?.copyWith(
+                      color: AurixColors.textSecondary,
+                    )),
+                Text(
+                  c.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleSmall,
+                ),
+                if (c.preview.isNotEmpty)
+                  Text(
+                    c.preview,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: AurixColors.textSecondary,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: AurixColors.textSecondary),
         ],
       ),
     );

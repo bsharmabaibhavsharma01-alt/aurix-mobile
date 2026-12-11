@@ -18,6 +18,11 @@ class AurixApp extends ConsumerWidget {
       darkTheme: AurixTheme.dark(),
       themeMode: ThemeMode.dark,
       routerConfig: ref.watch(routerProvider),
+      // Respect the phone's text size, up to 1.4x, so screens never break.
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.4,
+        child: child!,
+      ),
     );
   }
 }

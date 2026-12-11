@@ -153,6 +153,23 @@ class _CodeBlock extends StatelessWidget {
   }
 }
 
+/// The answer as plain text, without Markdown signs (for copying).
+String plainText(String markdown) {
+  final out = <String>[];
+  for (final b in parseBlocks(markdown)) {
+    final text = b.text
+        .replaceAllMapped(RegExp(r'\*\*(.+?)\*\*'), (m) => m[1]!)
+        .replaceAllMapped(RegExp(r'`([^`]+)`'), (m) => m[1]!)
+        .replaceAllMapped(RegExp(r'(?<![\w*])\*([^*\s][^*]*?)\*'), (m) => m[1]!)
+        .replaceAllMapped(RegExp(r'(?<!\w)_([^_\s][^_]*?)_'), (m) => m[1]!);
+    out.add(switch (b.kind) {
+      BlockKind.item => '${b.marker} $text',
+      _ => text,
+    });
+  }
+  return out.join('\n');
+}
+
 enum BlockKind { paragraph, heading, item, quote, code }
 
 /// One block of the parsed answer.
