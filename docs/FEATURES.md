@@ -20,7 +20,8 @@
 | Personality, reply length and language, emojis, About you | Days 19–20 | Built (CI passed, awaiting phone check) |
 | Safety gate v1: levels, emergency stop, audit log | Days 21–22 | Built (CI passed, awaiting phone check) |
 | Polish: text size cap, Continue chat, day separators, clean copy | Days 23–25 | Built (CI passed, awaiting phone check) |
-| Test suite: journey test, coverage in CI report | Days 26–28 | Built (CI pending) |
+| Test suite: journey test, coverage in CI report | Days 26–28 | Built (CI passed) |
+| Fixes: internet permission in release builds, no cloud backup, longer AI wait | Days 29–30 | Built (CI pending) |
 | Voice, memory | Month 2 | Planned |
 | Reminders, alarms, calendar, study | Month 3 | Planned |
 | Files, documents, research, news | Month 4 | Planned |

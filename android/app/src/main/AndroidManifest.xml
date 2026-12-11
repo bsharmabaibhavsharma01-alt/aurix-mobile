@@ -1,8 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed in release builds to reach Gemini and Groq. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- allowBackup off: the chat database and keys are encrypted with keys
+         that never leave this phone, so a cloud backup could not be read
+         after a restore anyway. -->
     <application
         android:label="AURIX"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -186,7 +186,9 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: Text(
-                      'Chat history could not be opened: $e',
+                      'Chat history could not be opened on this phone right '
+                      'now. Chat still works, but chats are not being saved. '
+                      'Restarting AURIX usually fixes this.',
                       textAlign: TextAlign.center,
                     ),
                   ),

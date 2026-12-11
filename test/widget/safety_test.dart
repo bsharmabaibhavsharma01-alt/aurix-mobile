@@ -23,6 +23,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('safety-stop')));
     await settle(tester);
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await settle(tester);
     expect(find.textContaining('ON: AURIX answers nothing'), findsOneWidget);
 
     await pressBack(tester);

@@ -2,14 +2,32 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 29–30 — 2026-12-11 (Month 1 milestone)
+
+Fixed:
+- **Release APKs had no internet permission.** Flutter only adds it to debug builds, so on a phone Gemini and Groq would have failed with "No internet". It is now in the main Android manifest, with a test that guards it.
+- Android cloud backup is off (allowBackup="false"): the chats and keys are encrypted with keys that never leave the phone, so a restored backup could not be read anyway.
+- Waiting time for the first piece of an answer is now 60 seconds (newer Gemini models think before writing).
+- Clearer message if the chat database cannot open on a phone (chat still works; chats are not saved).
+- A timing-sensitive safety test made steady.
+
+Month 1 summary (Days 1–30): project, CI and APK pipeline; design system; navigation; Home dashboard; Settings and welcome; chat screen; Gemini gateway; Groq backup and offline brain; encrypted chat history; personality and reply language; safety gate; polish; tests with coverage in the CI report. README now lists what works.
+
+Known: Flutter 3.50 marks `package:flutter/material.dart` as deprecated in favour of the separate `material_ui` package. Moving now would mix two copies of Material widgets with go_router's, so it stays an analyzer note until the packages AURIX uses have moved.
+
+Status: waiting for CI.
+
+Phone check for Month 1 (most important):
+1. Install the newest APK, add a free Gemini key, Test it, and ask one question. This is the first build that can reach the internet in release mode.
+
 ## Days 26–28 — 2026-12-11
 
 Built (tests):
 - A full "first day" journey test: welcome in Hinglish, add a Gemini key from the Home card, ask a question answered by (mocked) Gemini, find it in History, delete it through the safety question, and check the audit log.
 - New tests for Markdown rendering and code copy, pinning and renaming chats, a blocked action during emergency stop, declining the safety question, error-message helpers, and Groq retiring a model.
-- CI now measures test coverage (generated code left out) and writes it in the build report: 95% of 3,378 lines here, 136 tests.
+- CI now measures test coverage (generated code left out) and writes it in the build report: 94.8% of 3,378 lines, 136 tests.
 
-Status: waiting for CI.
+Status: Built. CI build 15 published AURIX-0.1.15.apk.
 
 ## Days 23–25 — 2026-12-11
 

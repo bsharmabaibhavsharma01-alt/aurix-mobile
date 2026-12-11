@@ -15,9 +15,10 @@ final httpClientProvider = Provider<http.Client>((ref) {
 });
 
 /// How long to wait for the service to start answering, and for each next
-/// piece of a streamed answer.
-const Duration firstByteTimeout = Duration(seconds: 30);
-const Duration chunkTimeout = Duration(seconds: 45);
+/// piece of a streamed answer. Newer models think before writing, so the
+/// first piece can take a while.
+const Duration firstByteTimeout = Duration(seconds: 60);
+const Duration chunkTimeout = Duration(seconds: 60);
 
 /// Reads a server-sent-events body ("data: {...}" lines) and yields the
 /// data part of each event. Stops at "data: [DONE]".

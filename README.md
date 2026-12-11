@@ -5,6 +5,19 @@ Black background, deep purple and neon cyan accents.
 
 Blueprint (architecture, stack, roadmap): https://claude.ai/artifact/6NzVowKhZzrPHnrWRbgWW9
 
+## What works (Month 1, Day 30)
+
+- Welcome, name and language (English, हिन्दी, Hinglish), Hindi font.
+- Chat with streamed answers, Markdown, stop, retry, copy, edit, history.
+- AI gateway: Gemini (main), Groq (backup), offline answers for time, date
+  and sums. Free keys, typed into Settings, kept encrypted on the phone.
+- Encrypted chat history (SQLite3 Multiple Ciphers), search, pin, rename.
+- AURIX personality, reply length and language, emojis, "About you".
+- Safety: Safe / Ask first / Blocked per action, emergency stop, audit log.
+
+Feature status lives in `docs/FEATURES.md`; day-by-day notes in
+`docs/DEVLOG.md`. Nothing counts as done until it is checked on a phone.
+
 ## How a build happens
 
 1. Code is pushed to `main`.
@@ -37,7 +50,7 @@ TestFlight.
 ```text
 lib/
   app/        root widget, theme, build info
-  core/       shared widgets now; AI, safety, memory and data engines later
+  core/       AI gateway, database, safety, settings, shared widgets
   features/   one folder per feature (splash, home, ...)
 test/         unit, widget and screenshot (golden) tests
 assets/       fonts (Orbitron, Inter; SIL Open Font License) and icon art
