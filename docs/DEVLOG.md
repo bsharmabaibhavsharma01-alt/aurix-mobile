@@ -2,6 +2,16 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 321–330 — 2026-12-12 (syllabus tracker)
+
+Built:
+- Study → Syllabus: paste a subject's chapter list (numbering like "1." or "Ch 3 -" is removed, duplicates skipped). Tap a chapter to move it from not started → studied → revised. Each subject shows a bar with "2 of 5 studied · 1 revised".
+- Each exam in Study → Exams now shows "syllabus 40%" for its subject.
+- Chat: "Climate chapter ho gaya", "revised Minerals" mark the chapter named; "syllabus kitna hua?" or "geography syllabus?" gives the progress, and for one subject, the chapters not started yet. No AI needed.
+- The syllabus is in the backup file, restore brings it back (no duplicates), and Delete everything clears it.
+
+Status: waiting for CI.
+
 ## V2, Days 311–320 — 2026-12-12 (marks tracker)
 
 Built:
@@ -9,7 +19,7 @@ Built:
 - Chat: "maths mein 42/50 aaye", "got 18 out of 20 in English" save a result and give the new subject average; "mera average kya hai" / "how are my marks" lists every subject and how far you are from the target. All worked out on the phone, no AI.
 - Marks are in the backup file, restore brings them back, and Delete everything clears them.
 
-Status: waiting for CI.
+Status: Built. CI build 47 published AURIX-1.0.47 (370 tests, coverage 91.7%). Not yet verified on a phone.
 
 ## V2, Days 301–310 — 2026-12-12 (homework tracker)
 

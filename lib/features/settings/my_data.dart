@@ -13,6 +13,7 @@ import '../../core/settings/settings_controller.dart';
 import '../../core/study/exams.dart';
 import '../../core/study/flashcards.dart';
 import '../../core/study/marks.dart';
+import '../../core/study/syllabus.dart';
 import '../../core/study/timetable.dart';
 import '../../core/planner/reminders.dart';
 import '../chat/chat_controller.dart';
@@ -222,6 +223,10 @@ class MyData {
             if (m.name.isNotEmpty) 'name': m.name,
           },
       ],
+      'syllabus': [
+        for (final c in ref.read(syllabusProvider))
+          {'subject': c.subject, 'chapter': c.name, 'state': c.state.name},
+      ],
       'chats': chats,
     };
     return const JsonEncoder.withIndent('  ').convert(data);
@@ -412,6 +417,17 @@ class MyData {
       }
     }
 
+    final syllabus = ref.read(syllabusProvider.notifier);
+    for (final c in list('syllabus')) {
+      final subject = c['subject'], name = c['chapter'];
+      if (subject is! String || name is! String) continue;
+      final st = ChapterState.values
+              .where((s) => s.name == c['state'])
+              .firstOrNull ??
+          ChapterState.todo;
+      added += await syllabus.addChapters(subject, [name], state: st);
+    }
+
     final repo = ref.read(chatRepositoryProvider);
     final haveChats = {
       for (final c in await repo.search('')) c.title,
@@ -486,6 +502,10 @@ class MyData {
     final marks = ref.read(marksProvider.notifier);
     for (final m in [...ref.read(marksProvider)]) {
       await marks.remove(m.id);
+    }
+    final syllabus = ref.read(syllabusProvider.notifier);
+    for (final s in syllabusSubjects(ref.read(syllabusProvider))) {
+      await syllabus.removeSubject(s);
     }
     await ref.read(auditLogProvider).clear();
   }

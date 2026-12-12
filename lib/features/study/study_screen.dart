@@ -14,6 +14,7 @@ import 'deck_screen.dart';
 import 'exams_section.dart';
 import 'homework_section.dart';
 import 'marks_section.dart';
+import 'syllabus_section.dart';
 import 'timetable_section.dart';
 import 'focus_screen.dart';
 import 'quiz_screen.dart';
@@ -134,6 +135,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               const HomeworkSection(),
               const SizedBox(height: AurixSpacing.xl),
               const ExamsSection(),
+              const SizedBox(height: AurixSpacing.xl),
+              const SyllabusSection(),
               const SizedBox(height: AurixSpacing.xl),
               const MarksSection(),
               const SizedBox(height: AurixSpacing.xl),

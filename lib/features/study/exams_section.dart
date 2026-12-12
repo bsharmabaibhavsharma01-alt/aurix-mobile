@@ -5,6 +5,7 @@ import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
 import '../../core/study/exams.dart';
 import '../../core/study/flashcards.dart' show studyClockProvider;
+import '../../core/study/syllabus.dart';
 
 /// Study → Exams: countdown to each paper and a revision plan for Planner.
 class ExamsSection extends ConsumerWidget {
@@ -63,6 +64,7 @@ class ExamsSection extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final today = ref.watch(studyClockProvider)();
     final exams = upcomingExams(ref.watch(examsProvider), today);
+    final syllabus = ref.watch(syllabusProvider);
     final secondary =
         textTheme.bodySmall?.copyWith(color: AurixColors.textSecondary);
     return Column(
@@ -107,7 +109,11 @@ class ExamsSection extends ConsumerWidget {
                 ),
                 title: Text(e.subject),
                 subtitle: Text(
-                  '${MaterialLocalizations.of(context).formatMediumDate(e.day)} · ${whenExam(e, today)}',
+                  '${MaterialLocalizations.of(context).formatMediumDate(e.day)} · ${whenExam(e, today)}'
+                  '${switch (progressOf(syllabus, e.subject)) {
+                    final p when p.total > 0 => ' · syllabus ${percentOf(p)}%',
+                    _ => '',
+                  }}',
                   style: secondary,
                 ),
                 trailing: IconButton(

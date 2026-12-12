@@ -113,6 +113,10 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Syllabus', Icons.checklist_outlined,
+      'Study → Syllabus: paste each subject\'s chapters, then tap a chapter '
+          'when you have studied it and again when revised.',
+      ['Climate chapter ho gaya', 'syllabus kitna hua?']),
   HelpTopic('Marks', Icons.grade_outlined,
       'Study → Marks keeps your test results, the average per subject, and '
           'how close you are to your target. Tap the target to change it.',

@@ -133,7 +133,7 @@ class _SecuritySectionState extends ConsumerState<SecuritySection> {
           'memories, ${counts.plans} tasks and reminders, ${counts.cards} '
           'study cards, ${counts.files} files, ${counts.habitsAndGoals} '
           'habits and goals, ${counts.money} money entries, your exams, '
-          'timetable and marks from this phone. It cannot be undone. Your AI '
+          'timetable, marks and syllabus from this phone. It cannot be undone. Your AI '
           'keys and settings stay.',
       confirmLabel: 'Delete everything',
       danger: true,

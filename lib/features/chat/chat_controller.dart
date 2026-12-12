@@ -18,6 +18,7 @@ import '../../core/study/exams.dart';
 import '../../core/study/homework.dart';
 import '../../core/study/marks.dart';
 import '../../core/study/subject_time.dart';
+import '../../core/study/syllabus.dart';
 import '../../core/study/timetable.dart';
 import '../../core/review/weekly_review.dart';
 import '../../core/phone/contacts.dart';
@@ -171,6 +172,24 @@ class ChatController extends Notifier<ChatState> {
     if (asksMarks(limited) && ref.read(marksProvider).isNotEmpty) {
       _answerMarks();
       return;
+    }
+    if (asksSyllabus(limited) && ref.read(syllabusProvider).isNotEmpty) {
+      _answerSyllabus(limited);
+      return;
+    }
+    final chapterState = chapterUpdateWanted(limited);
+    if (chapterState != null && ref.read(syllabusProvider).isNotEmpty) {
+      final found = ref.read(syllabusProvider.notifier).findByName(limited);
+      if (found != null) {
+        final c = found.copyWith(state: chapterState);
+        ref.read(syllabusProvider.notifier).setState(c.id, chapterState);
+        final p = progressOf(ref.read(syllabusProvider), c.subject);
+        _localAnswer(_say(
+            'Marked **${c.name}** (${c.subject}) as ${c.state.label.toLowerCase()}. ${c.subject}: ${p.studied} of ${p.total} chapters studied, ${p.revised} revised.',
+            '**${c.name}** (${c.subject}) ${c.state == ChapterState.revised ? 'revised' : 'studied'} mark kiya. ${c.subject}: ${p.total} mein se ${p.studied} chapter padhe, ${p.revised} revise.',
+            '**${c.name}** (${c.subject}) ${c.state == ChapterState.revised ? 'दोहराया' : 'पढ़ा'} मार्क किया। ${c.subject}: ${p.total} में से ${p.studied} अध्याय पढ़े, ${p.revised} दोहराए।'));
+        return;
+      }
     }
     if (isHomeworkQuestion(limited)) {
       _answerHomeworkList();
@@ -535,6 +554,40 @@ class ChatController extends Notifier<ChatState> {
     _localAnswer(
       '${_say('Next exam: **${next.subject}** ${whenExam(next, now)}.', 'Agla exam: **${next.subject}**, ${whenExam(next, now)}.', 'अगला एग्ज़ाम: **${next.subject}**, ${whenExam(next, now)}।')}\n$lines',
     );
+  }
+
+  /// "syllabus kitna hua?": chapters studied and revised per subject, or
+  /// for the one subject named.
+  void _answerSyllabus(String message) {
+    final all = ref.read(syllabusProvider);
+    final lower = message.toLowerCase();
+    final subjects = syllabusSubjects(all);
+    final named = subjects
+        .where((s) => lower.contains(s.toLowerCase()))
+        .toList();
+    final pick = named.isEmpty ? subjects : named;
+    final lines = [
+      for (final s in pick)
+        () {
+          final p = progressOf(all, s);
+          return '- $s: ${p.studied}/${p.total} studied (${percentOf(p)}%), ${p.revised} revised';
+        }(),
+    ];
+    if (named.length == 1) {
+      final left = [
+        for (final c in all)
+          if (c.subject.toLowerCase() == named.first.toLowerCase() &&
+              c.state == ChapterState.todo)
+            c.name,
+      ];
+      if (left.isNotEmpty) {
+        lines.add(_say('Not started: ${left.take(8).join(', ')}.',
+            'Abhi baaki: ${left.take(8).join(', ')}.',
+            'अभी बाकी: ${left.take(8).join(', ')}।'));
+      }
+    }
+    _localAnswer(
+        '${_say('Syllabus so far:', 'Syllabus ab tak:', 'अब तक का सिलेबस:')}\n${lines.join('\n')}');
   }
 
   /// "maths mein 42/50 aaye": saves the result in Study → Marks.
