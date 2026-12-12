@@ -113,6 +113,10 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Timetable', Icons.schedule,
+      'Study → Timetable: pick a day, add each class with its times, and '
+          'copy a day to others. Home shows the class now or next.',
+      ['kal ka timetable?', 'next class kaunsi hai?']),
   HelpTopic('Backup and new phone', Icons.settings_backup_restore,
       'Settings → Lock and data → Copy out my data saves a backup file. '
           'On a new phone, install AURIX, open Restore from a copy and pick '

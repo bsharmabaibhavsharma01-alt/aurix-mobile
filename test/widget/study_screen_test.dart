@@ -132,7 +132,9 @@ void main() {
       ],
     );
     await settle(tester);
+    await scrollTo(tester, find.byKey(const Key('quiz-start')));
     await tester.enterText(find.byKey(const Key('quiz-topic')), 'History');
+    await scrollTo(tester, find.byKey(const Key('quiz-start')));
     await tester.tap(find.byKey(const Key('quiz-start')));
     await settle(tester);
     expect(find.textContaining('free key'), findsOneWidget);

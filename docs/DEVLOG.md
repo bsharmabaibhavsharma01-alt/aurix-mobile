@@ -2,6 +2,16 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 281–290 — 2026-12-12 (school timetable)
+
+Built:
+- Study → Timetable: pick a day (Mon–Sun), add each class with its subject and times ("8:00", "2:30 pm"). Classes that overlap are marked, the class going on now is highlighted, and "Copy this day to…" fills another day in one tap.
+- Home's Today card shows "Now: English until 9:20 AM", or the next class (today, tomorrow or the next school day).
+- Chat answers "kal ka timetable?", "friday ko kaunsi class hai?" and "next class kaunsi hai?" from the saved timetable, without the AI. "What is a class in Java" is not taken as a timetable question.
+- The backup file now also holds exams and the timetable, restore brings them back, and Delete everything clears them.
+
+Status: waiting for CI.
+
 ## V2, Days 271–280 — 2026-12-12 (backup file and restore)
 
 Built:
@@ -9,7 +19,7 @@ Built:
 - Restore from a copy: pick that file, see what it holds, then AURIX adds only what is not on the phone yet (tasks by title and date, decks and cards, habits, goals, money entries, memories and chats). Restoring the same file twice adds nothing twice. AI keys and files are never in the copy.
 - A file that is not an AURIX copy is refused with a plain message.
 
-Status: waiting for CI.
+Status: Built. CI build 43 published AURIX-1.0.43 (339 tests, coverage 91.3%). Not yet verified on a phone.
 
 ## V2, Days 261–270 — 2026-12-12 (weekly review)
 

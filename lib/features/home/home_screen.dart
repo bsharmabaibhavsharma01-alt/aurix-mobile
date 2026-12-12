@@ -13,6 +13,7 @@ import '../../core/planner/phone_calendar.dart';
 import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
 import '../../core/study/exams.dart';
+import '../../core/study/timetable.dart';
 import '../../core/study/focus_timer.dart';
 import '../planner/plan_format.dart';
 import '../chat/chat_controller.dart';
@@ -637,6 +638,9 @@ class _TodayCard extends ConsumerWidget {
     final today = todayItems(ref.watch(plannerProvider), now);
     final events = ref.watch(phoneEventsProvider).on(now);
     final nextExam = upcomingExams(ref.watch(examsProvider), now).firstOrNull;
+    final classes = ref.watch(timetableProvider);
+    final nowClass = currentClass(classes, now);
+    final upClass = nextClass(classes, now);
     final focus = ref.watch(focusTimerProvider);
     return AurixCard(
       key: const Key('home-today'),
@@ -699,6 +703,18 @@ class _TodayCard extends ConsumerWidget {
                   ],
                 ),
               ),
+          if (nowClass != null || upClass != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                nowClass != null
+                    ? '🏫 Now: ${nowClass.subject} until ${clockText(nowClass.end)}'
+                    : '🏫 Next class: ${upClass!.$1.subject} '
+                        '${classDayText(upClass.$2, now)} at ${clockText(upClass.$1.start)}',
+                key: const Key('home-class'),
+                style: textTheme.bodySmall,
+              ),
+            ),
           if (nextExam != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),

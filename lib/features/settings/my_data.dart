@@ -10,7 +10,9 @@ import '../../core/money/money.dart';
 import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
 import '../../core/settings/settings_controller.dart';
+import '../../core/study/exams.dart';
 import '../../core/study/flashcards.dart';
+import '../../core/study/timetable.dart';
 import '../../core/planner/reminders.dart';
 import '../chat/chat_controller.dart';
 import '../chat/chat_message.dart';
@@ -53,6 +55,8 @@ class RestorePreview {
     required this.habits,
     required this.goals,
     required this.money,
+    this.exams = 0,
+    this.classes = 0,
     required this.chats,
   });
 
@@ -62,11 +66,14 @@ class RestorePreview {
   final int habits;
   final int goals;
   final int money;
+  final int exams;
+  final int classes;
   final int chats;
 
   String get summary => '$memories memories, $plans open tasks and '
       'reminders, $decks study decks, $habits habits, $goals goals, '
-      '$money money entries and $chats chats';
+      '$money money entries, $exams exams, $classes classes and '
+      '$chats chats';
 }
 
 class MyData {
@@ -189,6 +196,21 @@ class MyData {
             if (m.note.isNotEmpty) 'note': m.note,
           },
       ],
+      'exams': [
+        for (final e in ref.read(examsProvider))
+          {'subject': e.subject, 'date': e.day.toIso8601String()},
+      ],
+      'timetable': [
+        for (final c in ref.read(timetableProvider))
+          {
+            'day': weekdayLong[c.weekday - 1],
+            'weekday': c.weekday,
+            'start': clockText(c.start),
+            'startMinutes': c.start,
+            'endMinutes': c.end,
+            'subject': c.subject,
+          },
+      ],
       'chats': chats,
     };
     return const JsonEncoder.withIndent('  ').convert(data);
@@ -211,6 +233,8 @@ class MyData {
       habits: count('habits'),
       goals: count('goals'),
       money: count('money'),
+      exams: count('exams'),
+      classes: count('timetable'),
       chats: count('chats'),
     );
   }
@@ -329,6 +353,33 @@ class MyData {
       added++;
     }
 
+    final exams = ref.read(examsProvider.notifier);
+    final haveExams = {
+      for (final e in ref.read(examsProvider)) '${e.subject}|${e.day}',
+    };
+    for (final e in list('exams')) {
+      final subject = e['subject'];
+      final day = date(e['date']);
+      if (subject is! String || subject.trim().isEmpty || day == null) continue;
+      final d = DateTime(day.year, day.month, day.day);
+      if (!haveExams.add('${subject.trim()}|$d')) continue;
+      await exams.add(subject, d);
+      added++;
+    }
+
+    final table = ref.read(timetableProvider.notifier);
+    final haveClasses = {
+      for (final c in ref.read(timetableProvider))
+        '${c.weekday}|${c.start}|${c.end}|${c.subject}',
+    };
+    for (final c in list('timetable')) {
+      final w = c['weekday'], s = c['startMinutes'], e = c['endMinutes'];
+      final subject = c['subject'];
+      if (w is! int || s is! int || e is! int || subject is! String) continue;
+      if (!haveClasses.add('$w|$s|$e|${subject.trim()}')) continue;
+      if (await table.add(subject, w, s, e) != null) added++;
+    }
+
     final repo = ref.read(chatRepositoryProvider);
     final haveChats = {
       for (final c in await repo.search('')) c.title,
@@ -391,6 +442,14 @@ class MyData {
     final money = ref.read(moneyProvider.notifier);
     for (final m in [...ref.read(moneyProvider)]) {
       await money.remove(m.id);
+    }
+    final exams = ref.read(examsProvider.notifier);
+    for (final e in [...ref.read(examsProvider)]) {
+      await exams.remove(e.id);
+    }
+    final table = ref.read(timetableProvider.notifier);
+    for (final c in [...ref.read(timetableProvider)]) {
+      await table.remove(c.id);
     }
     await ref.read(auditLogProvider).clear();
   }

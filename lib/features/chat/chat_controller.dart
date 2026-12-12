@@ -15,6 +15,7 @@ import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
 import '../../core/money/money.dart';
 import '../../core/study/exams.dart';
+import '../../core/study/timetable.dart';
 import '../../core/review/weekly_review.dart';
 import '../../core/phone/contacts.dart';
 import '../../core/planner/phone_calendar.dart';
@@ -184,6 +185,11 @@ class ChatController extends Notifier<ChatState> {
     }
     if (isExamQuestion(limited) && ref.read(examsProvider).isNotEmpty) {
       _answerExams();
+      return;
+    }
+    final classDay = timetableQuestionDay(limited, _now());
+    if (classDay != null && ref.read(timetableProvider).isNotEmpty) {
+      _answerTimetable(classDay, next: asksNextClass(limited));
       return;
     }
     final money = parseMoneyCommand(limited);
@@ -493,6 +499,43 @@ class ChatController extends Notifier<ChatState> {
         .join('\n');
     _localAnswer(
       '${_say('Next exam: **${next.subject}** ${whenExam(next, now)}.', 'Agla exam: **${next.subject}**, ${whenExam(next, now)}.', 'अगला एग्ज़ाम: **${next.subject}**, ${whenExam(next, now)}।')}\n$lines',
+    );
+  }
+
+  /// "kal ka timetable?", "next class?": the timetable saved in Study.
+  void _answerTimetable(int weekday, {required bool next}) {
+    final now = _now();
+    final all = ref.read(timetableProvider);
+    if (next) {
+      final cur = currentClass(all, now);
+      final up = nextClass(all, now);
+      final parts = [
+        if (cur != null)
+          _say('Now: **${cur.subject}** until ${clockText(cur.end)}.',
+              'Abhi: **${cur.subject}**, ${clockText(cur.end)} tak.',
+              'अभी: **${cur.subject}**, ${clockText(cur.end)} तक।'),
+        if (up != null)
+          _say(
+              'Next class: **${up.$1.subject}** ${classDayText(up.$2, now)} at ${clockText(up.$1.start)}.',
+              'Agli class: **${up.$1.subject}**, ${classDayText(up.$2, now)} ${clockText(up.$1.start)} baje.',
+              'अगली क्लास: **${up.$1.subject}**, ${classDayText(up.$2, now)} ${clockText(up.$1.start)} बजे।'),
+      ];
+      _localAnswer(parts.join('\n'));
+      return;
+    }
+    final day = weekdayLong[weekday - 1];
+    final classes = classesOn(all, weekday);
+    if (classes.isEmpty) {
+      _localAnswer(_say('No classes on $day in your timetable.',
+          '$day ko timetable mein koi class nahi hai.',
+          '$day को टाइमटेबल में कोई क्लास नहीं है।'));
+      return;
+    }
+    final lines = classes
+        .map((c) => '- ${clockText(c.start)}: ${c.subject}')
+        .join('\n');
+    _localAnswer(
+      '${_say('$day: ${classes.length} classes.', '$day: ${classes.length} classes.', '$day: ${classes.length} क्लास।')}\n$lines',
     );
   }
 

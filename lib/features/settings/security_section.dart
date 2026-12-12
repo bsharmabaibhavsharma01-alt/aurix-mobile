@@ -132,7 +132,8 @@ class _SecuritySectionState extends ConsumerState<SecuritySection> {
       detail: 'This deletes ${counts.chats} chats, ${counts.memories} '
           'memories, ${counts.plans} tasks and reminders, ${counts.cards} '
           'study cards, ${counts.files} files, ${counts.habitsAndGoals} '
-          'habits and goals and ${counts.money} money entries from this phone. It cannot be undone. Your AI '
+          'habits and goals, ${counts.money} money entries, and your exams '
+          'and timetable from this phone. It cannot be undone. Your AI '
           'keys and settings stay.',
       confirmLabel: 'Delete everything',
       danger: true,
