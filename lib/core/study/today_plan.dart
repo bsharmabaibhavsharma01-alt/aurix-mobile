@@ -69,8 +69,40 @@ List<PlanStep> todayPlan(
       ));
     }
   }
+  // Spaced revision: chapters studied 3 or more days ago come back for
+  // one revision, oldest first, for subjects with an exam coming.
+  final revisionDue = [
+    for (final c in syllabus)
+      if (c.state == ChapterState.done &&
+          !used.contains(c.id) &&
+          c.studiedAt != null &&
+          today.difference(DateTime(c.studiedAt!.year, c.studiedAt!.month,
+                      c.studiedAt!.day))
+                  .inDays >=
+              revisionGapDays)
+        c,
+  ]..sort((a, b) => a.studiedAt!.compareTo(b.studiedAt!));
+  var extra = 0;
+  for (final c in revisionDue) {
+    if (extra >= 2) break;
+    final exam = coming
+        .where((e) => e.subject.toLowerCase() == c.subject.toLowerCase())
+        .firstOrNull;
+    if (exam == null) continue;
+    used.add(c.id);
+    steps.add(PlanStep(
+      chapter: c,
+      exam: exam,
+      daysLeft: daysUntil(exam, now),
+      revise: true,
+    ));
+    extra++;
+  }
   return steps.take(maxSteps).toList();
 }
+
+/// Days after studying a chapter before it comes back for revision.
+const revisionGapDays = 3;
 
 /// "aaj kya padhu", "what should I study today", "study plan for today".
 bool asksTodayPlan(String message) => RegExp(

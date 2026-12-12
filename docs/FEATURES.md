@@ -52,6 +52,7 @@
 | Marks tracker: subject averages, overall vs target, by chat too | V2, Days 311–320 | Built (CI passed, awaiting phone check) |
 | Syllabus tracker: chapters studied and revised, percent on exams | V2, Days 321–330 | Built (CI passed, awaiting phone check) |
 | Today's study plan from exams and syllabus, on Study, Home and Chat | V2, Days 331–340 | Built (CI passed, awaiting phone check) |
-| Daily study goal, study streak, study line on the home widget | V2, Days 341–350 | Built (CI pending) |
+| Daily study goal, study streak, study line on the home widget | V2, Days 341–350 | Built (CI passed, awaiting phone check) |
+| Spaced revision after 3 days, and AI quiz for any chapter | V2, Days 351–360 | Built (CI pending) |
 | iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |

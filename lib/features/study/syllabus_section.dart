@@ -8,6 +8,7 @@ import '../../core/study/flashcards.dart' show studyClockProvider;
 import '../../core/study/subject_time.dart';
 import '../../core/study/syllabus.dart';
 import '../../core/study/timetable.dart';
+import 'chapter_quiz.dart';
 
 /// Study → Syllabus: chapters of each subject, ticked as studied and then
 /// revised, with how much is done.
@@ -128,11 +129,23 @@ class SyllabusSection extends ConsumerWidget {
                         title: Text(c.name),
                         subtitle: Text(c.state.label, style: secondary),
                         onTap: () => control.setState(c.id, c.state.next),
-                        trailing: IconButton(
-                          key: Key('chapter-delete-${c.id}'),
-                          tooltip: 'Remove',
-                          icon: const Icon(Icons.close, size: 18),
-                          onPressed: () => control.remove(c.id),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              key: Key('chapter-quiz-${c.id}'),
+                              tooltip: 'Quiz me',
+                              icon: const Icon(Icons.quiz_outlined, size: 18),
+                              onPressed: () =>
+                                  startChapterQuiz(context, ref, c),
+                            ),
+                            IconButton(
+                              key: Key('chapter-delete-${c.id}'),
+                              tooltip: 'Remove',
+                              icon: const Icon(Icons.close, size: 18),
+                              onPressed: () => control.remove(c.id),
+                            ),
+                          ],
                         ),
                       ),
                     Align(

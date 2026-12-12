@@ -119,7 +119,9 @@ const helpTopics = <HelpTopic>[
       ['mera study streak']),
   HelpTopic('Today\'s study plan', Icons.track_changes,
       'With exam dates and chapters added, Study shows what to study today '
-          'so every exam is covered in time. Tick each chapter when done.',
+          'so every exam is covered in time, and brings chapters back for '
+          'revision after 3 days. Tick each chapter when done, or tap the '
+          'quiz button to test yourself.',
       ['aaj kya padhu?']),
   HelpTopic('Syllabus', Icons.checklist_outlined,
       'Study → Syllabus: paste each subject\'s chapters, then tap a chapter '

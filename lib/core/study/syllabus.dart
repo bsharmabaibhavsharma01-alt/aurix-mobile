@@ -26,6 +26,7 @@ class Chapter {
     required this.subject,
     required this.name,
     this.state = ChapterState.todo,
+    this.studiedAt,
   });
 
   final String id;
@@ -33,11 +34,29 @@ class Chapter {
   final String name;
   final ChapterState state;
 
-  Chapter copyWith({ChapterState? state}) =>
-      Chapter(id: id, subject: subject, name: name, state: state ?? this.state);
+  /// When it was marked studied (for spaced revision), or null.
+  final DateTime? studiedAt;
 
-  Map<String, Object?> toJson() =>
-      {'id': id, 'subject': subject, 'name': name, 'state': state.name};
+  Chapter copyWith({
+    ChapterState? state,
+    DateTime? studiedAt,
+    bool clearStudiedAt = false,
+  }) =>
+      Chapter(
+        id: id,
+        subject: subject,
+        name: name,
+        state: state ?? this.state,
+        studiedAt: clearStudiedAt ? null : (studiedAt ?? this.studiedAt),
+      );
+
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'subject': subject,
+        'name': name,
+        'state': state.name,
+        if (studiedAt != null) 'studiedAt': studiedAt!.toIso8601String(),
+      };
 
   static Chapter? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -53,6 +72,7 @@ class Chapter {
               .where((s) => s.name == j['state'])
               .firstOrNull ??
           ChapterState.todo,
+      studiedAt: DateTime.tryParse(j['studiedAt'] as String? ?? ''),
     );
   }
 }
@@ -163,7 +183,19 @@ class SyllabusController extends Notifier<List<Chapter>> {
   }
 
   Future<void> setState(String id, ChapterState s) async {
-    state = [for (final c in state) c.id == id ? c.copyWith(state: s) : c];
+    final now = ref.read(studyClockProvider)();
+    state = [
+      for (final c in state)
+        if (c.id != id)
+          c
+        else
+          switch (s) {
+            ChapterState.todo => c.copyWith(state: s, clearStudiedAt: true),
+            ChapterState.done => c.copyWith(state: s, studiedAt: now),
+            ChapterState.revised =>
+              c.copyWith(state: s, studiedAt: c.studiedAt ?? now),
+          },
+    ];
     await _save();
   }
 

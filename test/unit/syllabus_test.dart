@@ -31,6 +31,10 @@ void main() {
     expect(soil!.name, 'Soil Resources');
     await s.markByName('revised Climate', ChapterState.revised);
     expect(await s.markByName('nothing here', ChapterState.done), isNull);
+    final soilNow = c.read(syllabusProvider).firstWhere((x) => x.name == 'Soil Resources');
+    expect(soilNow.studiedAt, DateTime(2026, 12, 14));
+    final saved = Chapter.fromJson(soilNow.toJson())!;
+    expect(saved.studiedAt, DateTime(2026, 12, 14));
     final p = progressOf(c.read(syllabusProvider), 'Geography');
     expect((p.studied, p.revised, p.total), (2, 1, 4));
     expect(percentOf(p), 50);

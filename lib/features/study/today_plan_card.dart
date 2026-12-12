@@ -8,6 +8,7 @@ import '../../core/study/flashcards.dart' show studyClockProvider;
 import '../../core/study/syllabus.dart';
 import '../../core/study/today_plan.dart';
 import '../../core/widgets/aurix_card.dart';
+import 'chapter_quiz.dart';
 
 /// Study → Today's plan: the chapters to study or revise today so every
 /// coming exam is covered in time.
@@ -62,16 +63,29 @@ class TodayPlanCard extends ConsumerWidget {
                       color: s.daysLeft <= 3 ? AurixColors.warning : null,
                     ),
                   ),
-                  trailing: IconButton(
-                    key: Key('plan-done-${s.chapter.id}'),
-                    tooltip: s.revise ? 'Mark revised' : 'Mark studied',
-                    icon: const Icon(Icons.check),
-                    onPressed: () => ref
-                        .read(syllabusProvider.notifier)
-                        .setState(
-                          s.chapter.id,
-                          s.revise ? ChapterState.revised : ChapterState.done,
-                        ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        key: Key('plan-quiz-${s.chapter.id}'),
+                        tooltip: 'Quiz me',
+                        icon: const Icon(Icons.quiz_outlined),
+                        onPressed: () =>
+                            startChapterQuiz(context, ref, s.chapter),
+                      ),
+                      IconButton(
+                        key: Key('plan-done-${s.chapter.id}'),
+                        tooltip: s.revise ? 'Mark revised' : 'Mark studied',
+                        icon: const Icon(Icons.check),
+                        onPressed: () =>
+                            ref.read(syllabusProvider.notifier).setState(
+                                  s.chapter.id,
+                                  s.revise
+                                      ? ChapterState.revised
+                                      : ChapterState.done,
+                                ),
+                      ),
+                    ],
                   ),
                 ),
               ),

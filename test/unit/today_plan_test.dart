@@ -54,6 +54,30 @@ void main() {
         reason: 'more than 45 days away');
   });
 
+  test('Chapters studied 3+ days ago come back for one revision', () {
+    final exams = [
+      Exam(id: 'g', subject: 'Geography', date: DateTime(2027, 1, 20)),
+    ];
+    Chapter done(String id, int daysAgo) => Chapter(
+          id: id,
+          subject: 'Geography',
+          name: id,
+          state: ChapterState.done,
+          studiedAt: DateTime(2026, 12, 28 - daysAgo, 17),
+        );
+    final syllabus = [
+      _c('New1', 'Geography'),
+      done('Old5', 5),
+      done('Old3', 3),
+      done('Old9', 9),
+      done('Fresh', 1),
+    ];
+    final plan = todayPlan(exams, syllabus, now);
+    expect(plan.map((s) => (s.chapter.id, s.revise)),
+        [('New1', false), ('Old9', true), ('Old5', true)],
+        reason: 'two oldest; yesterday\'s chapter waits');
+  });
+
   test('Today plan questions', () {
     expect(asksTodayPlan('aaj kya padhu?'), isTrue);
     expect(asksTodayPlan('What should I study today'), isTrue);
