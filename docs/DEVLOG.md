@@ -2,13 +2,21 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 371–380 — 2026-12-12 (exam reminders)
+
+Built:
+- Adding an exam now has "Remind me a week before and the evening before (8 PM)", ticked by default. It puts two reminders in Planner ("Hindi exam in a week", "Hindi exam tomorrow") that ring like other reminders; times already past are skipped.
+- Removing an exam removes its reminders too.
+
+Status: waiting for CI.
+
 ## V2, Days 361–370 — 2026-12-12 (shareable study report)
 
 Built:
 - Weekly review → "Share study report": a plain text report for a parent or teacher with the last 7 days (focus minutes and streak, tasks, habits), focus by subject, marks against the target, syllabus progress per subject and the coming exams. Parts with nothing in them are left out.
 - It goes through the same "Share your data" check as other sharing, and the phone's share sheet lets you pick the app (WhatsApp, mail and so on). Nothing is sent by AURIX itself.
 
-Status: waiting for CI.
+Status: Built. CI build 52 published AURIX-1.0.52 (395 tests, coverage 91.9%). Not yet verified on a phone.
 
 ## V2, Days 351–360 — 2026-12-12 (spaced revision and chapter quizzes)
 

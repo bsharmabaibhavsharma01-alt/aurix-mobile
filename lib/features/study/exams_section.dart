@@ -12,11 +12,23 @@ class ExamsSection extends ConsumerWidget {
   const ExamsSection({super.key});
 
   Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final r = await showDialog<(String, DateTime)>(
+    final r = await showDialog<(String, DateTime, bool)>(
       context: context,
       builder: (_) => _ExamDialog(today: ref.read(studyClockProvider)()),
     );
-    if (r != null) await ref.read(examsProvider.notifier).add(r.$1, r.$2);
+    if (r == null) return;
+    final control = ref.read(examsProvider.notifier);
+    final exam = await control.add(r.$1, r.$2);
+    if (!r.$3) return;
+    final n = await control.addReminders(exam);
+    if (n > 0 && context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+            content: Text(n == 2
+                ? 'Reminders set for a week before and the evening before.'
+                : 'Reminder set for the evening before.')));
+    }
   }
 
   Future<void> _plan(BuildContext context, WidgetRef ref) async {
@@ -153,6 +165,7 @@ class _ExamDialog extends StatefulWidget {
 class _ExamDialogState extends State<_ExamDialog> {
   final _subject = TextEditingController();
   DateTime? _date;
+  bool _remind = true;
 
   @override
   void dispose() {
@@ -194,6 +207,17 @@ class _ExamDialogState extends State<_ExamDialog> {
               },
             ),
           ),
+          Material(
+            type: MaterialType.transparency,
+            child: CheckboxListTile(
+              key: const Key('exam-remind'),
+              contentPadding: EdgeInsets.zero,
+              value: _remind,
+              onChanged: (v) => setState(() => _remind = v ?? true),
+              title: const Text('Remind me a week before and the evening '
+                  'before (8 PM)'),
+            ),
+          ),
         ],
       ),
       actions: [
@@ -205,7 +229,8 @@ class _ExamDialogState extends State<_ExamDialog> {
           key: const Key('exam-save'),
           onPressed: _subject.text.trim().isEmpty || _date == null
               ? null
-              : () => Navigator.pop(context, (_subject.text.trim(), _date!)),
+              : () => Navigator.pop(
+                  context, (_subject.text.trim(), _date!, _remind)),
           child: const Text('Add'),
         ),
       ],

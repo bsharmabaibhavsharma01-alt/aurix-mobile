@@ -1,10 +1,12 @@
 import 'package:aurix/core/ai/ai_gateway.dart';
 import 'package:aurix/core/planner/planner.dart';
+import 'package:aurix/core/study/exams.dart';
 import 'package:aurix/core/study/flashcards.dart';
 import 'package:aurix/features/chat/chat_controller.dart';
 import 'package:aurix/features/chat/chat_screen.dart';
 import 'package:aurix/features/study/study_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/app_harness.dart';
@@ -85,6 +87,60 @@ void main() {
     await settle(tester);
     expect(find.text('Geography'), findsOneWidget);
     expect(find.textContaining('in 2 days'), findsOneWidget);
+  });
+
+  testWidgets('A new exam sets reminders; removing it removes them',
+      (tester) async {
+    final planner = InMemoryPlannerStore();
+    await pumpScreen(
+      tester,
+      const StudyScreen(),
+      planner: planner,
+      extra: [
+        studyClockProvider.overrideWithValue(() => now),
+        plannerClockProvider.overrideWithValue(() => now),
+      ],
+    );
+    await settle(tester);
+    await scrollTo(tester, find.byKey(const Key('exam-add')));
+    await tester.tap(find.byKey(const Key('exam-add')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('exam-subject')), 'Hindi');
+    await tester.tap(find.byKey(const Key('exam-date')));
+    await settle(tester);
+    // Calendar opens on December 2026; go to January and pick the 10th.
+    await tester.tap(find.byTooltip('Next month'));
+    await settle(tester);
+    await tester.tap(find.text('10'));
+    await tester.tap(find.text('OK'));
+    await settle(tester);
+    expect(
+      tester
+          .widget<CheckboxListTile>(find.byKey(const Key('exam-remind')))
+          .value,
+      isTrue,
+    );
+    await tester.tap(find.byKey(const Key('exam-save')));
+    await _flush(tester);
+    expect(
+      planner.items.map((i) => (i.title, i.due)),
+      unorderedEquals([
+        ('Hindi exam in a week', DateTime(2027, 1, 3, 20)),
+        ('Hindi exam tomorrow', DateTime(2027, 1, 9, 20)),
+      ]),
+    );
+    expect(planner.items.every((i) => i.kind == PlanKind.reminder), isTrue);
+    expect(find.textContaining('week before and the evening before'),
+        findsOneWidget);
+
+    final c =
+        ProviderScope.containerOf(tester.element(find.byType(StudyScreen)));
+    final id = c.read(examsProvider).single.id;
+    await tester.ensureVisible(find.byKey(Key('exam-delete-$id')));
+    await settle(tester);
+    await tester.tap(find.byKey(Key('exam-delete-$id')));
+    await _flush(tester);
+    expect(planner.items, isEmpty);
   });
 
   testWidgets('"next exam kab hai" answers from the saved dates',

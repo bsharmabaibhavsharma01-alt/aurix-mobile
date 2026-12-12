@@ -88,6 +88,9 @@ List<(DateTime, String)> revisionPlan(
   return plan;
 }
 
+/// Notes that tie a Planner reminder to an exam.
+String examReminderNote(String examId) => 'Exam reminder · $examId';
+
 final examsProvider =
     NotifierProvider<ExamsController, List<Exam>>(ExamsController.new);
 
@@ -133,6 +136,43 @@ class ExamsController extends Notifier<List<Exam>> {
   Future<void> remove(String id) async {
     state = state.where((e) => e.id != id).toList();
     await _save();
+    // Its reminders go too.
+    final planner = ref.read(plannerProvider.notifier);
+    await planner.ready();
+    for (final i in [...ref.read(plannerProvider)]) {
+      if (i.notes == examReminderNote(id)) await planner.remove(i.id);
+    }
+  }
+
+  /// Adds reminders for [exam]: 8 PM a week before and 8 PM the evening
+  /// before, skipping times already past or already set. Returns how many
+  /// were added.
+  Future<int> addReminders(Exam exam) async {
+    final now = ref.read(studyClockProvider)();
+    final planner = ref.read(plannerProvider.notifier);
+    await planner.ready();
+    final have = {
+      for (final i in ref.read(plannerProvider))
+        if (i.notes == examReminderNote(exam.id)) i.due,
+    };
+    var added = 0;
+    for (final (daysBefore, title) in [
+      (7, '${exam.subject} exam in a week'),
+      (1, '${exam.subject} exam tomorrow'),
+    ]) {
+      final at = DateTime(
+          exam.day.year, exam.day.month, exam.day.day - daysBefore, 20);
+      if (!at.isAfter(now) || have.contains(at)) continue;
+      await planner.add(planner.draft(
+        title,
+        kind: PlanKind.reminder,
+        due: at,
+        hasTime: true,
+        notes: examReminderNote(exam.id),
+      ));
+      added++;
+    }
+    return added;
   }
 
   /// Adds the revision plan to Planner as tasks ("Revise English"),
