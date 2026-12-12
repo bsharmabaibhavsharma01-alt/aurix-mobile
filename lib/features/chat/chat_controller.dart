@@ -15,6 +15,7 @@ import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
 import '../../core/money/money.dart';
 import '../../core/study/exams.dart';
+import '../../core/review/weekly_review.dart';
 import '../../core/phone/contacts.dart';
 import '../../core/planner/phone_calendar.dart';
 import '../../core/phone/phone_actions.dart';
@@ -167,6 +168,17 @@ class ChatController extends Notifier<ChatState> {
       _localAnswer(
         '${phone.label}${phone.text.isEmpty ? '' : ': "${phone.text}"'}\n'
         '${_say('Tap **Open** below. AURIX fills it in; you press Call or Send yourself.', 'Neeche **Open** dabao. AURIX sab bhar dega; Call ya Send aap khud dabana.', 'नीचे **Open** दबाइए। AURIX सब भर देगा; Call या Send आप खुद दबाइए।')}',
+      );
+      return;
+    }
+    if (RegExp(r'weekly review|week (?:kaisa|kaisi)|how was my week|is hafte ka (?:review|hisab)|hafte ka review|meri week',
+            caseSensitive: false)
+        .hasMatch(limited)) {
+      final lines = weekHighlights(ref.read(weekStatsProvider));
+      _localAnswer(
+        '${_say('Your last 7 days:', 'Pichhle 7 din:', 'पिछले 7 दिन:')}\n'
+        '${lines.map((l) => '- $l').join('\n')}\n'
+        '${_say('More → Weekly review has a chart and tips for next week.', 'More → Weekly review mein chart aur agle hafte ke tips hain.', 'More → Weekly review में चार्ट और अगले हफ़्ते के सुझाव हैं।')}',
       );
       return;
     }

@@ -82,6 +82,11 @@ const helpTopics = <HelpTopic>[
       'Habits with days, streaks and a daily reminder; goals with progress. '
           'More → Goals and productivity.',
       ['Read 20 pages, Mon to Fri, 9 PM']),
+  HelpTopic('Weekly review', Icons.insights_outlined,
+      'More → Weekly review shows your last 7 days: tasks done, focus '
+          'minutes, habits and spending, with a chart. "Tips for next week" '
+          'asks the AI using only these numbers.',
+      ['How was my week?']),
   HelpTopic('Money', Icons.account_balance_wallet_outlined,
       'Tell AURIX what you spent or earned and it sorts it by category and '
           'month. More → Money shows totals, where the money went and a '

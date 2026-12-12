@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 261–270 — 2026-12-12 (weekly review)
+
+Built:
+- More → Weekly review: the last 7 days (today included) — tasks finished, focus minutes, habits done out of the habit days, the best streak, overdue items, and money spent compared with the week before. A small chart shows tasks and focus sessions for each day.
+- "Tips for next week" asks the AI for three tips using only these numbers (no task names, notes or amounts per item); without a free key it says how to add one.
+- "how was my week?" / "is hafte ka review" in Chat gives the same summary.
+
+Status: waiting for CI.
+
 ## V2, Days 251–260 — 2026-12-12 (exams and revision plan)
 
 Built:
@@ -9,7 +18,7 @@ Built:
 - Make revision plan: a day-by-day plan up to the last exam goes into Planner as tasks ("Revise English"), after a preview of how many. The day before an exam is for that subject only, exam days stay free, other days take the two nearest subjects in turns. Pressing it again adds only what is missing.
 - Home's Today card shows the next exam; "next exam kab hai?" in Chat lists the coming exams.
 
-Status: waiting for CI.
+Status: Built. CI build 41 published AURIX-1.0.41 (332 tests, coverage 91.4%). Not yet verified on a phone.
 
 Phone check: add the preboard dates, make the plan, and check Planner shows a revision task each day.
 

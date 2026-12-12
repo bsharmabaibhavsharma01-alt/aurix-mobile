@@ -27,6 +27,7 @@ import '../features/routines/routines_screen.dart';
 import '../features/diagnostics/problems_screen.dart';
 import '../features/help/help_screen.dart';
 import '../features/money/money_screen.dart';
+import '../features/review/review_screen.dart';
 
 /// Screen addresses used with context.go / context.push.
 abstract final class AurixRoutes {
@@ -52,6 +53,7 @@ abstract final class AurixRoutes {
   static const String problems = '/problems';
   static const String help = '/help';
   static const String money = '/money';
+  static const String review = '/review';
 }
 
 /// How long the animated splash stays. Tests override it with a short time.
@@ -206,6 +208,11 @@ GoRouter buildRouter({
         path: AurixRoutes.docs,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const DocsScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.review,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const ReviewScreen(),
       ),
       GoRoute(
         path: AurixRoutes.money,
