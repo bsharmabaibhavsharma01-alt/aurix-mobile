@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/docs/doc_text.dart';
 import '../../core/phone/phone_actions.dart';
 import '../../core/safety/safety.dart';
 import '../../core/safety/safety_ui.dart';
@@ -49,7 +53,68 @@ class _SecuritySectionState extends ConsumerState<SecuritySection> {
     try {
       final text = await ref.read(myDataProvider).export();
       if (!mounted) return;
-      await shareSafely(context, ref, text, subject: 'My AURIX data');
+      final now = DateTime.now();
+      String two(int n) => n.toString().padLeft(2, '0');
+      await shareFileSafely(
+        context,
+        ref,
+        'aurix-backup-${now.year}-${two(now.month)}-${two(now.day)}.json',
+        Uint8List.fromList(utf8.encode(text)),
+        subject: 'My AURIX data',
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _restore() async {
+    PickedFile? file;
+    try {
+      file = await ref.read(filePickerProvider).pick();
+    } on DocReadException catch (e) {
+      _say(e.message);
+      return;
+    }
+    if (file == null || !mounted) return;
+    final String text;
+    final RestorePreview preview;
+    try {
+      text = utf8.decode(file.bytes);
+      preview = MyData.preview(text);
+    } on FormatException {
+      _say('That file is not an AURIX data copy.');
+      return;
+    }
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Restore this copy?'),
+        content: Text('It has ${preview.summary}. AURIX adds what is not '
+            'here yet and keeps everything you already have.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            key: const Key('restore-confirm'),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Restore'),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final added = await ref.read(myDataProvider).restore(text);
+      if (mounted) {
+        _say(added == 0
+            ? 'Nothing new: all of it was already here.'
+            : 'Restored $added items.');
+      }
+    } on FormatException {
+      if (mounted) _say('That file is not an AURIX data copy.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -165,6 +230,13 @@ class _SecuritySectionState extends ConsumerState<SecuritySection> {
                     onPressed: _busy ? null : _export,
                   ),
                   AurixButton(
+                    key: const Key('data-restore'),
+                    label: 'Restore from a copy',
+                    icon: Icons.settings_backup_restore,
+                    variant: AurixButtonVariant.ghost,
+                    onPressed: _busy ? null : _restore,
+                  ),
+                  AurixButton(
                     key: const Key('data-wipe'),
                     label: 'Delete everything',
                     icon: Icons.delete_forever_outlined,
@@ -175,8 +247,9 @@ class _SecuritySectionState extends ConsumerState<SecuritySection> {
               ),
               const SizedBox(height: AurixSpacing.sm),
               Text(
-                'The copy is a text file you send with any app you pick. '
-                'Your AI keys are never in it.',
+                'The copy is a file you save or send with any app you pick, '
+                'and you can restore it later on this or a new phone. '
+                'Your AI keys and files are never in it.',
                 style: secondary,
               ),
             ],

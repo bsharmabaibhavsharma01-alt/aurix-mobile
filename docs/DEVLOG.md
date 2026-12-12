@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 271–280 — 2026-12-12 (backup file and restore)
+
+Built:
+- Settings → Lock and data → Copy out my data now shares a file named aurix-backup-YYYY-MM-DD.json (save it to Files or Drive, or send it with any app). It keeps task times, repeats and stars, habit days and reminder times, goal target dates and money categories.
+- Restore from a copy: pick that file, see what it holds, then AURIX adds only what is not on the phone yet (tasks by title and date, decks and cards, habits, goals, money entries, memories and chats). Restoring the same file twice adds nothing twice. AI keys and files are never in the copy.
+- A file that is not an AURIX copy is refused with a plain message.
+
+Status: waiting for CI.
+
 ## V2, Days 261–270 — 2026-12-12 (weekly review)
 
 Built:
@@ -9,7 +18,7 @@ Built:
 - "Tips for next week" asks the AI for three tips using only these numbers (no task names, notes or amounts per item); without a free key it says how to add one.
 - "how was my week?" / "is hafte ka review" in Chat gives the same summary.
 
-Status: waiting for CI.
+Status: Built. CI build 42 published AURIX-1.0.42 (337 tests, coverage 91.6%). Not yet verified on a phone.
 
 ## V2, Days 251–260 — 2026-12-12 (exams and revision plan)
 

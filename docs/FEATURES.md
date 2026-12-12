@@ -44,6 +44,7 @@
 | Android home-screen widget: today's plan, events, habits left | V2, Days 231–240 | Built (CI passed, awaiting phone check) |
 | Money tracker: spent and earned by chat, categories, monthly limit | V2, Days 241–250 | Built (CI passed, awaiting phone check) |
 | Exam countdown and day-by-day revision plan in Planner | V2, Days 251–260 | Built (CI passed, awaiting phone check) |
-| Weekly review with chart and AI tips | V2, Days 261–270 | Built (CI pending) |
+| Weekly review with chart and AI tips | V2, Days 261–270 | Built (CI passed, awaiting phone check) |
+| Backup file and restore (on this or a new phone) | V2, Days 271–280 | Built (CI pending) |
 | iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |

@@ -113,6 +113,11 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Backup and new phone', Icons.settings_backup_restore,
+      'Settings → Lock and data → Copy out my data saves a backup file. '
+          'On a new phone, install AURIX, open Restore from a copy and pick '
+          'that file. Nothing is added twice. Add your AI key again.',
+      []),
   HelpTopic('Something went wrong', Icons.bug_report_outlined,
       'Settings → About → Problem log shows errors AURIX noted. Send the '
           'report with any app.',

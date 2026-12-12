@@ -198,12 +198,23 @@ Future<bool> runPhoneAction(
 /// Shares text with another app through the phone's share sheet.
 abstract interface class TextSharer {
   Future<void> share(String text, {String? subject});
+
+  /// Shares a file, such as a backup, so it can be saved or sent.
+  Future<void> shareFile(String name, Uint8List bytes, {String? subject});
 }
 
 class DeviceTextSharer implements TextSharer {
   @override
   Future<void> share(String text, {String? subject}) =>
       SharePlus.instance.share(ShareParams(text: text, subject: subject));
+
+  @override
+  Future<void> shareFile(String name, Uint8List bytes, {String? subject}) =>
+      SharePlus.instance.share(ShareParams(
+        files: [XFile.fromData(bytes, name: name, mimeType: 'application/json')],
+        fileNameOverrides: [name],
+        subject: subject,
+      ));
 }
 
 final textSharerProvider = Provider<TextSharer>((ref) => DeviceTextSharer());
@@ -231,6 +242,31 @@ Future<void> shareSafely(
     return;
   }
   await ref.read(textSharerProvider).share(text, subject: subject);
+}
+
+/// Shares a file after the same "Share your data" check.
+Future<void> shareFileSafely(
+  BuildContext context,
+  WidgetRef ref,
+  String name,
+  Uint8List bytes, {
+  String? subject,
+}) async {
+  final d = await ref.read(safetyProvider.notifier).check(
+        ActionKind.shareData,
+        detail: name,
+        ask: (_, __) async => true,
+      );
+  if (!passed(d)) {
+    if (context.mounted) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+            content: Text('Sharing is blocked in Settings → Safety.')),
+      );
+    }
+    return;
+  }
+  await ref.read(textSharerProvider).shareFile(name, bytes, subject: subject);
 }
 
 /// A phone action waiting for the user's tap in Chat.

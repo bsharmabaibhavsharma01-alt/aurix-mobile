@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:aurix/app/app.dart';
 import 'package:aurix/app/router.dart';
 import 'package:aurix/app/theme/aurix_theme.dart';
@@ -270,7 +272,13 @@ class NoShortcuts implements AppShortcuts {
 /// Records what would be shared.
 class RecordingSharer implements TextSharer {
   final List<String> shared = [];
+  final List<(String, Uint8List)> files = [];
 
   @override
   Future<void> share(String text, {String? subject}) async => shared.add(text);
+
+  @override
+  Future<void> shareFile(String name, Uint8List bytes,
+          {String? subject}) async =>
+      files.add((name, bytes));
 }

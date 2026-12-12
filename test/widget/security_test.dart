@@ -5,12 +5,14 @@ import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/study/flashcards.dart';
 import 'package:aurix/features/home/home_screen.dart';
+import 'package:aurix/features/settings/my_data.dart';
 import 'package:aurix/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/app_harness.dart';
+import '../support/fake_files.dart';
 import '../support/fake_lock.dart';
 
 final Finder _list = find
@@ -141,15 +143,74 @@ void main() {
     await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)));
     await tester.pump();
-    expect(sharer.shared, hasLength(1));
-    final data = jsonDecode(sharer.shared.single) as Map<String, Object?>;
+    expect(sharer.files, hasLength(1));
+    final (name, bytes) = sharer.files.single;
+    expect(name, matches(RegExp(r'^aurix-backup-\d{4}-\d{2}-\d{2}\.json$')));
+    final text = utf8.decode(bytes);
+    final data = jsonDecode(text) as Map<String, Object?>;
     expect(data['app'], 'AURIX');
     expect(jsonEncode(data['memories']), contains('4 January'));
     expect(jsonEncode(data['planner']), contains('Revise physics'));
     expect(jsonEncode(data['study']), contains('Water'));
     expect(jsonEncode(data['habits']), contains('Read 20 pages'));
     expect(jsonEncode(data['goals']), contains('Score 95%'));
-    expect(sharer.shared.single.toLowerCase(), isNot(contains('api')));
+    expect(text.toLowerCase(), isNot(contains('api')));
+  });
+
+  testWidgets('Restore from a copy brings everything back once',
+      (tester) async {
+    final picker = FakeFilePicker();
+    await pumpScreen(tester, const SettingsScreen(), files: picker);
+    await _seed(tester);
+    final c = _container(tester);
+    String? copy;
+    c.read(myDataProvider).export().then((v) => copy = v);
+    await _flush(tester);
+    expect(copy, isNotNull);
+    var wiped = false;
+    c.read(myDataProvider).wipe().then((_) => wiped = true);
+    await _flush(tester);
+    expect(wiped, isTrue);
+    expect(c.read(memoriesProvider), isEmpty);
+
+    picker.queue.add(textFile('aurix-backup.json', copy!));
+    await scrollTo(tester, find.byKey(const Key('data-restore')),
+        scrollable: _list);
+    await tester.tap(find.byKey(const Key('data-restore')));
+    await _flush(tester);
+    expect(find.textContaining('1 memories, 1 open tasks'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('restore-confirm')));
+    await _flush(tester);
+    expect(c.read(memoriesProvider), hasLength(1));
+    expect(c.read(plannerProvider).single.title, 'Revise physics');
+    expect(c.read(flashcardsProvider).decks.single.name, 'Chemistry');
+    expect(c.read(flashcardsProvider).cards.single.back, 'Water');
+    expect(c.read(goalsProvider).habits.single.name, 'Read 20 pages');
+    expect(c.read(goalsProvider).goals.single.title, 'Score 95%');
+    expect(find.text('Restored 6 items.'), findsOneWidget);
+
+    // The same copy again adds nothing twice.
+    picker.queue.add(textFile('aurix-backup.json', copy!));
+    await tester.tap(find.byKey(const Key('data-restore')));
+    await _flush(tester);
+    await tester.tap(find.byKey(const Key('restore-confirm')));
+    await _flush(tester);
+    expect(c.read(plannerProvider), hasLength(1));
+    expect(c.read(flashcardsProvider).cards, hasLength(1));
+    expect(find.text('Nothing new: all of it was already here.'),
+        findsOneWidget);
+  });
+
+  testWidgets('Restore says so when the file is not an AURIX copy',
+      (tester) async {
+    final picker = FakeFilePicker([textFile('notes.json', '{"a": 1}')]);
+    await pumpScreen(tester, const SettingsScreen(), files: picker);
+    await scrollTo(tester, find.byKey(const Key('data-restore')),
+        scrollable: _list);
+    await tester.tap(find.byKey(const Key('data-restore')));
+    await _flush(tester);
+    expect(find.text('That file is not an AURIX data copy.'), findsOneWidget);
+    expect(find.byKey(const Key('restore-confirm')), findsNothing);
   });
 
   testWidgets('Delete everything asks with counts, then wipes it all',

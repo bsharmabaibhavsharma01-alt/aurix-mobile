@@ -11,7 +11,9 @@ import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/study/flashcards.dart';
+import '../../core/planner/reminders.dart';
 import '../chat/chat_controller.dart';
+import '../chat/chat_message.dart';
 import '../chat/chat_repository.dart';
 
 /// Everything AURIX keeps about you, in one place: count it, copy it out,
@@ -40,6 +42,31 @@ class MyDataCounts {
 
   int get total =>
       chats + memories + plans + cards + files + habitsAndGoals + money;
+}
+
+/// What a backup copy holds.
+class RestorePreview {
+  const RestorePreview({
+    required this.memories,
+    required this.plans,
+    required this.decks,
+    required this.habits,
+    required this.goals,
+    required this.money,
+    required this.chats,
+  });
+
+  final int memories;
+  final int plans;
+  final int decks;
+  final int habits;
+  final int goals;
+  final int money;
+  final int chats;
+
+  String get summary => '$memories memories, $plans open tasks and '
+      'reminders, $decks study decks, $habits habits, $goals goals, '
+      '$money money entries and $chats chats';
 }
 
 class MyData {
@@ -113,6 +140,9 @@ class MyData {
             'kind': p.kind.name,
             if (p.notes.isNotEmpty) 'notes': p.notes,
             if (p.due != null) 'due': p.due!.toIso8601String(),
+            'hasTime': p.hasTime,
+            'repeat': p.repeat.name,
+            'important': p.important,
             'done': p.done,
           },
       ],
@@ -132,13 +162,19 @@ class MyData {
       ],
       'habits': [
         for (final h in goals.habits)
-          {'name': h.name, 'streak': goals.streak(h, DateTime.now())},
+          {
+            'name': h.name,
+            'days': h.days,
+            if (h.remindAt != null) 'remindAt': h.remindAt,
+            'streak': goals.streak(h, DateTime.now()),
+          },
       ],
       'goals': [
         for (final g in goals.goals)
           {
             'title': g.title,
             if (g.why.isNotEmpty) 'why': g.why,
+            if (g.target != null) 'target': g.target!.toIso8601String(),
             'progress': g.progress,
           },
       ],
@@ -149,12 +185,179 @@ class MyData {
             'rupees': m.rupees,
             'type': m.earned ? 'earned' : 'spent',
             'category': m.category.label,
+            'categoryId': m.category.name,
             if (m.note.isNotEmpty) 'note': m.note,
           },
       ],
       'chats': chats,
     };
     return const JsonEncoder.withIndent('  ').convert(data);
+  }
+
+  /// What a backup file holds, before restoring it. Throws
+  /// [FormatException] when it is not an AURIX copy.
+  static RestorePreview preview(String json) {
+    final data = jsonDecode(json);
+    if (data is! Map || data['app'] != 'AURIX') {
+      throw const FormatException('This is not an AURIX data copy.');
+    }
+    int count(String key) => (data[key] is List) ? (data[key] as List).length : 0;
+    return RestorePreview(
+      memories: count('memories'),
+      plans: (data['planner'] as List? ?? const [])
+          .where((p) => p is Map && p['done'] != true)
+          .length,
+      decks: count('study'),
+      habits: count('habits'),
+      goals: count('goals'),
+      money: count('money'),
+      chats: count('chats'),
+    );
+  }
+
+  /// Adds what a backup file holds to what is already here, skipping
+  /// anything that is already saved. Files and AI keys are not in a copy.
+  Future<int> restore(String json) async {
+    preview(json); // checks it is an AURIX copy
+    final data = jsonDecode(json) as Map;
+    await _ready();
+    var added = 0;
+    List<Map> list(String key) =>
+        [for (final x in (data[key] as List? ?? const [])) if (x is Map) x];
+    DateTime? date(Object? v) => v is String ? DateTime.tryParse(v) : null;
+
+    final memories = ref.read(memoriesProvider.notifier);
+    for (final m in list('memories')) {
+      final text = m['text'];
+      if (text is String && await memories.add(text) != null) added++;
+    }
+
+    final planner = ref.read(plannerProvider.notifier);
+    final havePlans = {
+      for (final p in ref.read(plannerProvider)) '${p.title}|${p.due}',
+    };
+    for (final p in list('planner')) {
+      final title = p['title'];
+      if (title is! String || title.trim().isEmpty || p['done'] == true) {
+        continue;
+      }
+      final due = date(p['due']);
+      if (!havePlans.add('$title|$due')) continue;
+      await planner.add(planner.draft(
+        title,
+        kind: PlanKind.values.firstWhere((k) => k.name == p['kind'],
+            orElse: () => PlanKind.task),
+        due: due,
+        hasTime: p['hasTime'] == true && due != null,
+        repeat: RepeatRule.fromName(p['repeat'] as String?),
+        notes: p['notes'] as String? ?? '',
+        important: p['important'] == true,
+      ));
+      added++;
+    }
+
+    final study = ref.read(flashcardsProvider.notifier);
+    for (final d in list('study')) {
+      final name = d['deck'];
+      if (name is! String || name.trim().isEmpty) continue;
+      final existing = ref
+          .read(flashcardsProvider)
+          .decks
+          .where((x) => x.name.toLowerCase() == name.toLowerCase())
+          .firstOrNull;
+      final deck = existing ?? await study.addDeck(name);
+      if (existing == null) added++;
+      final have = {
+        for (final c in ref.read(flashcardsProvider).inDeck(deck.id))
+          '${c.front}|${c.back}',
+      };
+      final pairs = <(String, String)>[
+        for (final c in (d['cards'] as List? ?? const []))
+          if (c is Map &&
+              c['front'] is String &&
+              c['back'] is String &&
+              !have.contains('${c['front']}|${c['back']}'))
+            (c['front'] as String, c['back'] as String),
+      ];
+      if (pairs.isNotEmpty) added += await study.addCards(deck.id, pairs);
+    }
+
+    final goals = ref.read(goalsProvider.notifier);
+    final g = ref.read(goalsProvider);
+    final habitNames = {for (final h in g.habits) h.name.toLowerCase()};
+    for (final h in list('habits')) {
+      final name = h['name'];
+      if (name is! String || !habitNames.add(name.toLowerCase())) continue;
+      await goals.addHabit(
+        name,
+        days: h['days'] is int ? h['days'] as int : everyDay,
+        remindAt: h['remindAt'] is int ? h['remindAt'] as int : null,
+      );
+      added++;
+    }
+    final goalTitles = {for (final x in g.goals) x.title.toLowerCase()};
+    for (final x in list('goals')) {
+      final title = x['title'];
+      if (title is! String || !goalTitles.add(title.toLowerCase())) continue;
+      final goal = await goals.addGoal(title,
+          why: x['why'] as String? ?? '', target: date(x['target']));
+      final progress = x['progress'];
+      if (progress is int && progress > 0) {
+        await goals.updateGoal(goal.copyWith(progress: progress.clamp(0, 100)));
+      }
+      added++;
+    }
+
+    final money = ref.read(moneyProvider.notifier);
+    final haveMoney = {
+      for (final m in ref.read(moneyProvider)) '${m.at}|${m.paise}|${m.note}',
+    };
+    for (final m in list('money')) {
+      final at = date(m['at']);
+      final r = m['rupees'];
+      if (at == null || r is! num || r <= 0) continue;
+      final paise = (r * 100).round();
+      final note = m['note'] as String? ?? '';
+      if (!haveMoney.add('$at|$paise|$note')) continue;
+      await money.add(
+        paise,
+        earned: m['type'] == 'earned',
+        note: note,
+        category: MoneyCategory.fromName(m['categoryId'] as String?),
+        at: at,
+      );
+      added++;
+    }
+
+    final repo = ref.read(chatRepositoryProvider);
+    final haveChats = {
+      for (final c in await repo.search('')) c.title,
+    };
+    var n = 0;
+    for (final c in list('chats')) {
+      final title = c['title'];
+      final at = date(c['updated']);
+      if (title is! String || at == null || !haveChats.add(title)) continue;
+      n++;
+      final id = 'c-restored-${at.microsecondsSinceEpoch}-$n';
+      await repo.createConversation(id, title, at);
+      var k = 0;
+      for (final m in (c['messages'] as List? ?? const [])) {
+        if (m is! Map || m['text'] is! String) continue;
+        k++;
+        await repo.saveMessage(
+          id,
+          ChatMessage(
+            id: '$id-$k',
+            author: m['from'] == 'user' ? ChatAuthor.user : ChatAuthor.aurix,
+            text: m['text'] as String,
+            createdAt: date(m['at']) ?? at,
+          ),
+        );
+      }
+      added++;
+    }
+    return added;
   }
 
   /// Deletes chats, memories, plans (and their reminders), study cards,
