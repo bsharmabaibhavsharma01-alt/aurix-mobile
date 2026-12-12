@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 181–190 — 2026-12-12 (Month 7 starts: testing)
+
+Built:
+- Settings → About → Problem log: anything that breaks inside AURIX is noted here, only on this phone (the last 30, newest first, with which part of AURIX failed). Send the report with any app, or clear it. AURIX now keeps running after such an error instead of closing.
+- docs/PHONE_TEST_CHECKLIST.md: every feature to check on each test phone, starting with the OPPO A31 on Android 9.
+- A second end-to-end test of a study day: a reminder by chat lands in Planner and is scheduled, a habit is added, a Study session routine starts the focus timer, App lock asks again after leaving the app.
+
+Status: waiting for CI.
+
 ## Days 161–180 — 2026-12-11 (Month 6 finish: routines and personalisation)
 
 Built (routines, Days 161–170):
@@ -13,7 +22,7 @@ Built (personalisation, Days 171–180):
 - Home → Arrange Home: switch cards on or off and move them up or down (Quick actions, AI brain, Recent chat, Today, Habits and routines, Build progress, Coming to AURIX). Reset puts everything back.
 - New Home card: habits left today with a tick box each, and one-tap buttons for your routines.
 
-Status: waiting for CI.
+Status: Built. In CI build 33 (AURIX-0.1.33.apk, 288 tests, coverage 91.3%; build 28 itself was stopped). Not yet verified on a phone.
 
 Phone check: make a Morning routine for 2 minutes from now, wait for the notification, tap it and check the routine runs.
 

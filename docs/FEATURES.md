@@ -35,6 +35,7 @@
 | Contacts by name, phone calendar sync, home-screen widget | Month 5 | Planned (needs phone permissions and testing on a phone) |
 | Goals and habits: habits with days, streaks and a daily reminder; goals with progress | Days 151–155 | Built (CI passed, awaiting phone check) |
 | App lock (fingerprint, face or phone PIN), hide in recent apps, copy out my data, delete everything | Days 156–160 | Built (CI passed, awaiting phone check) |
-| Routines: steps that run together (Morning, Study session, Wind down or your own), by tap, by chat or from a daily notification | Days 161–170 | Built (CI pending) |
-| Home you can arrange (show, hide, move cards); habits and routines card | Days 171–180 | Built (CI pending) |
-| Testing, optimisation, V1 release | Month 7 | Planned |
+| Routines: steps that run together (Morning, Study session, Wind down or your own), by tap, by chat or from a daily notification | Days 161–170 | Built (CI passed, awaiting phone check) |
+| Home you can arrange (show, hide, move cards); habits and routines card | Days 171–180 | Built (CI passed, awaiting phone check) |
+| Problem log, phone test checklist, end-to-end study-day test | Days 181–190 | Built (CI pending) |
+| Smaller APKs, speed, V1 release | Days 191–210 | Planned |

@@ -343,6 +343,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                       const SizedBox(height: AurixSpacing.md),
                       AurixButton(
+                        key: const Key('settings-problems'),
+                        label: 'Problem log',
+                        icon: Icons.bug_report_outlined,
+                        variant: AurixButtonVariant.ghost,
+                        onPressed: () => context.push(AurixRoutes.problems),
+                      ),
+                      AurixButton(
                         label: 'Open-source licences',
                         icon: Icons.article_outlined,
                         variant: AurixButtonVariant.ghost,
