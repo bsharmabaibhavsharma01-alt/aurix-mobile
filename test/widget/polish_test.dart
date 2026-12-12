@@ -9,7 +9,8 @@ void main() {
   testWidgets('Home offers to continue the latest chat', (tester) async {
     final repo = MemoryChatRepository();
     await tester.runAsync(() async {
-      final t = DateTime(2026, 12, 11, 9);
+      final now = DateTime.now();
+      final t = DateTime(now.year, now.month, now.day, 0, 1);
       await repo.createConversation('c1', 'Preboard plan', t);
       await repo.saveMessage(
         'c1',
