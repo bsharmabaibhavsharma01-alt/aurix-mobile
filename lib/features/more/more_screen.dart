@@ -96,6 +96,13 @@ const List<_MoreItem> _items = [
     route: AurixRoutes.routines,
   ),
   _MoreItem(
+    id: 'help',
+    title: 'Help',
+    subtitle: 'How to use each part of AURIX, with things to try',
+    icon: Icons.help_outline,
+    route: AurixRoutes.help,
+  ),
+  _MoreItem(
     id: 'design',
     title: 'Design system',
     subtitle: 'Colours, text, buttons and cards',
@@ -107,7 +114,7 @@ const List<_MoreItem> _items = [
     title: 'Smart home',
     subtitle: 'Lights, fans and plugs by voice',
     icon: Icons.home_outlined,
-    arrives: 'after V1',
+    arrives: 'V3',
   ),
 ];
 

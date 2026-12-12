@@ -19,12 +19,17 @@ class UpcomingFeature {
 const List<UpcomingFeature> upcomingFeatures = [
   UpcomingFeature(
     title: 'Contacts and phone calendar',
-    arrives: 'Month 7',
+    arrives: 'V2',
     icon: Icons.contacts_outlined,
   ),
   UpcomingFeature(
+    title: 'Home-screen widget',
+    arrives: 'V2',
+    icon: Icons.widgets_outlined,
+  ),
+  UpcomingFeature(
     title: 'Smart home',
-    arrives: 'Month 8, after V1',
+    arrives: 'V3',
     icon: Icons.home_outlined,
   ),
 ];

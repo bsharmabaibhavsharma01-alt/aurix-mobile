@@ -2,16 +2,16 @@
 /// with --dart-define; local builds show the defaults.
 abstract final class BuildInfo {
   static const String version =
-      String.fromEnvironment('AURIX_VERSION', defaultValue: '0.1.0-dev');
+      String.fromEnvironment('AURIX_VERSION', defaultValue: '1.0.0-dev');
   static const String buildNumber =
       String.fromEnvironment('AURIX_BUILD', defaultValue: '0');
 
   /// Development day this build belongs to, and the planned length.
-  static const int devDay = 200;
+  static const int devDay = 210;
   static const int plannedDays = 210;
   static const double progress = devDay / plannedDays;
 
   /// What the next development day delivers (shown on Home).
   static const String nextUp =
-      'Next up: Days 201–210, the V1 release.';
+      'V1 is complete. Next up: V2, contacts, phone calendar and a home-screen widget.';
 }

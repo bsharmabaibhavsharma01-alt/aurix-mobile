@@ -32,11 +32,12 @@
 | Excel and PowerPoint files, today's plan on Home, files in chat | Days 111–120 | Built (CI passed, awaiting phone check) |
 | AI task agent: goal → steps you approve → tasks, reminders, memory, flashcards, web search | Days 121–135 | Built (CI passed, awaiting phone check) |
 | Phone: call, SMS, WhatsApp, email, maps (filled in, you press Send); share answers; icon shortcuts; Done/Snooze on reminders | Days 136–150 | Built (CI passed, awaiting phone check) |
-| Contacts by name, phone calendar sync, home-screen widget | Month 5 | Planned (needs phone permissions and testing on a phone) |
 | Goals and habits: habits with days, streaks and a daily reminder; goals with progress | Days 151–155 | Built (CI passed, awaiting phone check) |
 | App lock (fingerprint, face or phone PIN), hide in recent apps, copy out my data, delete everything | Days 156–160 | Built (CI passed, awaiting phone check) |
 | Routines: steps that run together (Morning, Study session, Wind down or your own), by tap, by chat or from a daily notification | Days 161–170 | Built (CI passed, awaiting phone check) |
 | Home you can arrange (show, hide, move cards); habits and routines card | Days 171–180 | Built (CI passed, awaiting phone check) |
 | Problem log, phone test checklist, end-to-end study-day test | Days 181–190 | Built (CI passed, awaiting phone check) |
-| Smaller APKs (arm64, arm32), faster file reading and long-text view | Days 191–200 | Built (CI pending) |
-| V1 release | Days 201–210 | Planned |
+| Smaller APKs (arm64, arm32), faster file reading and long-text view | Days 191–200 | Built (CI passed, awaiting phone check) |
+| V1: version 1.0, Help screen, release notes, iPhone build check | Days 201–210 | Built (CI pending) |
+| Contacts by name, phone calendar, home-screen widget | V2 | Planned |
+| Smart home | V3 | Planned |

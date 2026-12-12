@@ -3,7 +3,7 @@ description: "AURIX Life Assistant: a personal AI life assistant for Android and
 publish_to: "none"
 
 # The CI build replaces this with 0.1.<run number> (see .github/workflows/build.yml).
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.6.0 <4.0.0"

@@ -71,14 +71,14 @@ void main() {
     expect(_selectedTab(tester), 4);
   });
 
-  testWidgets('Smart home says it comes after V1', (tester) async {
+  testWidgets('Smart home says it comes in V3', (tester) async {
     await pumpAurixApp(tester);
     await tester.tap(find.byKey(const Key('tab-more')));
     await settle(tester);
     await scrollTo(tester, find.byKey(const Key('more-home')));
     await tester.tap(find.byKey(const Key('more-home')));
     await tester.pump();
-    expect(find.text('Smart home arrives in after V1.'), findsOneWidget);
+    expect(find.text('Smart home arrives in V3.'), findsOneWidget);
   });
 
   testWidgets('More opens Goals and habits', (tester) async {

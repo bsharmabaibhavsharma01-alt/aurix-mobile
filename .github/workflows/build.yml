@@ -48,7 +48,7 @@ jobs:
       - name: Version for this build
         id: version
         run: |
-          echo "version=0.1.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           mkdir -p ci-report
           { flutter --version; java -version 2>&1; } | tee ci-report/versions.txt
 

@@ -2,6 +2,19 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 201–210 — 2026-12-12 (V1)
+
+Built:
+- Version 1.0: builds are now numbered 1.0.<build> (APK AURIX-1.0.<build>-arm64.apk and friends).
+- More → Help: how to use every part of AURIX, with things to type or say, and a search box.
+- Coming to AURIX on Home now shows V2 (contacts and phone calendar, home-screen widget) and V3 (smart home).
+- docs/RELEASE_NOTES_V1.md: what V1 does, how to install, what it costs (₹0) and what comes next.
+- This build also runs the iPhone build check on GitHub (unsigned; checks that the iPhone app compiles).
+
+Status: waiting for CI.
+
+V1 summary (Days 1–210): chat, voice, memory, planner and alarms, study tools, files, research and news, AI task agent, phone actions, goals and habits, routines, an arrangeable Home, help, safety, encryption, App lock and a problem log. All pass the automatic tests; none is checked on a phone yet.
+
 ## Days 191–200 — 2026-12-12 (speed and smaller downloads)
 
 Built:
@@ -11,7 +24,7 @@ Built:
 - Fixed a text clean-up step that could take minutes on a file full of spaces.
 - Finding the parts of a file that match a question no longer builds a pattern for every piece.
 
-Status: waiting for CI.
+Status: Built. CI build 35 published AURIX-0.1.35.apk (93 MB) plus the new arm64 (35 MB) and arm32 (31 MB) APKs; 296 tests, coverage 91.3%. Not yet verified on a phone.
 
 ## Days 181–190 — 2026-12-12 (Month 7 starts: testing)
 
