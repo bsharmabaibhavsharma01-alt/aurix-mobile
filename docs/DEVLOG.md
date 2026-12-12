@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 291–300 — 2026-12-12 (study time by subject)
+
+Built:
+- Focus timer → "Studying": pick a subject before you start. The chips list subjects with a coming exam first, then timetable subjects, plus "Other" to type one. Each finished focus session adds its minutes to that subject for the day, and the timer shows today's minutes per subject.
+- Weekly review → "Focus by subject": a bar for each subject this week, "Most studied", and a line for any subject whose exam is within 14 days but got no focus time this week. The AI tips also get these minutes (subject names only, no task names).
+- Chat: "kitna padha is hafte?" / "how much did I study this week?" gives the week's minutes, the split by subject and the exams not studied yet, without the AI.
+
+Status: waiting for CI.
+
 ## V2, Days 281–290 — 2026-12-12 (school timetable)
 
 Built:
@@ -10,7 +19,7 @@ Built:
 - Chat answers "kal ka timetable?", "friday ko kaunsi class hai?" and "next class kaunsi hai?" from the saved timetable, without the AI. "What is a class in Java" is not taken as a timetable question.
 - The backup file now also holds exams and the timetable, restore brings them back, and Delete everything clears them.
 
-Status: waiting for CI.
+Status: Built. CI build 44 published AURIX-1.0.44 (349 tests, coverage 91.5%). Not yet verified on a phone.
 
 ## V2, Days 271–280 — 2026-12-12 (backup file and restore)
 

@@ -113,6 +113,11 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Study time by subject', Icons.timer_outlined,
+      'In the focus timer, pick what you are studying before you start. '
+          'Weekly review shows minutes per subject and flags exams you have '
+          'not studied for yet.',
+      ['kitna padha is hafte?']),
   HelpTopic('Timetable', Icons.schedule,
       'Study → Timetable: pick a day, add each class with its times, and '
           'copy a day to others. Home shows the class now or next.',

@@ -139,6 +139,39 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             ),
             Text('Purple: tasks done · Cyan: focus sessions',
                 style: secondary, textAlign: TextAlign.center),
+            if (s.subjects.isNotEmpty) ...[
+              const SizedBox(height: AurixSpacing.lg),
+              Text('Focus by subject', style: textTheme.titleSmall),
+              const SizedBox(height: AurixSpacing.xs),
+              for (final (name, minutes) in s.subjects.take(6))
+                Padding(
+                  key: Key('review-subject-$name'),
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                          width: 96,
+                          child: Text(name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.bodyMedium)),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            value: minutes / s.subjects.first.$2,
+                            minHeight: 8,
+                            backgroundColor: AurixColors.surfaceHigh,
+                            color: AurixColors.cyan,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AurixSpacing.sm),
+                      Text('$minutes min', style: secondary),
+                    ],
+                  ),
+                ),
+            ],
             const SizedBox(height: AurixSpacing.lg),
             for (final line in weekHighlights(s))
               Padding(
@@ -176,7 +209,9 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               ),
             ),
             const SizedBox(height: 4),
-            Text('Only these numbers are sent to the AI, no task names.',
+            Text(
+                'Only these numbers and subject names are sent to the AI, '
+                'no task names.',
                 style: secondary),
           ],
         ),

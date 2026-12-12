@@ -9,6 +9,8 @@ import '../money/money.dart';
 import '../planner/planner.dart';
 import '../settings/settings_controller.dart';
 import '../study/ai_study.dart';
+import '../study/exams.dart';
+import '../study/subject_time.dart';
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -32,6 +34,8 @@ class WeekStats {
     required this.spent,
     required this.spentWeekBefore,
     required this.overdue,
+    this.subjects = const [],
+    this.neglected = const [],
   });
 
   final List<DateTime> days;
@@ -53,6 +57,12 @@ class WeekStats {
   /// Open items whose time has passed.
   final int overdue;
 
+  /// Focus minutes per subject this week, most first.
+  final List<(String, int)> subjects;
+
+  /// Subjects with an exam in the next 14 days and no focus time this week.
+  final List<String> neglected;
+
   int get totalTasks => tasksDone.fold(0, (a, b) => a + b);
   int get totalFocus => focusMinutes.fold(0, (a, b) => a + b);
   int get habitPercent =>
@@ -64,6 +74,10 @@ class WeekStats {
         'Focus minutes: $totalFocus (by day: ${focusMinutes.join(', ')}).',
         'Habits done: $habitTicks of $habitTarget ($habitPercent%). Best streak: $bestStreak days.',
         'Overdue open tasks: $overdue.',
+        if (subjects.isNotEmpty)
+          'Focus by subject: ${subjects.map((e) => '${e.$1} ${e.$2} min').join(', ')}.',
+        if (neglected.isNotEmpty)
+          'Exams soon with no focus time this week: ${neglected.join(', ')}.',
         'Money spent: ${rupees(spent)} (week before: ${rupees(spentWeekBefore)}).',
       ].join('\n');
 }
@@ -74,6 +88,7 @@ WeekStats weekStats({
   required List<MoneyItem> money,
   required SharedPreferences prefs,
   required DateTime now,
+  List<Exam> exams = const [],
 }) {
   final days = lastSevenDays(now);
   final start = days.first;
@@ -117,6 +132,11 @@ WeekStats weekStats({
     spentWeekBefore:
         spentBetween(start.subtract(const Duration(days: 7)), start),
     overdue: planner.where((i) => isOverdue(i, now)).length,
+    subjects: subjectMinutes(prefs, days),
+    neglected: [
+      for (final e in neglectedExams(exams, subjectMinutes(prefs, days), now))
+        e.subject,
+    ],
   );
 }
 
@@ -126,6 +146,7 @@ final weekStatsProvider = Provider<WeekStats>((ref) => weekStats(
       money: ref.watch(moneyProvider),
       prefs: ref.watch(sharedPreferencesProvider),
       now: ref.watch(plannerClockProvider)(),
+      exams: ref.watch(examsProvider),
     ));
 
 /// Short plain lines about the week, worked out on the phone.
@@ -138,6 +159,10 @@ List<String> weekHighlights(WeekStats s) {
     else
       'No tasks ticked off this week yet.',
     if (s.totalFocus > 0) '${s.totalFocus} minutes of focus.',
+    if (s.subjects.isNotEmpty)
+      'Most studied: ${s.subjects.first.$1} (${s.subjects.first.$2} min).',
+    if (s.neglected.isNotEmpty)
+      'No focus time yet for ${s.neglected.join(', ')}, with the exam coming soon.',
     if (s.habitTarget > 0)
       'Habits: ${s.habitPercent}% done${s.bestStreak > 1 ? ', best streak ${s.bestStreak} days (${s.bestHabit})' : ''}.',
     if (s.overdue > 0)

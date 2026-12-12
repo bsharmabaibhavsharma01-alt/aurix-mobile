@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../planner/reminders.dart';
 import '../settings/settings_controller.dart';
 import 'flashcards.dart';
+import 'subject_time.dart';
 
 enum FocusPhase { idle, focus, rest }
 
@@ -17,6 +18,7 @@ class FocusState {
     this.restMinutes = 5,
     this.sessionsToday = 0,
     this.minutesToday = 0,
+    this.subject,
   });
 
   final FocusPhase phase;
@@ -30,6 +32,9 @@ class FocusState {
   final int restMinutes;
   final int sessionsToday;
   final int minutesToday;
+
+  /// What this focus session is for ("Maths"), or null.
+  final String? subject;
 
   bool get running => endsAt != null;
   bool get paused => pausedLeft != null;
@@ -56,6 +61,8 @@ class FocusState {
     int? restMinutes,
     int? sessionsToday,
     int? minutesToday,
+    String? subject,
+    bool clearSubject = false,
   }) =>
       FocusState(
         phase: phase ?? this.phase,
@@ -65,6 +72,7 @@ class FocusState {
         restMinutes: restMinutes ?? this.restMinutes,
         sessionsToday: sessionsToday ?? this.sessionsToday,
         minutesToday: minutesToday ?? this.minutesToday,
+        subject: clearSubject ? null : (subject ?? this.subject),
       );
 }
 
@@ -92,7 +100,21 @@ class FocusTimer extends Notifier<FocusState> {
       restMinutes: prefs.getInt('study.restMinutes') ?? 5,
       sessionsToday: prefs.getInt(_dayKey('sessions')) ?? 0,
       minutesToday: prefs.getInt(_dayKey('minutes')) ?? 0,
+      subject: prefs.getString('study.focusSubject'),
     );
+  }
+
+  /// Sets what the next focus sessions are for; null for none.
+  Future<void> setSubject(String? subject) async {
+    final clean = subject?.trim();
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (clean == null || clean.isEmpty) {
+      state = state.copyWith(clearSubject: true);
+      await prefs.remove('study.focusSubject');
+    } else {
+      state = state.copyWith(subject: clean);
+      await prefs.setString('study.focusSubject', clean);
+    }
   }
 
   Future<void> setLengths({int? focus, int? rest}) async {
@@ -164,6 +186,10 @@ class FocusTimer extends Notifier<FocusState> {
       final prefs = ref.read(sharedPreferencesProvider);
       prefs.setInt(_dayKey('sessions'), sessions);
       prefs.setInt(_dayKey('minutes'), minutes);
+      final subject = state.subject;
+      if (subject != null) {
+        addSubjectMinutes(prefs, _now(), subject, state.focusMinutes);
+      }
       state = state.copyWith(sessionsToday: sessions, minutesToday: minutes);
     }
     final next =

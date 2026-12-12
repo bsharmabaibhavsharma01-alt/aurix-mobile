@@ -6,7 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
 import '../../core/study/flashcards.dart';
+import '../../core/settings/settings_controller.dart';
+import '../../core/study/exams.dart';
 import '../../core/study/focus_timer.dart';
+import '../../core/study/subject_time.dart';
+import '../../core/study/timetable.dart';
 import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_button.dart';
 
@@ -37,6 +41,40 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
     });
   }
 
+  Future<void> _otherSubject() async {
+    final controller = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('What are you studying?'),
+        content: TextField(
+          key: const Key('focus-subject-field'),
+          controller: controller,
+          autofocus: true,
+          maxLength: 40,
+          decoration: const InputDecoration(hintText: 'e.g. Geography'),
+          onSubmitted: (v) => Navigator.pop(context, v),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            key: const Key('focus-subject-save'),
+            onPressed: () => Navigator.pop(context, controller.text),
+            child: const Text('Use'),
+          ),
+        ],
+      ),
+    );
+    // The dialog may still be closing, so the controller is left to be
+    // collected rather than disposed here.
+    if (name != null && name.trim().isNotEmpty) {
+      await ref.read(focusTimerProvider.notifier).setSubject(name);
+    }
+  }
+
   @override
   void dispose() {
     _ticker?.cancel();
@@ -58,6 +96,13 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
     final progress =
         total.inSeconds == 0 ? 0.0 : 1 - left.inSeconds / total.inSeconds;
     final rest = timer.phase == FocusPhase.rest;
+    final subjects = studySubjects(
+      ref.watch(examsProvider),
+      ref.watch(timetableProvider),
+      now,
+    );
+    final todaySubjects =
+        subjectMinutes(ref.watch(sharedPreferencesProvider), [now]);
 
     return Scaffold(
       key: const Key('screen-focus'),
@@ -139,6 +184,39 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
               ),
             ),
             const SizedBox(height: AurixSpacing.lg),
+            Text('Studying', style: textTheme.titleSmall),
+            Wrap(
+              spacing: AurixSpacing.sm,
+              children: [
+                ChoiceChip(
+                  key: const Key('focus-subject-none'),
+                  label: const Text('Anything'),
+                  selected: timer.subject == null,
+                  onSelected: timer.running
+                      ? null
+                      : (_) => control.setSubject(null),
+                ),
+                for (final name in {
+                  ...subjects,
+                  if (timer.subject != null) timer.subject!,
+                })
+                  ChoiceChip(
+                    key: Key('focus-subject-$name'),
+                    label: Text(name),
+                    selected: timer.subject == name,
+                    onSelected: timer.running
+                        ? null
+                        : (_) => control.setSubject(name),
+                  ),
+                ActionChip(
+                  key: const Key('focus-subject-other'),
+                  avatar: const Icon(Icons.add, size: 16),
+                  label: const Text('Other'),
+                  onPressed: timer.running ? null : _otherSubject,
+                ),
+              ],
+            ),
+            const SizedBox(height: AurixSpacing.sm),
             Text('Focus length', style: textTheme.titleSmall),
             Wrap(
               spacing: AurixSpacing.sm,
@@ -183,6 +261,15 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                 color: AurixColors.textSecondary,
               ),
             ),
+            if (todaySubjects.isNotEmpty)
+              Text(
+                todaySubjects.map((e) => '${e.$1} ${e.$2} min').join(' · '),
+                key: const Key('focus-today-subjects'),
+                textAlign: TextAlign.center,
+                style: textTheme.bodySmall?.copyWith(
+                  color: AurixColors.textSecondary,
+                ),
+              ),
             const SizedBox(height: AurixSpacing.sm),
             Text(
               'AURIX rings when time is up, even if you leave the app.',

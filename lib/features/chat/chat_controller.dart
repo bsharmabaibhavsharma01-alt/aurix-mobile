@@ -15,6 +15,7 @@ import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
 import '../../core/money/money.dart';
 import '../../core/study/exams.dart';
+import '../../core/study/subject_time.dart';
 import '../../core/study/timetable.dart';
 import '../../core/review/weekly_review.dart';
 import '../../core/phone/contacts.dart';
@@ -185,6 +186,10 @@ class ChatController extends Notifier<ChatState> {
     }
     if (isExamQuestion(limited) && ref.read(examsProvider).isNotEmpty) {
       _answerExams();
+      return;
+    }
+    if (asksStudyTime(limited)) {
+      _answerStudyTime();
       return;
     }
     final classDay = timetableQuestionDay(limited, _now());
@@ -500,6 +505,46 @@ class ChatController extends Notifier<ChatState> {
     _localAnswer(
       '${_say('Next exam: **${next.subject}** ${whenExam(next, now)}.', 'Agla exam: **${next.subject}**, ${whenExam(next, now)}.', 'अगला एग्ज़ाम: **${next.subject}**, ${whenExam(next, now)}।')}\n$lines',
     );
+  }
+
+  /// "kitna padha is hafte?": focus minutes per subject this week.
+  void _answerStudyTime() {
+    final now = _now();
+    final prefs = ref.read(sharedPreferencesProvider);
+    final days = [
+      for (var i = 6; i >= 0; i--) DateTime(now.year, now.month, now.day - i),
+    ];
+    final bySubject = subjectMinutes(prefs, days);
+    final total = days.fold<int>(
+        0,
+        (a, d) =>
+            a + (prefs.getInt('study.minutes.${d.year}-${d.month}-${d.day}') ?? 0));
+    final today = prefs
+            .getInt('study.minutes.${now.year}-${now.month}-${now.day}') ??
+        0;
+    if (total == 0) {
+      _localAnswer(_say(
+          'No focus sessions in the last 7 days. Study → Focus timer counts them, and you can pick the subject there.',
+          'Pichhle 7 din mein koi focus session nahi. Study → Focus timer mein subject chunkar shuru karo.',
+          'पिछले 7 दिन में कोई फ़ोकस सेशन नहीं। Study → Focus timer में विषय चुनकर शुरू करें।'));
+      return;
+    }
+    final lines = [
+      for (final (name, m) in bySubject.take(8)) '- $name: $m min',
+    ];
+    final neglected =
+        neglectedExams(ref.read(examsProvider), bySubject, now).take(3);
+    _localAnswer([
+      _say('Last 7 days: **$total minutes** of focus ($today today).',
+          'Pichhle 7 din: **$total minute** focus (aaj $today).',
+          'पिछले 7 दिन: **$total मिनट** फ़ोकस (आज $today)।'),
+      ...lines,
+      if (neglected.isNotEmpty)
+        _say(
+            'Exam soon with no focus time yet: ${neglected.map((e) => '${e.subject} (${whenExam(e, now)})').join(', ')}.',
+            'Exam paas hai par abhi tak padhai nahi: ${neglected.map((e) => '${e.subject} (${whenExam(e, now)})').join(', ')}.',
+            'एग्ज़ाम पास है पर अभी तक पढ़ाई नहीं: ${neglected.map((e) => '${e.subject} (${whenExam(e, now)})').join(', ')}।'),
+    ].join('\n'));
   }
 
   /// "kal ka timetable?", "next class?": the timetable saved in Study.
