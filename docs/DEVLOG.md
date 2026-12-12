@@ -2,6 +2,18 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 231–240 — 2026-12-12 (home-screen widget)
+
+Built:
+- Android home-screen widget: long-press the home screen → Widgets → AURIX. It shows today's plan and phone calendar events in time order (up to 5 lines, "+N more" after that) and how many habits are left. Tapping it opens AURIX.
+- AURIX updates the widget whenever a task, reminder, event or habit changes, and Android refreshes it every 30 minutes.
+- Built into AURIX itself (no extra library): AurixWidgetProvider reads the summary AURIX saves.
+- iPhone widgets need a separate WidgetKit part and a signed build; they stay Planned.
+
+Status: waiting for CI.
+
+Phone check: add the AURIX widget, add a reminder for today in AURIX, go back to the home screen and check the widget shows it.
+
 ## V2, Days 221–230 — 2026-12-12 (phone calendar)
 
 Built:
@@ -11,7 +23,7 @@ Built:
 - Read only: AURIX never adds, changes or deletes phone calendar events, and the events stay on the phone (not sent to an AI unless you paste them into a question).
 - Built without an extra library: a small reader in AURIX itself (Android CalendarContract, iPhone EventKit). Android: READ_CALENDAR permission. iPhone: calendar usage text. The iPhone build check runs again for this.
 
-Status: waiting for CI.
+Status: Built. CI build 38 published AURIX-1.0.38 (312 tests, coverage 91.2%); the iPhone build check passed. Not yet verified on a phone.
 
 Phone check: tap Show in Planner, allow Calendar, and check today's Google Calendar events appear with the right times, including an all-day event.
 

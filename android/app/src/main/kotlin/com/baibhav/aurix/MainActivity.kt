@@ -37,6 +37,17 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
 
+        // Home-screen widget (V2): redraw it after AURIX saves a new summary.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aurix/widget")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "refresh") {
+                    AurixWidgetProvider.refresh(applicationContext)
+                    result.success(null)
+                } else {
+                    result.notImplemented()
+                }
+            }
+
         // Phone calendar, read only (V2): today's and coming events in Planner.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "aurix/calendar")
             .setMethodCallHandler { call, result ->

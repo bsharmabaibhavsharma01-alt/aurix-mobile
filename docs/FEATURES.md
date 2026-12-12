@@ -40,6 +40,7 @@
 | Smaller APKs (arm64, arm32), faster file reading and long-text view | Days 191–200 | Built (CI passed, awaiting phone check) |
 | V1: version 1.0, Help screen, release notes, iPhone build check | Days 201–210 | Built (CI passed, awaiting phone check) |
 | Call or message contacts by name | V2, Days 211–220 | Built (CI passed, awaiting phone check) |
-| Phone calendar events in Planner, Home and Chat (read only) | V2, Days 221–230 | Built (CI pending) |
-| Home-screen widget | V2 | Planned |
+| Phone calendar events in Planner, Home and Chat (read only) | V2, Days 221–230 | Built (CI passed, awaiting phone check) |
+| Android home-screen widget: today's plan, events, habits left | V2, Days 231–240 | Built (CI pending) |
+| iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |

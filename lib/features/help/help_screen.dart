@@ -87,7 +87,9 @@ const helpTopics = <HelpTopic>[
           'notification.',
       ['Run my morning routine', 'Study session shuru karo']),
   HelpTopic('Home', Icons.dashboard_customize_outlined,
-      'Tap Arrange Home at the bottom of Home to show, hide and move cards.',
+      'Tap Arrange Home at the bottom of Home to show, hide and move cards. '
+          'On Android, long-press the phone\'s home screen, choose Widgets '
+          'and add AURIX to see today\'s plan without opening the app.',
       []),
   HelpTopic('Safety and privacy', Icons.shield_outlined,
       'Settings → Safety decides what AURIX may do and keeps a log; the '

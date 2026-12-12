@@ -81,4 +81,18 @@ void main() {
     final app = File('ios/Runner/AppDelegate.swift').readAsStringSync();
     expect(app, contains('aurix/calendar'));
   });
+
+  test('The home-screen widget is declared on Android', () {
+    expect(manifest, contains('.AurixWidgetProvider'));
+    expect(manifest, contains('android.appwidget.provider'));
+    expect(File('android/app/src/main/res/xml/aurix_widget_info.xml')
+        .existsSync(), isTrue);
+    final layout = File('android/app/src/main/res/layout/aurix_widget.xml')
+        .readAsStringSync();
+    expect(layout, contains('widget_lines'));
+    final provider = File(
+      'android/app/src/main/kotlin/com/baibhav/aurix/AurixWidgetProvider.kt',
+    ).readAsStringSync();
+    expect(provider, contains('flutter.widget.lines'));
+  });
 }

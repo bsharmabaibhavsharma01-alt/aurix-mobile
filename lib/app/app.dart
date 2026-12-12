@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/phone/app_shortcuts.dart';
 import '../core/planner/reminders.dart';
 import '../core/routines/routines.dart';
+import '../core/widgets_home/home_widget.dart';
 import '../features/security/lock_gate.dart';
 import 'back_button.dart';
 import 'router.dart';
@@ -26,6 +27,12 @@ class _AurixAppState extends ConsumerState<AurixApp> {
   @override
   void initState() {
     super.initState();
+    // Keep the home-screen widget in step with today's plan.
+    ref.listenManual<WidgetSummary>(
+      widgetSummaryProvider,
+      (_, next) => ref.read(widgetSyncProvider).push(next),
+      fireImmediately: true,
+    );
     // A tap on a routine's daily notification opens it and runs it.
     _taps = ref.read(reminderSchedulerProvider).taps.listen((tap) {
       final id = routineIdFromPayload(tap.itemId);

@@ -18,12 +18,7 @@ class UpcomingFeature {
 /// Order follows the roadmap.
 const List<UpcomingFeature> upcomingFeatures = [
   UpcomingFeature(
-    title: 'Contacts and phone calendar',
-    arrives: 'V2',
-    icon: Icons.contacts_outlined,
-  ),
-  UpcomingFeature(
-    title: 'Home-screen widget',
+    title: 'iPhone widget',
     arrives: 'V2',
     icon: Icons.widgets_outlined,
   ),
