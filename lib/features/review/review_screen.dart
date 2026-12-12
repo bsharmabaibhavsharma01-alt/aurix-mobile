@@ -3,7 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme/aurix_colors.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/phone/phone_actions.dart';
+import '../../core/planner/planner.dart';
+import '../../core/review/study_report.dart';
 import '../../core/review/weekly_review.dart';
+import '../../core/study/exams.dart';
+import '../../core/study/marks.dart';
+import '../../core/study/study_streak.dart';
+import '../../core/study/syllabus.dart';
 import '../../core/settings/app_language.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/study/ai_study.dart' show StudyAiException;
@@ -47,6 +54,20 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Future<void> _share(WeekStats s) async {
+    final now = ref.read(plannerClockProvider)();
+    final report = studyReport(
+      week: s,
+      marks: ref.read(marksProvider),
+      target: ref.read(marksTargetProvider),
+      syllabus: ref.read(syllabusProvider),
+      exams: ref.read(examsProvider),
+      streak: studyStreak(ref.read(sharedPreferencesProvider), now),
+      now: now,
+    );
+    await shareSafely(context, ref, report, subject: 'AURIX study report');
   }
 
   @override
@@ -206,6 +227,16 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.tips_and_updates_outlined),
                 label: const Text('Tips for next week'),
+              ),
+            ),
+            const SizedBox(height: AurixSpacing.sm),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                key: const Key('review-share'),
+                onPressed: () => _share(s),
+                icon: const Icon(Icons.ios_share),
+                label: const Text('Share study report'),
               ),
             ),
             const SizedBox(height: 4),

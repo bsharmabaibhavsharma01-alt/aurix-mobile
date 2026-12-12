@@ -113,6 +113,10 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Study report', Icons.ios_share,
+      'More → Weekly review → Share study report makes a short text with '
+          'your week, marks, syllabus and exams to send with any app.',
+      []),
   HelpTopic('Study goal and streak', Icons.local_fire_department_outlined,
       'Set a daily goal in the focus timer. Each day with focus time adds '
           'to your streak; the home widget shows what to study next.',

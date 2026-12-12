@@ -56,4 +56,31 @@ void main() {
     expect(find.textContaining('Your last 7 days', findRichText: true),
         findsOneWidget);
   });
+
+  testWidgets('Share study report sends the plain report', (tester) async {
+    final sharer = RecordingSharer();
+    await pumpScreen(
+      tester,
+      const ReviewScreen(),
+      sharer: sharer,
+      prefs: {
+        ...onboardedPrefs,
+        'marks.v1': '[{"id":"m","subject":"Maths","got":42,"outOf":50,'
+            '"date":"2026-12-10T00:00:00.000"}]',
+      },
+    );
+    await settle(tester);
+    await tester.scrollUntilVisible(
+        find.byKey(const Key('review-share')), 200,
+        scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.byKey(const Key('review-share')));
+    await _flush(tester);
+    if (find.byKey(const Key('gate-confirm')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const Key('gate-confirm')));
+      await _flush(tester);
+    }
+    expect(sharer.shared, hasLength(1));
+    expect(sharer.shared.single, startsWith('AURIX study report'));
+    expect(sharer.shared.single, contains('Maths: 84.0%'));
+  });
 }

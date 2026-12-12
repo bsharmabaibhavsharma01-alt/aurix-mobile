@@ -2,6 +2,14 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 361–370 — 2026-12-12 (shareable study report)
+
+Built:
+- Weekly review → "Share study report": a plain text report for a parent or teacher with the last 7 days (focus minutes and streak, tasks, habits), focus by subject, marks against the target, syllabus progress per subject and the coming exams. Parts with nothing in them are left out.
+- It goes through the same "Share your data" check as other sharing, and the phone's share sheet lets you pick the app (WhatsApp, mail and so on). Nothing is sent by AURIX itself.
+
+Status: waiting for CI.
+
 ## V2, Days 351–360 — 2026-12-12 (spaced revision and chapter quizzes)
 
 Built:
@@ -9,7 +17,7 @@ Built:
 - Today's plan adds up to two revisions of chapters studied 3 or more days ago, oldest first, for subjects with an exam coming, even before every chapter is studied. So what you read on Monday comes back on Thursday.
 - "Quiz me" on each chapter in Today's plan and in Syllabus makes a 5-question AI quiz on "ICSE Class 10 <subject>: <chapter>" and opens it. Without a free AI key it says how to add one.
 
-Status: waiting for CI.
+Status: Built. CI build 51 published AURIX-1.0.51 (392 tests, coverage 91.8%). Not yet verified on a phone.
 
 ## V2, Days 341–350 — 2026-12-12 (daily goal, streak, widget study line)
 
