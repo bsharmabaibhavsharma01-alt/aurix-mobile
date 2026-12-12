@@ -14,9 +14,12 @@ enum PhoneKind { call, sms, whatsapp, email, maps }
 @immutable
 class PhoneAction {
   const PhoneAction(this.kind,
-      {this.to = '', this.text = '', this.subject = ''});
+      {this.to = '', this.text = '', this.subject = '', this.who = ''});
 
   final PhoneKind kind;
+
+  /// The contact's name, when the number came from the phone's contacts.
+  final String who;
 
   /// Phone number, email address or place.
   final String to;
@@ -32,10 +35,12 @@ class PhoneAction {
         PhoneKind.maps => ActionKind.openLink,
       };
 
+  String get _whom => who.isEmpty ? to : '$who ($to)';
+
   String get label => switch (kind) {
-        PhoneKind.call => 'Call $to',
-        PhoneKind.sms => 'Text $to',
-        PhoneKind.whatsapp => to.isEmpty ? 'WhatsApp' : 'WhatsApp $to',
+        PhoneKind.call => 'Call $_whom',
+        PhoneKind.sms => 'Text $_whom',
+        PhoneKind.whatsapp => to.isEmpty ? 'WhatsApp' : 'WhatsApp $_whom',
         PhoneKind.email => 'Email $to',
         PhoneKind.maps => 'Maps: $to',
       };

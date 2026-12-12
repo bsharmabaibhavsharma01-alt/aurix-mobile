@@ -2,6 +2,20 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 211–220 — 2026-12-12 (contacts by name)
+
+V2 runs from Day 211 to Day 420 (Home now shows "Day 220 of 420"), in 10-day parts.
+
+Built:
+- Call or message people by name: "call Papa", "Bittu bhaiya ko call karo", "sms Mummy: dinner ready", "whatsapp Rahul: reaching in 10 min". AURIX finds the number in the phone's contacts and shows the usual card; you press Open, then Call or Send yourself.
+- One exact match is used straight away; several matches are listed so you can say the full name; no match or no number says so.
+- Contacts are read only on the phone, only when you ask for someone by name, and are never sent to an AI. Android asks for the Contacts permission the first time; if you say no, AURIX asks you to type the number.
+- Android: READ_CONTACTS permission. iPhone: contacts usage text.
+
+Status: waiting for CI.
+
+Phone check: allow Contacts, say "call <someone saved>", check the dialer opens with the right number and does not call by itself.
+
 ## Days 201–210 — 2026-12-12 (V1)
 
 Built:
@@ -11,7 +25,7 @@ Built:
 - docs/RELEASE_NOTES_V1.md: what V1 does, how to install, what it costs (₹0) and what comes next.
 - This build also runs the iPhone build check on GitHub (unsigned; checks that the iPhone app compiles).
 
-Status: waiting for CI.
+Status: Built. CI build 36 published AURIX-1.0.36 (arm64 35 MB, arm32 31 MB, full 93 MB); 298 tests, coverage 91.4%; the iPhone build check passed (unsigned). Not yet verified on a phone.
 
 V1 summary (Days 1–210): chat, voice, memory, planner and alarms, study tools, files, research and news, AI task agent, phone actions, goals and habits, routines, an arrangeable Home, help, safety, encryption, App lock and a problem log. All pass the automatic tests; none is checked on a phone yet.
 

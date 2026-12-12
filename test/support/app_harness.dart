@@ -11,6 +11,7 @@ import 'package:aurix/core/docs/doc_text.dart';
 import 'package:aurix/core/goals/goals.dart';
 import 'package:aurix/core/security/app_lock.dart';
 import 'package:aurix/core/phone/app_shortcuts.dart';
+import 'package:aurix/core/phone/contacts.dart';
 import 'package:aurix/core/phone/phone_actions.dart';
 import 'package:aurix/core/docs/documents.dart';
 import 'package:aurix/core/study/flashcards.dart';
@@ -23,6 +24,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_contacts.dart';
 import 'fake_files.dart';
 import 'fake_lock.dart';
 import 'fake_reminders.dart';
@@ -48,6 +50,7 @@ Future<List<Override>> testOverrides({
   AppShortcuts? shortcuts,
   GoalStore? goals,
   DeviceAuth? lock,
+  ContactBook? contacts,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -70,6 +73,7 @@ Future<List<Override>> testOverrides({
     appShortcutsProvider.overrideWithValue(shortcuts ?? NoShortcuts()),
     goalStoreProvider.overrideWithValue(goals ?? InMemoryGoalStore()),
     deviceAuthProvider.overrideWithValue(lock ?? FakeDeviceAuth()),
+    contactBookProvider.overrideWithValue(contacts ?? FakeContactBook()),
     secureScreenProvider.overrideWithValue(FakeSecureScreen()),
     textSharerProvider.overrideWithValue(sharer ?? RecordingSharer()),
     reminderSchedulerProvider.overrideWithValue(
@@ -99,6 +103,7 @@ Future<void> pumpScreen(
   AppShortcuts? shortcuts,
   GoalStore? goals,
   DeviceAuth? lock,
+  ContactBook? contacts,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -120,6 +125,7 @@ Future<void> pumpScreen(
       shortcuts: shortcuts,
       goals: goals,
       lock: lock,
+      contacts: contacts,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -156,6 +162,7 @@ Future<void> pumpAurixApp(
   AppShortcuts? shortcuts,
   GoalStore? goals,
   DeviceAuth? lock,
+  ContactBook? contacts,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -176,6 +183,7 @@ Future<void> pumpAurixApp(
       shortcuts: shortcuts,
       goals: goals,
       lock: lock,
+      contacts: contacts,
       mic: mic,
       speaker: speaker,
       extra: extra,

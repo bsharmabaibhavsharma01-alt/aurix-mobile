@@ -38,6 +38,7 @@
 | Home you can arrange (show, hide, move cards); habits and routines card | Days 171–180 | Built (CI passed, awaiting phone check) |
 | Problem log, phone test checklist, end-to-end study-day test | Days 181–190 | Built (CI passed, awaiting phone check) |
 | Smaller APKs (arm64, arm32), faster file reading and long-text view | Days 191–200 | Built (CI passed, awaiting phone check) |
-| V1: version 1.0, Help screen, release notes, iPhone build check | Days 201–210 | Built (CI pending) |
-| Contacts by name, phone calendar, home-screen widget | V2 | Planned |
+| V1: version 1.0, Help screen, release notes, iPhone build check | Days 201–210 | Built (CI passed, awaiting phone check) |
+| Call or message contacts by name | V2, Days 211–220 | Built (CI pending) |
+| Phone calendar in Planner, home-screen widget | V2 | Planned |
 | Smart home | V3 | Planned |

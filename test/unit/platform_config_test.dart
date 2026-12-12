@@ -62,4 +62,10 @@ void main() {
     final plist = File('ios/Runner/Info.plist').readAsStringSync();
     expect(plist, contains('NSFaceIDUsageDescription'));
   });
+
+  test('Contacts can be read for "call Papa" on Android and iPhone', () {
+    expect(manifest, contains('android.permission.READ_CONTACTS'));
+    final plist = File('ios/Runner/Info.plist').readAsStringSync();
+    expect(plist, contains('NSContactsUsageDescription'));
+  });
 }

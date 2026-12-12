@@ -47,7 +47,9 @@
 				</array>
 			</dict>
 		</dict>
-		<key>NSFaceIDUsageDescription</key>
+		<key>NSContactsUsageDescription</key>
+	<string>AURIX finds a contact's number when you say "call Papa". Contacts stay on your phone.</string>
+	<key>NSFaceIDUsageDescription</key>
 	<string>AURIX uses Face ID to unlock the app when App lock is on.</string>
 	<key>NSMicrophoneUsageDescription</key>
 		<string>AURIX listens when you tap the mic, so you can talk instead of typing.</string>

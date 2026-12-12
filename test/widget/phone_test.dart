@@ -1,5 +1,6 @@
 import 'package:aurix/core/ai/ai_gateway.dart';
 import 'package:aurix/core/phone/app_shortcuts.dart';
+import 'package:aurix/core/phone/contacts.dart';
 import 'package:aurix/core/research/links.dart';
 import 'package:aurix/features/chat/chat_screen.dart';
 import 'package:aurix/features/voice/voice_mode_screen.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/app_harness.dart';
 import '../support/fake_ai.dart';
+import '../support/fake_contacts.dart';
 import '../support/fake_voice.dart';
 
 class FakeLinks implements LinkOpener {
@@ -115,5 +117,48 @@ void main() {
     await tester.tap(find.byKey(const Key('gate-confirm')));
     await settle(tester);
     expect(links.opened.single.toString(), 'tel:112');
+  });
+
+  testWidgets('"call Papa" finds the number in contacts and offers it',
+      (tester) async {
+    final links = FakeLinks();
+    await pumpScreen(
+      tester,
+      const ChatScreen(),
+      contacts: FakeContactBook(const [
+        PhoneContact('Papa', ['+91 98765 43210']),
+        PhoneContact('Rahul Sharma', ['9811111111']),
+        PhoneContact('Rahul Verma', ['9822222222']),
+      ]),
+      extra: [linkOpenerProvider.overrideWithValue(links)],
+    );
+    await say(tester, 'Papa ko call karo');
+    expect(find.byKey(const Key('phone-offer')), findsOneWidget);
+    expect(find.textContaining('Call Papa (+919876543210)'), findsWidgets);
+    await tester.tap(find.byKey(const Key('phone-offer-open')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('gate-confirm')));
+    await settle(tester);
+    expect(links.opened.single.toString(), 'tel:+919876543210');
+
+    await say(tester, 'call Rahul');
+    expect(find.textContaining('More than one contact', findRichText: true),
+        findsOneWidget);
+    await say(tester, 'call Zara');
+    expect(find.textContaining('No contact named', findRichText: true),
+        findsOneWidget);
+  });
+
+  testWidgets('Without contacts permission AURIX asks for the number',
+      (tester) async {
+    await pumpScreen(
+      tester,
+      const ChatScreen(),
+      contacts: FakeContactBook(const [], false),
+    );
+    await say(tester, 'call Papa');
+    expect(find.textContaining('permission to read your contacts',
+        findRichText: true), findsOneWidget);
+    expect(find.byKey(const Key('phone-offer')), findsNothing);
   });
 }

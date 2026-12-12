@@ -67,9 +67,12 @@ const helpTopics = <HelpTopic>[
       ['Plan my preboard revision for the next 2 weeks']),
   HelpTopic('Phone actions', Icons.call_outlined,
       'AURIX opens the phone, Messages, WhatsApp, email or Maps filled in. '
-          'You press Call or Send yourself.',
+          'You press Call or Send yourself. Say a name and AURIX finds the '
+          'number in your contacts, which never leave the phone.',
       [
         'Call 98765 43210',
+        'Papa ko call karo',
+        'sms Mummy: dinner ready',
         'sms 98765 43210 kal milte hain',
         'India Gate ka rasta batao',
       ]),

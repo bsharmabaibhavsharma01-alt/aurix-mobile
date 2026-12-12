@@ -13,6 +13,7 @@ import '../../core/planner/planner.dart';
 import '../../core/planner/when_parser.dart';
 import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
+import '../../core/phone/contacts.dart';
 import '../../core/phone/phone_actions.dart';
 import '../../core/docs/doc_ai.dart';
 import '../../core/docs/documents.dart';
@@ -162,6 +163,11 @@ class ChatController extends Notifier<ChatState> {
         '${phone.label}${phone.text.isEmpty ? '' : ': "${phone.text}"'}\n'
         '${_say('Tap **Open** below. AURIX fills it in; you press Call or Send yourself.', 'Neeche **Open** dabao. AURIX sab bhar dega; Call ya Send aap khud dabana.', 'नीचे **Open** दबाइए। AURIX सब भर देगा; Call या Send आप खुद दबाइए।')}',
       );
+      return;
+    }
+    final person = parseContactRequest(limited);
+    if (person != null) {
+      _answerContact(person);
       return;
     }
     final doc = _docMentioned(limited);
@@ -444,6 +450,46 @@ class ChatController extends Notifier<ChatState> {
       );
     }
     _saveAnswer(answer.id);
+  }
+
+  /// "call Papa": finds the number in the phone's contacts (which never
+  /// leave the phone) and offers the call or message card.
+  Future<void> _answerContact(ContactRequest person) async {
+    final (result, action, people) =
+        await resolveContact(ref.read(contactBookProvider), person);
+    if (!ref.mounted) return;
+    switch (result) {
+      case ContactLookup.found:
+        ref.read(phoneOfferProvider.notifier).offer(action!);
+        _localAnswer(
+          '${action.label}${action.text.isEmpty ? '' : ': "${action.text}"'}\n'
+          '${_say('Tap **Open** below. You press Call or Send yourself.', 'Neeche **Open** dabao. Call ya Send aap khud dabana.', 'नीचे **Open** दबाइए। Call या Send आप खुद दबाइए।')}',
+        );
+      case ContactLookup.many:
+        _localAnswer(
+          '${_say('More than one contact matches "${person.name}":', '"${person.name}" naam ke kai contacts hain:', '"${person.name}" नाम के कई संपर्क हैं:')}\n'
+          '${people.map((p) => '• ${p.name}').join('\n')}\n'
+          '${_say('Say the full name, like "call ${people.first.name}".', 'Poora naam bolo, jaise "call ${people.first.name}".', 'पूरा नाम बोलिए, जैसे "call ${people.first.name}"।')}',
+        );
+      case ContactLookup.none:
+        _localAnswer(_say(
+          'No contact named "${person.name}" on this phone. You can type the number instead.',
+          '"${person.name}" naam ka koi contact nahi mila. Number likh sakte ho.',
+          '"${person.name}" नाम का कोई संपर्क नहीं मिला। नंबर लिख सकते हैं।',
+        ));
+      case ContactLookup.noNumber:
+        _localAnswer(_say(
+          '${people.first.name} has no phone number saved.',
+          '${people.first.name} ka koi number saved nahi hai.',
+          '${people.first.name} का कोई नंबर सेव नहीं है।',
+        ));
+      case ContactLookup.noPermission:
+        _localAnswer(_say(
+          'AURIX needs permission to read your contacts to find "${person.name}". Allow it when asked, or type the number. Contacts stay on your phone.',
+          '"${person.name}" dhoondhne ke liye Contacts ki permission chahiye. Puchhe to Allow karo, ya number likho. Contacts phone par hi rehte hain.',
+          '"${person.name}" ढूंढने के लिए संपर्कों की अनुमति चाहिए। पूछे तो Allow कीजिए, या नंबर लिखिए। संपर्क फ़ोन पर ही रहते हैं।',
+        ));
+    }
   }
 
   /// Runs a routine by name and writes each step's result into one answer.
