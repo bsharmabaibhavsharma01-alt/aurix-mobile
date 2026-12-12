@@ -143,7 +143,15 @@ jobs:
             --dart-define=AURIX_BUILD="${{ github.run_number }}" \
             2>&1 | tee ci-report/build_apk.txt
           cp build/app/outputs/flutter-apk/app-release.apk "AURIX-$VERSION.apk"
-          ls -la "AURIX-$VERSION.apk" | tee -a ci-report/build_apk.txt
+          # Smaller APKs with only one phone chip type each (Days 191–200).
+          flutter build apk --release --split-per-abi \
+            --build-name="$VERSION" --build-number="${{ github.run_number }}" \
+            --dart-define=AURIX_VERSION="$VERSION" \
+            --dart-define=AURIX_BUILD="${{ github.run_number }}" \
+            2>&1 | tee -a ci-report/build_apk.txt
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "AURIX-$VERSION-arm64.apk"
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "AURIX-$VERSION-arm32.apk"
+          ls -la AURIX-*.apk | tee -a ci-report/build_apk.txt
 
       - name: Publish the APK as a GitHub release
         id: release
@@ -155,10 +163,15 @@ jobs:
           target_commitish: ${{ github.sha }}
           prerelease: false
           make_latest: "true"
-          files: AURIX-${{ steps.version.outputs.version }}.apk
+          files: |
+            AURIX-${{ steps.version.outputs.version }}-arm64.apk
+            AURIX-${{ steps.version.outputs.version }}-arm32.apk
+            AURIX-${{ steps.version.outputs.version }}.apk
           body: |
-            **Install on your phone:** tap AURIX-${{ steps.version.outputs.version }}.apk below, then open it.
+            **Install on your phone:** tap **AURIX-${{ steps.version.outputs.version }}-arm64.apk** below (smallest, for almost every phone from 2017 on, including OPPO A31, A51, F19 Pro and F25 Pro), then open it.
+            If the phone says the app is not compatible, use AURIX-${{ steps.version.outputs.version }}-arm32.apk, or AURIX-${{ steps.version.outputs.version }}.apk, which works on every Android phone but is bigger.
             The first time, allow "Install unknown apps" for your browser.
+            Use the same kind of file every time: going back from -arm64 or -arm32 to the big file needs AURIX to be uninstalled first.
 
             Changes: ${{ github.event.head_commit.message }}
 

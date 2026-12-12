@@ -133,12 +133,17 @@ class _DocScreenState extends ConsumerState<DocScreen> {
         MaterialPageRoute<void>(
           builder: (_) => Scaffold(
             appBar: AppBar(title: Text(doc.name)),
+            // Drawn a paragraph at a time, so a long file opens at once
+            // even on a slow phone.
             body: SelectionArea(
-              child: ListView(
+              child: ListView.builder(
+                key: const Key('doc-full-text'),
                 padding: const EdgeInsets.all(AurixSpacing.lg),
-                children: [
-                  Text(doc.text, key: const Key('doc-full-text')),
-                ],
+                itemCount: paragraphs(doc.text).length,
+                itemBuilder: (context, i) => Padding(
+                  padding: const EdgeInsets.only(bottom: AurixSpacing.sm),
+                  child: Text(paragraphs(doc.text)[i]),
+                ),
               ),
             ),
           ),

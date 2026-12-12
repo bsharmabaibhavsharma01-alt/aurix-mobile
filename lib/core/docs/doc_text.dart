@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:xml/xml.dart';
@@ -96,10 +97,30 @@ Future<DocText> extractText(
     throw const DocReadException('This file is bigger than 20 MB.');
   }
   final kind = kindOf(name);
+  if (kind == 'pdf') return _finish(kind, await pdf.read(bytes));
+  if (!_plainKinds.contains(kind)) {
+    throw DocReadException(
+      'AURIX can read PDF, Word, Excel, PowerPoint and text files. '
+      '"${kind.isEmpty ? name : '.$kind'}" files are not supported yet.',
+    );
+  }
+  // Big files are opened on a background thread so the screen keeps
+  // moving on slower phones (Days 191–200).
+  final job = (kind, bytes);
+  return bytes.length > backgroundReadBytes
+      ? compute(_readPlain, job)
+      : _readPlain(job);
+}
+
+/// Files bigger than this are read on a background thread.
+const backgroundReadBytes = 512 * 1024;
+
+const _plainKinds = {'txt', 'md', 'csv', 'json', 'docx', 'xlsx', 'pptx'};
+
+DocText _readPlain((String, Uint8List) job) {
+  final (kind, bytes) = job;
   final DocText result;
   switch (kind) {
-    case 'txt' || 'md' || 'csv' || 'json':
-      result = DocText(utf8.decode(bytes, allowMalformed: true));
     case 'docx':
       result = DocText(docxText(bytes));
     case 'xlsx':
@@ -112,14 +133,13 @@ Future<DocText> extractText(
         ].join('\n\n'),
         pages: slides.length,
       );
-    case 'pdf':
-      result = await pdf.read(bytes);
     default:
-      throw DocReadException(
-        'AURIX can read PDF, Word, Excel, PowerPoint and text files. '
-        '"${kind.isEmpty ? name : '.$kind'}" files are not supported yet.',
-      );
+      result = DocText(utf8.decode(bytes, allowMalformed: true));
   }
+  return _finish(kind, result);
+}
+
+DocText _finish(String kind, DocText result) {
   final clean = tidyText(result.text);
   if (clean.trim().isEmpty) {
     throw DocReadException(
@@ -252,7 +272,10 @@ String docxText(Uint8List bytes) {
 /// Removes extra blank lines and spaces.
 String tidyText(String text) => text
     .replaceAll('\r\n', '\n')
-    .replaceAll(RegExp(r'[ \t]+\n'), '\n')
+    // Line by line: a pattern here took minutes on a file of only spaces.
+    .split('\n')
+    .map((l) => l.trimRight())
+    .join('\n')
     .replaceAll(RegExp(r'\n{3,}'), '\n\n')
     .trim();
 
@@ -323,7 +346,10 @@ String relevantText(String text, String question, {int maxChars = 9000}) {
     final lower = chunks[i].toLowerCase();
     var score = 0.0;
     for (final w in words) {
-      score += RegExp(RegExp.escape(w)).allMatches(lower).length;
+      // Counts matches without building a pattern for every piece.
+      for (var at = lower.indexOf(w); at >= 0; at = lower.indexOf(w, at + 1)) {
+        score++;
+      }
     }
     // A small push for the start of the file, which often says what it is.
     if (i == 0) score += 0.5;
@@ -371,3 +397,17 @@ class DeviceFilePicker implements FilePickerService {
 
 final filePickerProvider =
     Provider<FilePickerService>((ref) => DeviceFilePicker());
+
+String? _lastText;
+List<String> _lastParagraphs = const [];
+
+/// The text split at blank lines, for showing a long file piece by piece.
+/// The last answer is remembered, so a list can ask for it on every row.
+List<String> paragraphs(String text) {
+  if (identical(text, _lastText)) return _lastParagraphs;
+  final parts =
+      text.split(RegExp(r'\n\s*\n')).where((p) => p.trim().isNotEmpty).toList();
+  _lastText = text;
+  _lastParagraphs = parts.isEmpty ? const [''] : parts;
+  return _lastParagraphs;
+}

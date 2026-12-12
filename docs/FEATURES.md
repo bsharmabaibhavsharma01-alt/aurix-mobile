@@ -37,5 +37,6 @@
 | App lock (fingerprint, face or phone PIN), hide in recent apps, copy out my data, delete everything | Days 156–160 | Built (CI passed, awaiting phone check) |
 | Routines: steps that run together (Morning, Study session, Wind down or your own), by tap, by chat or from a daily notification | Days 161–170 | Built (CI passed, awaiting phone check) |
 | Home you can arrange (show, hide, move cards); habits and routines card | Days 171–180 | Built (CI passed, awaiting phone check) |
-| Problem log, phone test checklist, end-to-end study-day test | Days 181–190 | Built (CI pending) |
-| Smaller APKs, speed, V1 release | Days 191–210 | Planned |
+| Problem log, phone test checklist, end-to-end study-day test | Days 181–190 | Built (CI passed, awaiting phone check) |
+| Smaller APKs (arm64, arm32), faster file reading and long-text view | Days 191–200 | Built (CI pending) |
+| V1 release | Days 201–210 | Planned |

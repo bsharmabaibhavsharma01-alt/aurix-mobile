@@ -7,11 +7,11 @@ abstract final class BuildInfo {
       String.fromEnvironment('AURIX_BUILD', defaultValue: '0');
 
   /// Development day this build belongs to, and the planned length.
-  static const int devDay = 190;
+  static const int devDay = 200;
   static const int plannedDays = 210;
   static const double progress = devDay / plannedDays;
 
   /// What the next development day delivers (shown on Home).
   static const String nextUp =
-      'Next up: Days 191–210, smaller APKs, speed and the V1 release.';
+      'Next up: Days 201–210, the V1 release.';
 }

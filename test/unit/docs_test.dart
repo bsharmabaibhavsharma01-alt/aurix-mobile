@@ -159,4 +159,42 @@ void main() {
     await docs.remove(d.id);
     expect(store.docs, isEmpty);
   });
+
+  test('Big files are read on a background thread with the same result',
+      () async {
+    final line = 'Photosynthesis makes food in green leaves.\n\n';
+    final big = Uint8List.fromList(
+        utf8.encode(line * (backgroundReadBytes ~/ line.length + 10)));
+    expect(big.length, greaterThan(backgroundReadBytes));
+    final doc = await extractText('notes.txt', big, pdf: FakePdfReader());
+    expect(doc.text, startsWith('Photosynthesis'));
+    expect(doc.text.length, lessThanOrEqualTo(maxDocChars));
+    await expectLater(
+      extractText('empty.txt',
+          Uint8List.fromList(List.filled(backgroundReadBytes + 5, 32)),
+          pdf: FakePdfReader()),
+      throwsA(isA<DocReadException>()),
+    );
+  });
+
+  test('Long text splits into paragraphs, remembered for the same text', () {
+    const t = 'One\n\nTwo\n  \nThree';
+    final p = paragraphs(t);
+    expect(p, ['One', 'Two', 'Three']);
+    expect(identical(paragraphs(t), p), isTrue);
+    expect(paragraphs(''), ['']);
+  });
+
+  test('Relevant text still picks the matching parts quickly', () {
+    final text = [
+      for (var i = 0; i < 300; i++)
+        i == 150 ? 'Mitochondria is the powerhouse of the cell. ' * 20
+            : 'Filler paragraph number $i about other things. ' * 20,
+    ].join('\n\n');
+    final watch = Stopwatch()..start();
+    final picked = relevantText(text, 'What is mitochondria?', maxChars: 3000);
+    expect(watch.elapsedMilliseconds, lessThan(2000));
+    expect(picked, contains('Mitochondria'));
+    expect(picked.length, lessThanOrEqualTo(3200));
+  });
 }

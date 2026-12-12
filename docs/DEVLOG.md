@@ -2,6 +2,17 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## Days 191–200 — 2026-12-12 (speed and smaller downloads)
+
+Built:
+- Smaller APKs: each release now also has AURIX-<version>-arm64.apk (almost every phone from 2017 on, including the OPPO A31, A51, F19 Pro and F25 Pro) and AURIX-<version>-arm32.apk, next to the full APK (about 93 MB, which works everywhere). Use the same kind of file each time: going from a small one back to the full one needs AURIX uninstalled first.
+- Word, Excel, PowerPoint and text files over 512 KB are opened on a background thread, so the screen does not freeze while AURIX reads them.
+- "Show full text" draws a long file a paragraph at a time, so it opens at once instead of laying out up to 400,000 characters together.
+- Fixed a text clean-up step that could take minutes on a file full of spaces.
+- Finding the parts of a file that match a question no longer builds a pattern for every piece.
+
+Status: waiting for CI.
+
 ## Days 181–190 — 2026-12-12 (Month 7 starts: testing)
 
 Built:
@@ -9,7 +20,7 @@ Built:
 - docs/PHONE_TEST_CHECKLIST.md: every feature to check on each test phone, starting with the OPPO A31 on Android 9.
 - A second end-to-end test of a study day: a reminder by chat lands in Planner and is scheduled, a habit is added, a Study session routine starts the focus timer, App lock asks again after leaving the app.
 
-Status: waiting for CI.
+Status: Built. CI build 34 published AURIX-0.1.34.apk (293 tests, coverage 91.3%). Not yet verified on a phone.
 
 ## Days 161–180 — 2026-12-11 (Month 6 finish: routines and personalisation)
 
