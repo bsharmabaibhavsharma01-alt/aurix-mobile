@@ -77,8 +77,12 @@ class AurixGateway implements AiGateway {
             wrote = true;
             yield AiStarted(engine);
             if (failed != null) {
+              final why = lastError?.message.trim() ?? '';
               yield AiNotice(
-                '${failed.label} could not answer, so ${engine.label} did.',
+                why.isEmpty
+                    ? '${failed.label} could not answer, so ${engine.label} did.'
+                    : '${failed.label} could not answer, so ${engine.label} '
+                        'did. ${failed.label}: $why',
               );
             }
           }
@@ -131,29 +135,47 @@ class AurixGateway implements AiGateway {
               },
             );
 
-  /// Runs [start]; if the model is gone (404 before any text), switches to
-  /// the best model the key can use, remembers it, and tries once more.
+  /// Runs [start]. If the model fails before writing anything because the
+  /// model is gone (404), its free limit is used up (429), it sent an empty
+  /// answer or the server had trouble, tries up to two other models the key
+  /// can use, and remembers the one that answers. A wrong key, no internet
+  /// or a safety block is not a model problem, so those are passed on.
   Stream<String> _withModelSwitch(
     Stream<String> Function() start, {
     required String Function() current,
     required Future<List<String>> Function() list,
     required Future<void> Function(String) use,
   }) async* {
-    var wrote = false;
-    try {
-      await for (final t in start()) {
-        wrote = true;
-        yield t;
+    final tried = <String>{};
+    List<String>? models;
+    while (true) {
+      tried.add(current());
+      var wrote = false;
+      try {
+        await for (final t in start()) {
+          wrote = true;
+          yield t;
+        }
+        return;
+      } on AiException catch (e) {
+        if (wrote || !_modelMayHelp(e) || tried.length >= 3) rethrow;
+        try {
+          models ??= await list();
+        } catch (_) {
+          throw e;
+        }
+        final next = models.where((m) => !tried.contains(m)).firstOrNull;
+        if (next == null) rethrow;
+        await use(next);
       }
-    } on AiException catch (e) {
-      if (wrote || e.statusCode != 404) rethrow;
-      final models = await list();
-      final best = models.where((m) => m != current()).firstOrNull;
-      if (best == null) rethrow;
-      await use(best);
-      yield* start();
     }
   }
+
+  static bool _modelMayHelp(AiException e) =>
+      e.statusCode == 404 ||
+      e.kind == AiErrorKind.rateLimited ||
+      e.kind == AiErrorKind.server ||
+      (e.kind == AiErrorKind.unknown && e.statusCode != null);
 }
 
 final aiGatewayProvider = Provider<AiGateway>((ref) {

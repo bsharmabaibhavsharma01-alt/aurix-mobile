@@ -493,3 +493,11 @@ Phone check for Day 1:
 - Cause: `AnimatedBranchContainer` put the fade-out inside `TickerMode(enabled: active)`. A tab being left had its clock stopped at the same moment, so its fade never ran and it stayed painted above the tab underneath it.
 - Fix: the fade and slide now run outside TickerMode; only the tab's own content is paused when hidden.
 - New test replays the video (Home → Study → More → Home → Study) and checks the old tabs end fully faded out.
+
+## Fix 4 — Gemini key test passes but chat falls back to Groq (12 Dec 2026)
+- Seen on the phone: the AQ key "Test" works (gemini-flash-latest, 20 models), yet every chat says "Gemini could not answer, so Groq did."
+- Changes:
+  - If a Gemini model fails before writing anything (limit used up, empty answer, server trouble, model gone), AURIX tries up to two other Gemini models the key can use and remembers the one that answers. Groq only steps in after that.
+  - Gemini gets at least 8192 output tokens: newer Flash models think first, and thinking counts against this limit, which can leave no words for the answer.
+  - The yellow notice now says why Gemini failed, and an empty answer names Google's finish reason.
+- Status: Built (tests). Needs checking on a phone.

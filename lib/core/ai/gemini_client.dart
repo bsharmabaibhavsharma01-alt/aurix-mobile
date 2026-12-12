@@ -19,6 +19,9 @@ class GeminiClient {
 
   static const String defaultModel = 'gemini-flash-latest';
 
+  /// Room for thinking plus the answer (see [body]).
+  static const int minOutputTokens = 8192;
+
   /// Send the key in the link (?key=) instead of the x-goog-api-key header.
   /// Google's newer "AQ." auth keys are refused in one place by some
   /// accounts, so AURIX tries the other place once and keeps what works.
@@ -75,7 +78,12 @@ class GeminiClient {
       'contents': contents,
       'generationConfig': {
         'temperature': request.temperature,
-        'maxOutputTokens': request.maxOutputTokens,
+        // Newer Flash models "think" first, and thinking counts against
+        // this limit; a small limit left them with no words for the
+        // answer. The reply length setting still keeps answers short.
+        'maxOutputTokens': request.maxOutputTokens < minOutputTokens
+            ? minOutputTokens
+            : request.maxOutputTokens,
       },
     };
   }
@@ -148,6 +156,7 @@ class GeminiClient {
     }
 
     var gotText = false;
+    String? finish;
     try {
       await for (final data in sseData(res.stream)) {
         final Object? json;
@@ -165,6 +174,11 @@ class GeminiClient {
             'different way.',
           );
         }
+        final c = json['candidates'];
+        if (c is List && c.isNotEmpty && c.first is Map) {
+          final r = (c.first as Map)['finishReason'];
+          if (r is String) finish = r;
+        }
         final text = textOf(json);
         if (text.isNotEmpty) {
           gotText = true;
@@ -175,9 +189,11 @@ class GeminiClient {
       throw mapNetworkError('Gemini', e);
     }
     if (!gotText) {
-      throw const AiException(
+      throw AiException(
         AiErrorKind.server,
-        'Gemini sent an empty answer. Try again.',
+        finish == null || finish == 'STOP'
+            ? 'Gemini sent an empty answer. Try again.'
+            : 'Gemini sent an empty answer ($finish). Try again.',
       );
     }
   }

@@ -209,7 +209,8 @@ void main() {
       final events = await g.reply(_ask('Explain GST')).toList();
       expect((events.first as AiStarted).engine, AiEngine.groq);
       expect(events.whereType<AiNotice>().single.message,
-          'Gemini could not answer, so Groq did.');
+          startsWith('Gemini could not answer, so Groq did. Gemini: '));
+      expect(events.whereType<AiNotice>().single.message, contains('limit'));
       expect(
           events.whereType<AiText>().map((e) => e.delta).join(), 'Groq here');
     });

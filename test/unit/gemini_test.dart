@@ -287,6 +287,63 @@ void main() {
       expect((events.last as AiText).delta, 'Hi!');
     });
 
+    test('Free limit used up on one model: another Gemini model answers',
+        () async {
+      final asked = <String>[];
+      final client = GeminiClient(
+        MockClient.streaming((request, _) async {
+          if (request.method == 'GET') {
+            return http.StreamedResponse(
+              Stream.value(utf8.encode(jsonEncode({
+                'models': [
+                  for (final m in [
+                    'gemini-flash-latest',
+                    'gemini-3.8-flash',
+                    'gemini-2.5-flash',
+                  ])
+                    {
+                      'name': 'models/$m',
+                      'supportedGenerationMethods': ['generateContent'],
+                    },
+                ],
+              }))),
+              200,
+            );
+          }
+          asked.add(request.url.pathSegments.last.split(':').first);
+          if (!request.url.path.contains('gemini-2.5-flash')) {
+            return http.StreamedResponse(
+              Stream.value(utf8.encode('{"error":{"message":"quota"}}')),
+              429,
+            );
+          }
+          return http.StreamedResponse(
+            Stream.value(utf8.encode(_sse([_chunk('From 2.5')]))),
+            200,
+          );
+        }),
+      );
+      final gateway = AurixGateway(
+        loadKeys: () async => const AiKeys(gemini: 'AQ.KEY'),
+        gemini: client,
+        prefs: prefs,
+        groq: GroqClient(MockClient((_) async => http.Response('', 500))),
+        offline: () => OfflineBrain(now: DateTime(2026, 12, 11, 9)),
+      );
+      final events = await gateway.reply(_request).toList();
+      expect((events.first as AiStarted).engine, AiEngine.gemini);
+      expect((events.last as AiText).delta, 'From 2.5');
+      expect(asked,
+          ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash']);
+      expect(prefs.getString(geminiModelPrefKey), 'gemini-2.5-flash');
+    });
+
+    test('Thinking models get room for an answer', () {
+      final body = GeminiClient.body(_request);
+      final config = body['generationConfig'] as Map;
+      expect(config['maxOutputTokens'], greaterThanOrEqualTo(8192));
+    });
+
     test('A retired model is replaced by the best available one', () async {
       final calls = <String>[];
       final client = GeminiClient(
