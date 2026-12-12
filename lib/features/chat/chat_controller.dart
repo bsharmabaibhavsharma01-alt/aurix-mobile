@@ -14,6 +14,7 @@ import '../../core/planner/when_parser.dart';
 import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
 import '../../core/money/money.dart';
+import '../../core/study/exams.dart';
 import '../../core/phone/contacts.dart';
 import '../../core/planner/phone_calendar.dart';
 import '../../core/phone/phone_actions.dart';
@@ -167,6 +168,10 @@ class ChatController extends Notifier<ChatState> {
         '${phone.label}${phone.text.isEmpty ? '' : ': "${phone.text}"'}\n'
         '${_say('Tap **Open** below. AURIX fills it in; you press Call or Send yourself.', 'Neeche **Open** dabao. AURIX sab bhar dega; Call ya Send aap khud dabana.', 'नीचे **Open** दबाइए। AURIX सब भर देगा; Call या Send आप खुद दबाइए।')}',
       );
+      return;
+    }
+    if (isExamQuestion(limited) && ref.read(examsProvider).isNotEmpty) {
+      _answerExams();
       return;
     }
     final money = parseMoneyCommand(limited);
@@ -459,6 +464,24 @@ class ChatController extends Notifier<ChatState> {
       );
     }
     _saveAnswer(answer.id);
+  }
+
+  /// "next exam kab hai?": the exam dates saved in Study.
+  void _answerExams() {
+    final now = _now();
+    final coming = upcomingExams(ref.read(examsProvider), now);
+    if (coming.isEmpty) {
+      _localAnswer(_say('No exams coming up in Study.', 'Study mein koi aane wala exam nahi hai.', 'स्टडी में कोई आने वाला एग्ज़ाम नहीं है।'));
+      return;
+    }
+    final next = coming.first;
+    final lines = coming
+        .take(8)
+        .map((e) => '- ${e.subject}: ${e.day.day}/${e.day.month} (${whenExam(e, now)})')
+        .join('\n');
+    _localAnswer(
+      '${_say('Next exam: **${next.subject}** ${whenExam(next, now)}.', 'Agla exam: **${next.subject}**, ${whenExam(next, now)}.', 'अगला एग्ज़ाम: **${next.subject}**, ${whenExam(next, now)}।')}\n$lines',
+    );
   }
 
   /// "spent 200 on books" or "kitna kharcha hua?": the money log on the

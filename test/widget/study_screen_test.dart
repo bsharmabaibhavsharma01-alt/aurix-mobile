@@ -103,11 +103,13 @@ void main() {
       ],
     );
     await settle(tester);
+    await scrollTo(tester, find.byKey(const Key('quiz-start')));
     await tester.tap(find.byKey(const Key('quiz-start')));
     await settle(tester);
     expect(find.textContaining('Write a topic'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('quiz-topic')), 'Refraction');
+    await scrollTo(tester, find.byKey(const Key('quiz-start')));
     await tester.tap(find.byKey(const Key('quiz-start')));
     await settle(tester);
     expect(find.text('Refraction is?'), findsOneWidget);

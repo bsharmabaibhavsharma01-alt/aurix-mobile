@@ -2,6 +2,17 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 251–260 — 2026-12-12 (exams and revision plan)
+
+Built:
+- Study → Exams: add each paper with its date; each shows a countdown ("in 7 days", amber in the last 3 days).
+- Make revision plan: a day-by-day plan up to the last exam goes into Planner as tasks ("Revise English"), after a preview of how many. The day before an exam is for that subject only, exam days stay free, other days take the two nearest subjects in turns. Pressing it again adds only what is missing.
+- Home's Today card shows the next exam; "next exam kab hai?" in Chat lists the coming exams.
+
+Status: waiting for CI.
+
+Phone check: add the preboard dates, make the plan, and check Planner shows a revision task each day.
+
 ## V2, Days 241–250 — 2026-12-12 (money tracker)
 
 Built:
@@ -10,7 +21,7 @@ Built:
 - More → Money: month by month (spent, earned, left), where the money went by category, every entry with delete, an Add button, and a monthly limit with a warning at 80% (also in Chat).
 - Saved in the encrypted database (version 8; older databases upgrade and keep everything). Included in Copy out my data and Delete everything. Amounts are kept in paise so totals are exact.
 
-Status: waiting for CI.
+Status: Built. CI build 40 published AURIX-1.0.40 (325 tests, coverage 91.3%). Not yet verified on a phone.
 
 Phone check: say "spent 50 on chai", open More → Money and check it shows under Food.
 

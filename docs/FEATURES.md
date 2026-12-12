@@ -42,6 +42,7 @@
 | Call or message contacts by name | V2, Days 211–220 | Built (CI passed, awaiting phone check) |
 | Phone calendar events in Planner, Home and Chat (read only) | V2, Days 221–230 | Built (CI passed, awaiting phone check) |
 | Android home-screen widget: today's plan, events, habits left | V2, Days 231–240 | Built (CI passed, awaiting phone check) |
-| Money tracker: spent and earned by chat, categories, monthly limit | V2, Days 241–250 | Built (CI pending) |
+| Money tracker: spent and earned by chat, categories, monthly limit | V2, Days 241–250 | Built (CI passed, awaiting phone check) |
+| Exam countdown and day-by-day revision plan in Planner | V2, Days 251–260 | Built (CI pending) |
 | iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |

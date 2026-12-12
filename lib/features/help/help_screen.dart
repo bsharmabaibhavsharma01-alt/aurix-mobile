@@ -50,8 +50,9 @@ const helpTopics = <HelpTopic>[
       ]),
   HelpTopic('Study', Icons.school_outlined,
       'Focus timer, flashcards with spaced review, and quizzes made by AI or '
-          'from your cards. Open the Study tab.',
-      ['Make 10 flashcards on photosynthesis (in Study)']),
+          'from your cards. Add your exam dates in Study for a countdown and '
+          'a day-by-day revision plan in Planner.',
+      ['Make 10 flashcards on photosynthesis (in Study)', 'Next exam kab hai?']),
   HelpTopic('Files', Icons.description_outlined,
       'Add a PDF, Word, Excel, PowerPoint or text file in More → Files. Get '
           'a summary, key points, questions, flashcards or a quiz, or ask '

@@ -11,6 +11,7 @@ import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_button.dart';
 import '../../core/widgets/aurix_card.dart';
 import 'deck_screen.dart';
+import 'exams_section.dart';
 import 'focus_screen.dart';
 import 'quiz_screen.dart';
 
@@ -126,6 +127,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: AurixSpacing.xl),
+              const ExamsSection(),
               const SizedBox(height: AurixSpacing.xl),
               Row(
                 children: [

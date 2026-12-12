@@ -12,6 +12,7 @@ import '../../core/design/aurix_tokens.dart';
 import '../../core/planner/phone_calendar.dart';
 import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
+import '../../core/study/exams.dart';
 import '../../core/study/focus_timer.dart';
 import '../planner/plan_format.dart';
 import '../chat/chat_controller.dart';
@@ -635,6 +636,7 @@ class _TodayCard extends ConsumerWidget {
     final now = ref.watch(plannerClockProvider)();
     final today = todayItems(ref.watch(plannerProvider), now);
     final events = ref.watch(phoneEventsProvider).on(now);
+    final nextExam = upcomingExams(ref.watch(examsProvider), now).firstOrNull;
     final focus = ref.watch(focusTimerProvider);
     return AurixCard(
       key: const Key('home-today'),
@@ -697,6 +699,15 @@ class _TodayCard extends ConsumerWidget {
                   ],
                 ),
               ),
+          if (nextExam != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                '📝 Next exam: ${nextExam.subject} ${whenExam(nextExam, now)}',
+                key: const Key('home-exam'),
+                style: textTheme.bodySmall,
+              ),
+            ),
           if (events.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
