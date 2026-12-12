@@ -39,6 +39,7 @@
 | Problem log, phone test checklist, end-to-end study-day test | Days 181–190 | Built (CI passed, awaiting phone check) |
 | Smaller APKs (arm64, arm32), faster file reading and long-text view | Days 191–200 | Built (CI passed, awaiting phone check) |
 | V1: version 1.0, Help screen, release notes, iPhone build check | Days 201–210 | Built (CI passed, awaiting phone check) |
-| Call or message contacts by name | V2, Days 211–220 | Built (CI pending) |
-| Phone calendar in Planner, home-screen widget | V2 | Planned |
+| Call or message contacts by name | V2, Days 211–220 | Built (CI passed, awaiting phone check) |
+| Phone calendar events in Planner, Home and Chat (read only) | V2, Days 221–230 | Built (CI pending) |
+| Home-screen widget | V2 | Planned |
 | Smart home | V3 | Planned |

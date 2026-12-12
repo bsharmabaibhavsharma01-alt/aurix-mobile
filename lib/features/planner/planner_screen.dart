@@ -6,6 +6,8 @@ import '../../core/design/aurix_tokens.dart';
 import '../../core/planner/planner.dart';
 import '../../core/widgets/aurix_background.dart';
 import 'calendar_view.dart';
+import 'phone_events.dart';
+import '../../core/planner/phone_calendar.dart';
 import 'plan_editor.dart';
 import 'plan_format.dart';
 
@@ -24,6 +26,15 @@ class PlannerScreen extends ConsumerStatefulWidget {
 class _PlannerScreenState extends ConsumerState<PlannerScreen> {
   PlannerView _view = PlannerView.today;
   DateTime? _calendarDay;
+
+  @override
+  void initState() {
+    super.initState();
+    // Phone calendar events may have changed since last time.
+    Future.microtask(() {
+      if (mounted) ref.read(phoneEventsProvider.notifier).refresh();
+    });
+  }
 
   void _toast(String text, {SnackBarAction? action}) =>
       ScaffoldMessenger.of(context)
@@ -68,16 +79,26 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     final today = todayItems(items, now);
+    final phone = ref.watch(phoneEventsProvider);
+    final todayStart = DateTime(now.year, now.month, now.day);
+    final todayEvents = phone.on(now);
+    final soonEvents = [
+      for (var d = 1; d <= 7; d++)
+        ...phone
+            .on(todayStart.add(Duration(days: d)))
+            .where((e) => !e.on(todayStart.add(Duration(days: d - 1)))),
+    ];
     final upcoming = upcomingItems(items, now);
     final someday = somedayItems(items);
     final done = items.where((i) => i.done).toList();
 
-    Widget list(List<PlanItem> shown, {String? empty, List<Widget>? extra}) =>
+    Widget list(List<PlanItem> shown,
+            {String? empty, List<Widget>? extra, bool hasMore = false}) =>
         ListView(
           key: Key('planner-list-${_view.name}'),
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
           children: [
-            if (shown.isEmpty && (extra == null || extra.isEmpty))
+            if (shown.isEmpty && !hasMore)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 48),
                 child: Text(
@@ -107,7 +128,10 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
           today,
           empty: 'Nothing planned for today.\nTap + or tell AURIX: '
               '"remind me to call Ma at 5 pm".',
+          hasMore: todayEvents.isNotEmpty || someday.isNotEmpty,
           extra: [
+            ...phoneEventsSection(context, ref, todayEvents,
+                title: 'From your phone calendar', offerTurnOn: true),
             if (someday.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
@@ -125,10 +149,17 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
             ],
           ],
         ),
-      PlannerView.upcoming =>
-        list(upcoming, empty: 'Nothing planned after today.'),
+      PlannerView.upcoming => list(
+          upcoming,
+          empty: 'Nothing planned after today.',
+          hasMore: soonEvents.isNotEmpty,
+          extra: phoneEventsSection(context, ref, soonEvents,
+              title: 'Phone calendar, next 7 days', showDay: true),
+        ),
       PlannerView.calendar => CalendarView(
           items: items,
+          eventsOn: phone.on,
+          eventBuilder: (e) => EventTile(event: e),
           now: now,
           selected: _calendarDay ?? DateTime(now.year, now.month, now.day),
           onSelect: (d) => setState(() => _calendarDay = d),
@@ -186,7 +217,11 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                 child: Row(
                   children: [
                     for (final (view, label, count) in [
-                      (PlannerView.today, 'Today', today.length),
+                      (
+                        PlannerView.today,
+                        'Today',
+                        today.length + todayEvents.length,
+                      ),
                       (PlannerView.upcoming, 'Upcoming', upcoming.length),
                       (PlannerView.calendar, 'Calendar', 0),
                       (PlannerView.done, 'Done', done.length),

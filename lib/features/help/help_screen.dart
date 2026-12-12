@@ -41,7 +41,8 @@ const helpTopics = <HelpTopic>[
       ['Remember that my exam starts on 4 January', 'Forget my exam date']),
   HelpTopic('Reminders and alarms', Icons.alarm,
       'Say what and when. Notifications have Done and Snooze buttons. See '
-          'everything in Planner, with a calendar.',
+          'everything in Planner, with a calendar. Tap Show in Planner to '
+          'add your phone calendar\'s events too (read only).',
       [
         'Remind me tomorrow at 5 pm to revise physics',
         'Kal subah 6 baje alarm lagao',

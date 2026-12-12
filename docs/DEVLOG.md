@@ -2,6 +2,19 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 221–230 — 2026-12-12 (phone calendar)
+
+Built:
+- Planner → Today has a "Show" card that adds your phone calendar's events (Google Calendar, Samsung, iCloud…). AURIX asks the phone for permission once.
+- Events show under Today ("From your phone calendar"), under Upcoming (next 7 days) and in the Calendar view, with their time and calendar name. They also count on the Today tab and the calendar dots.
+- Home's Today card shows how many events you have today and the first one; "aaj ka plan kya hai?" in Chat lists them too.
+- Read only: AURIX never adds, changes or deletes phone calendar events, and the events stay on the phone (not sent to an AI unless you paste them into a question).
+- Built without an extra library: a small reader in AURIX itself (Android CalendarContract, iPhone EventKit). Android: READ_CALENDAR permission. iPhone: calendar usage text. The iPhone build check runs again for this.
+
+Status: waiting for CI.
+
+Phone check: tap Show in Planner, allow Calendar, and check today's Google Calendar events appear with the right times, including an all-day event.
+
 ## V2, Days 211–220 — 2026-12-12 (contacts by name)
 
 V2 runs from Day 211 to Day 420 (Home now shows "Day 220 of 420"), in 10-day parts.
@@ -12,7 +25,7 @@ Built:
 - Contacts are read only on the phone, only when you ask for someone by name, and are never sent to an AI. Android asks for the Contacts permission the first time; if you say no, AURIX asks you to type the number.
 - Android: READ_CONTACTS permission. iPhone: contacts usage text.
 
-Status: waiting for CI.
+Status: Built. CI build 37 published AURIX-1.0.37 (304 tests, coverage 91.2%). Not yet verified on a phone.
 
 Phone check: allow Contacts, say "call <someone saved>", check the dialer opens with the right number and does not call by itself.
 

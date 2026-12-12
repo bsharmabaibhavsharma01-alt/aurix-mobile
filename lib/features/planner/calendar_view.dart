@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/aurix_colors.dart';
 import '../../core/planner/planner.dart';
+import '../../core/planner/phone_calendar.dart';
 import '../../core/planner/reminders.dart';
 
 const _monthNames = [
@@ -48,7 +49,13 @@ class CalendarView extends StatefulWidget {
     required this.selected,
     required this.onSelect,
     required this.tileBuilder,
+    this.eventsOn,
+    this.eventBuilder,
   });
+
+  /// Phone calendar events on a day, when shown.
+  final List<CalendarEvent> Function(DateTime day)? eventsOn;
+  final Widget Function(CalendarEvent)? eventBuilder;
 
   final List<PlanItem> items;
   final DateTime now;
@@ -78,6 +85,9 @@ class _CalendarViewState extends State<CalendarView> {
     final today = DateTime(widget.now.year, widget.now.month, widget.now.day);
     final dayItems =
         itemsOn(widget.items, widget.selected).where((i) => !i.done).toList();
+    final dayEvents = widget.eventBuilder == null
+        ? const <CalendarEvent>[]
+        : widget.eventsOn?.call(widget.selected) ?? const <CalendarEvent>[];
 
     return ListView(
       key: const Key('planner-calendar'),
@@ -136,7 +146,8 @@ class _CalendarViewState extends State<CalendarView> {
                     final selected = day == widget.selected;
                     final isToday = day == today;
                     final count =
-                        itemsOn(widget.items, day).where((i) => !i.done).length;
+                        itemsOn(widget.items, day).where((i) => !i.done).length +
+                            (widget.eventsOn?.call(day).length ?? 0);
                     return InkWell(
                       key: Key('calendar-day-$n'),
                       borderRadius: BorderRadius.circular(12),
@@ -176,7 +187,7 @@ class _CalendarViewState extends State<CalendarView> {
             ],
           ),
         const SizedBox(height: 12),
-        if (dayItems.isEmpty)
+        if (dayItems.isEmpty && dayEvents.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Text(
@@ -188,8 +199,10 @@ class _CalendarViewState extends State<CalendarView> {
               ),
             ),
           )
-        else
+        else ...[
           for (final i in dayItems) widget.tileBuilder(i),
+          for (final e in dayEvents) widget.eventBuilder!(e),
+        ],
       ],
     );
   }

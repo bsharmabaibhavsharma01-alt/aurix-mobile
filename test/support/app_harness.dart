@@ -5,6 +5,7 @@ import 'package:aurix/core/safety/safety.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
 import 'package:aurix/core/memory/memory.dart';
+import 'package:aurix/core/planner/phone_calendar.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
 import 'package:aurix/core/docs/doc_text.dart';
@@ -24,6 +25,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_calendar.dart';
 import 'fake_contacts.dart';
 import 'fake_files.dart';
 import 'fake_lock.dart';
@@ -51,6 +53,7 @@ Future<List<Override>> testOverrides({
   GoalStore? goals,
   DeviceAuth? lock,
   ContactBook? contacts,
+  PhoneCalendar? calendar,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -74,6 +77,7 @@ Future<List<Override>> testOverrides({
     goalStoreProvider.overrideWithValue(goals ?? InMemoryGoalStore()),
     deviceAuthProvider.overrideWithValue(lock ?? FakeDeviceAuth()),
     contactBookProvider.overrideWithValue(contacts ?? FakeContactBook()),
+    phoneCalendarProvider.overrideWithValue(calendar ?? FakePhoneCalendar()),
     secureScreenProvider.overrideWithValue(FakeSecureScreen()),
     textSharerProvider.overrideWithValue(sharer ?? RecordingSharer()),
     reminderSchedulerProvider.overrideWithValue(
@@ -104,6 +108,7 @@ Future<void> pumpScreen(
   GoalStore? goals,
   DeviceAuth? lock,
   ContactBook? contacts,
+  PhoneCalendar? calendar,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -126,6 +131,7 @@ Future<void> pumpScreen(
       goals: goals,
       lock: lock,
       contacts: contacts,
+      calendar: calendar,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -163,6 +169,7 @@ Future<void> pumpAurixApp(
   GoalStore? goals,
   DeviceAuth? lock,
   ContactBook? contacts,
+  PhoneCalendar? calendar,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -184,6 +191,7 @@ Future<void> pumpAurixApp(
       goals: goals,
       lock: lock,
       contacts: contacts,
+      calendar: calendar,
       mic: mic,
       speaker: speaker,
       extra: extra,

@@ -14,6 +14,7 @@ import '../../core/planner/when_parser.dart';
 import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
 import '../../core/phone/contacts.dart';
+import '../../core/planner/phone_calendar.dart';
 import '../../core/phone/phone_actions.dart';
 import '../../core/docs/doc_ai.dart';
 import '../../core/docs/documents.dart';
@@ -82,6 +83,7 @@ class ChatController extends Notifier<ChatState> {
     ref.listen(memoriesProvider, (_, __) {});
     ref.listen(plannerProvider, (_, __) {});
     ref.listen(documentsProvider, (_, __) {});
+    ref.listen(phoneEventsProvider, (_, __) {});
     return const ChatState();
   }
 
@@ -531,6 +533,18 @@ class ChatController extends Notifier<ChatState> {
         ],
       PlanListScope.all => items.where((i) => !i.done).toList(),
     };
+    // Phone calendar events (if turned on) for today or tomorrow.
+    final phone = ref.read(phoneEventsProvider);
+    final events = switch (scope) {
+      PlanListScope.today => phone.on(now),
+      PlanListScope.tomorrow => phone.on(tomorrow),
+      PlanListScope.all => const <CalendarEvent>[],
+    };
+    if (shown.isEmpty && events.isNotEmpty) {
+      _localAnswer('${scope == PlanListScope.today ? _say('Today:', 'Aaj:', 'आज:') : _say('Tomorrow:', 'Kal:', 'कल:')}\n'
+          '${events.take(15).map((e) => '- 📅 ${e.title} (${eventTime(e)})').join('\n')}');
+      return true;
+    }
     if (shown.isEmpty) {
       if (scope != PlanListScope.all) return false;
       _localAnswer(_say(
@@ -548,12 +562,15 @@ class ChatController extends Notifier<ChatState> {
         .map((i) => '- ${i.title} (${whenText(i, now)})')
         .join('\n');
     final more = shown.length > 15 ? '\n…and ${shown.length - 15} more.' : '';
+    final fromPhone = events.isEmpty
+        ? ''
+        : '\n${events.take(10).map((e) => '- 📅 ${e.title} (${eventTime(e)})').join('\n')}';
     final head = switch (scope) {
       PlanListScope.today => _say('Today:', 'Aaj:', 'आज:'),
       PlanListScope.tomorrow => _say('Tomorrow:', 'Kal:', 'कल:'),
       PlanListScope.all => _say('Your open items:', 'Baaki kaam:', 'बाकी काम:'),
     };
-    _localAnswer('$head\n$lines$more');
+    _localAnswer('$head\n$lines$more$fromPhone');
     return true;
   }
 

@@ -47,7 +47,11 @@
 				</array>
 			</dict>
 		</dict>
-		<key>NSContactsUsageDescription</key>
+		<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>AURIX shows your calendar events in Planner. They stay on your phone.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>AURIX shows your calendar events in Planner. They stay on your phone.</string>
+	<key>NSContactsUsageDescription</key>
 	<string>AURIX finds a contact's number when you say "call Papa". Contacts stay on your phone.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>AURIX uses Face ID to unlock the app when App lock is on.</string>

@@ -9,6 +9,7 @@ import '../../app/router.dart';
 import '../../app/theme/aurix_colors.dart';
 import '../../core/ai/ai_status.dart';
 import '../../core/design/aurix_tokens.dart';
+import '../../core/planner/phone_calendar.dart';
 import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
 import '../../core/study/focus_timer.dart';
@@ -633,6 +634,7 @@ class _TodayCard extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final now = ref.watch(plannerClockProvider)();
     final today = todayItems(ref.watch(plannerProvider), now);
+    final events = ref.watch(phoneEventsProvider).on(now);
     final focus = ref.watch(focusTimerProvider);
     return AurixCard(
       key: const Key('home-today'),
@@ -652,7 +654,7 @@ class _TodayCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AurixSpacing.md),
-          if (today.isEmpty)
+          if (today.isEmpty && events.isEmpty)
             Text(
               'Nothing planned for today. Tell AURIX "remind me to … at 5 '
               'pm", or add it in Planner.',
@@ -695,6 +697,19 @@ class _TodayCard extends ConsumerWidget {
                   ],
                 ),
               ),
+          if (events.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                '📅 ${events.length == 1 ? '1 event' : '${events.length} events'} '
+                'in your phone calendar, first: ${events.first.title} '
+                '(${eventTime(events.first)})',
+                key: const Key('home-events'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.bodySmall,
+              ),
+            ),
           if (focus.sessionsToday > 0)
             Text(
               'Focus today: ${focus.minutesToday} minutes',

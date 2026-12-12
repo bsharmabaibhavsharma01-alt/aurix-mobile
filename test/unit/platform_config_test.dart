@@ -68,4 +68,17 @@ void main() {
     final plist = File('ios/Runner/Info.plist').readAsStringSync();
     expect(plist, contains('NSContactsUsageDescription'));
   });
+
+  test('Phone calendar can be read on Android and iPhone', () {
+    expect(manifest, contains('android.permission.READ_CALENDAR'));
+    final plist = File('ios/Runner/Info.plist').readAsStringSync();
+    expect(plist, contains('NSCalendarsFullAccessUsageDescription'));
+    expect(plist, contains('NSCalendarsUsageDescription'));
+    final activity = File(
+      'android/app/src/main/kotlin/com/baibhav/aurix/MainActivity.kt',
+    ).readAsStringSync();
+    expect(activity, contains('aurix/calendar'));
+    final app = File('ios/Runner/AppDelegate.swift').readAsStringSync();
+    expect(app, contains('aurix/calendar'));
+  });
 }

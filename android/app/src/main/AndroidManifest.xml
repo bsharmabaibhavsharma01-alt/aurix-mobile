@@ -18,6 +18,8 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <!-- "Call Papa": find the number in the phone's contacts (V2). -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <!-- Phone calendar events in Planner, read only (V2). -->
+    <uses-permission android:name="android.permission.READ_CALENDAR"/>
 
     <!-- allowBackup off: the chat database and keys are encrypted with keys
          that never leave this phone, so a cloud backup could not be read
