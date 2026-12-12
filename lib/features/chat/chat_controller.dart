@@ -18,6 +18,7 @@ import '../../core/study/exams.dart';
 import '../../core/study/homework.dart';
 import '../../core/study/marks.dart';
 import '../../core/study/subject_time.dart';
+import '../../core/study/study_streak.dart';
 import '../../core/study/syllabus.dart';
 import '../../core/study/today_plan.dart';
 import '../../core/study/timetable.dart';
@@ -240,6 +241,22 @@ class ChatController extends Notifier<ChatState> {
     }
     if (isExamQuestion(limited) && ref.read(examsProvider).isNotEmpty) {
       _answerExams();
+      return;
+    }
+    if (asksStreak(limited)) {
+      final prefs = ref.read(sharedPreferencesProvider);
+      final n = studyStreak(prefs, _now());
+      final best = bestStreak(prefs, _now());
+      final goal = ref.read(dailyStudyGoalProvider);
+      final today = focusMinutesOn(prefs, _now());
+      _localAnswer(n == 0
+          ? _say('No study streak yet. One focus session today starts it.',
+              'Abhi koi streak nahi. Aaj ek focus session se shuru hogi.',
+              'अभी कोई स्ट्रीक नहीं। आज एक फ़ोकस सेशन से शुरू होगी।')
+          : _say(
+              '🔥 **$n-day** study streak (best $best). Today: $today of $goal minutes.',
+              '🔥 **$n din** ki study streak (best $best). Aaj: $goal mein se $today minute.',
+              '🔥 **$n दिन** की पढ़ाई स्ट्रीक (सबसे अच्छी $best)। आज: $goal में से $today मिनट।'));
       return;
     }
     if (asksStudyTime(limited)) {

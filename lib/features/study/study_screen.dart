@@ -11,6 +11,8 @@ import '../../core/widgets/aurix_background.dart';
 import '../../core/widgets/aurix_button.dart';
 import '../../core/widgets/aurix_card.dart';
 import 'deck_screen.dart';
+import '../../core/settings/settings_controller.dart';
+import '../../core/study/study_streak.dart';
 import 'exams_section.dart';
 import 'homework_section.dart';
 import 'marks_section.dart';
@@ -87,6 +89,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final focus = ref.watch(focusTimerProvider);
     final cards = ref.watch(flashcardsProvider);
     final now = ref.watch(studyClockProvider)();
+    final goal = ref.watch(dailyStudyGoalProvider);
+    final streak = studyStreak(ref.watch(sharedPreferencesProvider), now);
 
     return Scaffold(
       key: const Key('screen-study'),
@@ -120,6 +124,28 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                                 : '${focus.focusMinutes} min focus, '
                                     '${focus.restMinutes} min break · '
                                     '${focus.sessionsToday} today',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: AurixColors.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              key: const Key('study-goal-bar'),
+                              value: (focus.minutesToday / goal).clamp(0, 1),
+                              minHeight: 6,
+                              backgroundColor: AurixColors.surfaceHigh,
+                              color: focus.minutesToday >= goal
+                                  ? AurixColors.success
+                                  : AurixColors.cyan,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${focus.minutesToday} of $goal min today'
+                            '${streak > 0 ? ' · 🔥 $streak-day streak' : ''}',
+                            key: const Key('study-goal'),
                             style: textTheme.bodySmall?.copyWith(
                               color: AurixColors.textSecondary,
                             ),

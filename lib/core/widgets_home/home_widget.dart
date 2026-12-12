@@ -6,6 +6,10 @@ import '../goals/goals.dart';
 import '../planner/phone_calendar.dart';
 import '../planner/planner.dart';
 import '../settings/settings_controller.dart';
+import '../study/exams.dart';
+import '../study/homework.dart';
+import '../study/syllabus.dart';
+import '../study/today_plan.dart';
 
 /// What the home-screen widget shows.
 @immutable
@@ -37,6 +41,7 @@ WidgetSummary widgetSummary({
   required List<CalendarEvent> events,
   required GoalsState goals,
   required DateTime now,
+  String? studyLine,
 }) {
   final timed = <(DateTime?, String)>[
     for (final i in todayItems(planner, now))
@@ -54,10 +59,11 @@ WidgetSummary widgetSummary({
     for (final h in goals.habits)
       if (h.on(now) && !goals.checked(h.id, now)) h.name,
   ];
+  final room = 5 - (habitsLeft.isEmpty ? 0 : 1) - (studyLine == null ? 0 : 1);
   final lines = <String>[
-    for (final t in timed.take(habitsLeft.isEmpty ? 5 : 4)) t.$2,
-    if (timed.length > (habitsLeft.isEmpty ? 5 : 4))
-      '+${timed.length - (habitsLeft.isEmpty ? 5 : 4)} more',
+    for (final t in timed.take(room)) t.$2,
+    if (timed.length > room) '+${timed.length - room} more',
+    if (studyLine != null) studyLine,
     if (habitsLeft.isNotEmpty)
       habitsLeft.length == 1
           ? '🔥 Habit left: ${habitsLeft.first}'
@@ -97,10 +103,40 @@ class ChannelWidgetSync implements WidgetSync {
 final widgetSyncProvider =
     Provider<WidgetSync>((ref) => ChannelWidgetSync(ref));
 
-/// The current summary; changes whenever plans, events or habits change.
-final widgetSummaryProvider = Provider<WidgetSummary>((ref) => widgetSummary(
-      planner: ref.watch(plannerProvider),
-      events: ref.watch(phoneEventsProvider).events,
-      goals: ref.watch(goalsProvider),
-      now: ref.watch(plannerClockProvider)(),
-    ));
+/// One line about studying for the widget: today's first chapter and
+/// homework due by tomorrow, or null when there is neither.
+String? studyWidgetLine({
+  required List<PlanStep> plan,
+  required List<PlanItem> planner,
+  required DateTime now,
+}) {
+  final tomorrow = DateTime(now.year, now.month, now.day + 1);
+  final hw = openHomework(planner)
+      .where((i) => i.due != null && !i.due!.isAfter(tomorrow))
+      .length;
+  final parts = [
+    if (plan.isNotEmpty)
+      '🎯 ${plan.first.revise ? 'Revise' : 'Study'} ${plan.first.chapter.name}',
+    if (hw > 0) '📚 $hw homework due',
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
+/// The current summary; changes whenever plans, events, habits or the
+/// study plan change.
+final widgetSummaryProvider = Provider<WidgetSummary>((ref) {
+  final now = ref.watch(plannerClockProvider)();
+  final planner = ref.watch(plannerProvider);
+  return widgetSummary(
+    planner: planner,
+    events: ref.watch(phoneEventsProvider).events,
+    goals: ref.watch(goalsProvider),
+    now: now,
+    studyLine: studyWidgetLine(
+      plan: todayPlan(
+          ref.watch(examsProvider), ref.watch(syllabusProvider), now),
+      planner: planner,
+      now: now,
+    ),
+  );
+});

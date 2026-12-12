@@ -7,7 +7,7 @@ abstract final class BuildInfo {
       String.fromEnvironment('AURIX_BUILD', defaultValue: '0');
 
   /// Development day this build belongs to, and the planned length.
-  static const int devDay = 340;
+  static const int devDay = 350;
   static const int plannedDays = 420;
   static const double progress = devDay / plannedDays;
 

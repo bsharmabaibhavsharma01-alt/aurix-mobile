@@ -2,6 +2,16 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 341–350 — 2026-12-12 (daily goal, streak, widget study line)
+
+Built:
+- Daily study goal: pick 30 min to 3 h in the focus timer (default 1 hour). The Study focus card shows a bar and "45 of 60 min today".
+- Study streak: days in a row with some focus time, shown as "🔥 3-day streak". It stays alive until today is over, so a run that ended yesterday still counts this morning.
+- Android home widget: one extra line with today's first chapter from the study plan and how much homework is due by tomorrow ("🎯 Study Climate · 📚 1 homework due").
+- Chat: "mera study streak" / "kitne din se padh raha hoon" gives the streak, the best run in the last year, and today's minutes against the goal. Habit streaks are left to habits.
+
+Status: waiting for CI.
+
 ## V2, Days 331–340 — 2026-12-12 (today's study plan)
 
 Built:
@@ -9,7 +19,7 @@ Built:
 - Home's Today card shows the first chapter to study, and how many more are planned.
 - Chat: "aaj kya padhu?" / "what should I study today?" lists today's chapters; with nothing to plan it says what to add, and mentions pending homework.
 
-Status: waiting for CI.
+Status: Built. CI build 49 published AURIX-1.0.49 (382 tests, coverage 91.7%). Not yet verified on a phone.
 
 ## V2, Days 321–330 — 2026-12-12 (syllabus tracker)
 

@@ -113,6 +113,10 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Study goal and streak', Icons.local_fire_department_outlined,
+      'Set a daily goal in the focus timer. Each day with focus time adds '
+          'to your streak; the home widget shows what to study next.',
+      ['mera study streak']),
   HelpTopic('Today\'s study plan', Icons.track_changes,
       'With exam dates and chapters added, Study shows what to study today '
           'so every exam is covered in time. Tick each chapter when done.',

@@ -9,6 +9,7 @@ import '../../core/study/flashcards.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/study/exams.dart';
 import '../../core/study/focus_timer.dart';
+import '../../core/study/study_streak.dart';
 import '../../core/study/subject_time.dart';
 import '../../core/study/timetable.dart';
 import '../../core/widgets/aurix_background.dart';
@@ -245,6 +246,21 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                     onSelected: timer.running
                         ? null
                         : (_) => control.setLengths(rest: m),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AurixSpacing.sm),
+            Text('Daily goal', style: textTheme.titleSmall),
+            Wrap(
+              spacing: AurixSpacing.sm,
+              children: [
+                for (final m in const [30, 60, 90, 120, 180])
+                  ChoiceChip(
+                    key: Key('focus-goal-$m'),
+                    label: Text(m < 60 ? '$m min' : '${m ~/ 60}${m % 60 == 0 ? '' : '.5'} h'),
+                    selected: ref.watch(dailyStudyGoalProvider) == m,
+                    onSelected: (_) =>
+                        ref.read(dailyStudyGoalProvider.notifier).set(m),
                   ),
               ],
             ),
