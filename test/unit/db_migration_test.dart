@@ -4,6 +4,7 @@ import 'package:aurix/core/db/app_database.dart';
 import 'package:aurix/core/docs/documents.dart';
 import 'package:aurix/core/goals/goals.dart' as g;
 import 'package:aurix/core/memory/memory.dart';
+import 'package:aurix/core/money/money.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
 import 'package:aurix/core/study/flashcards.dart';
@@ -203,5 +204,32 @@ void main() {
     expect(all.habits, isEmpty);
     expect(all.goals, isEmpty);
     expect(all.checks['h'] ?? const <String>{}, isEmpty);
+  });
+
+  test('A version 7 database gets the money table', () async {
+    final dir = await Directory.systemTemp.createTemp('aurix-db');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/aurix.db');
+    var db = AppDatabase(NativeDatabase(file));
+    await db.customStatement('DROP TABLE money_entries');
+    await db.customStatement('PRAGMA user_version = 7');
+    await db.close();
+
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    final store = DriftMoneyStore(db);
+    await store.put(MoneyItem(
+      id: 'm',
+      paise: 12050,
+      category: MoneyCategory.food,
+      note: 'Lunch',
+      at: DateTime(2026, 12, 12),
+    ));
+    final back = (await store.all()).single;
+    expect(back.paise, 12050);
+    expect(back.category, MoneyCategory.food);
+    expect(back.earned, isFalse);
+    await store.remove('m');
+    expect(await store.all(), isEmpty);
   });
 }

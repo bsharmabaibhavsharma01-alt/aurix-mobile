@@ -5,6 +5,7 @@ import 'package:aurix/core/safety/safety.dart';
 import 'package:aurix/core/security/secret_store.dart';
 import 'package:aurix/core/settings/settings_controller.dart';
 import 'package:aurix/core/memory/memory.dart';
+import 'package:aurix/core/money/money.dart';
 import 'package:aurix/core/planner/phone_calendar.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/planner/reminders.dart';
@@ -54,6 +55,7 @@ Future<List<Override>> testOverrides({
   DeviceAuth? lock,
   ContactBook? contacts,
   PhoneCalendar? calendar,
+  MoneyStore? money,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -78,6 +80,7 @@ Future<List<Override>> testOverrides({
     deviceAuthProvider.overrideWithValue(lock ?? FakeDeviceAuth()),
     contactBookProvider.overrideWithValue(contacts ?? FakeContactBook()),
     phoneCalendarProvider.overrideWithValue(calendar ?? FakePhoneCalendar()),
+    moneyStoreProvider.overrideWithValue(money ?? InMemoryMoneyStore()),
     secureScreenProvider.overrideWithValue(FakeSecureScreen()),
     textSharerProvider.overrideWithValue(sharer ?? RecordingSharer()),
     reminderSchedulerProvider.overrideWithValue(
@@ -109,6 +112,7 @@ Future<void> pumpScreen(
   DeviceAuth? lock,
   ContactBook? contacts,
   PhoneCalendar? calendar,
+  MoneyStore? money,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -132,6 +136,7 @@ Future<void> pumpScreen(
       lock: lock,
       contacts: contacts,
       calendar: calendar,
+      money: money,
       mic: mic,
       speaker: speaker,
       extra: extra,
@@ -170,6 +175,7 @@ Future<void> pumpAurixApp(
   DeviceAuth? lock,
   ContactBook? contacts,
   PhoneCalendar? calendar,
+  MoneyStore? money,
   VoiceInput? mic,
   VoiceOutput? speaker,
   List<Override> extra = const [],
@@ -192,6 +198,7 @@ Future<void> pumpAurixApp(
       lock: lock,
       contacts: contacts,
       calendar: calendar,
+      money: money,
       mic: mic,
       speaker: speaker,
       extra: extra,

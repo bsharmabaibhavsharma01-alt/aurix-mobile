@@ -182,6 +182,21 @@ class Goals extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Money spent or earned (V2). Amounts are kept in paise.
+class MoneyEntries extends Table {
+  TextColumn get id => text()();
+  IntColumn get paise => integer()();
+
+  /// True for money coming in; false for spending.
+  BoolColumn get earned => boolean().withDefault(const Constant(false))();
+  TextColumn get category => text()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  DateTimeColumn get at => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     Conversations,
@@ -195,13 +210,14 @@ class Goals extends Table {
     Habits,
     HabitChecks,
     Goals,
+    MoneyEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -219,6 +235,7 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(habitChecks);
             await m.createTable(goals);
           }
+          if (from < 8) await m.createTable(moneyEntries);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

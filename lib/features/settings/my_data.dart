@@ -6,6 +6,7 @@ import '../../app/build_info.dart';
 import '../../core/docs/documents.dart';
 import '../../core/goals/goals.dart';
 import '../../core/memory/memory.dart';
+import '../../core/money/money.dart';
 import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
 import '../../core/settings/settings_controller.dart';
@@ -25,7 +26,10 @@ class MyDataCounts {
     required this.cards,
     required this.files,
     required this.habitsAndGoals,
+    this.money = 0,
   });
+
+  final int money;
 
   final int chats;
   final int memories;
@@ -34,7 +38,8 @@ class MyDataCounts {
   final int files;
   final int habitsAndGoals;
 
-  int get total => chats + memories + plans + cards + files + habitsAndGoals;
+  int get total =>
+      chats + memories + plans + cards + files + habitsAndGoals + money;
 }
 
 class MyData {
@@ -49,6 +54,7 @@ class MyData {
       ref.read(flashcardsProvider.notifier).ready(),
       ref.read(documentsProvider.notifier).ready(),
       ref.read(goalsProvider.notifier).ready(),
+      ref.read(moneyProvider.notifier).ready(),
     ]);
   }
 
@@ -63,6 +69,7 @@ class MyData {
       cards: ref.read(flashcardsProvider).cards.length,
       files: ref.read(documentsProvider).length,
       habitsAndGoals: goals.habits.length + goals.goals.length,
+      money: ref.read(moneyProvider).length,
     );
   }
 
@@ -135,6 +142,16 @@ class MyData {
             'progress': g.progress,
           },
       ],
+      'money': [
+        for (final m in ref.read(moneyProvider))
+          {
+            'at': m.at.toIso8601String(),
+            'rupees': m.rupees,
+            'type': m.earned ? 'earned' : 'spent',
+            'category': m.category.label,
+            if (m.note.isNotEmpty) 'note': m.note,
+          },
+      ],
       'chats': chats,
     };
     return const JsonEncoder.withIndent('  ').convert(data);
@@ -167,6 +184,10 @@ class MyData {
     }
     for (final x in [...g.goals]) {
       await goals.removeGoal(x.id);
+    }
+    final money = ref.read(moneyProvider.notifier);
+    for (final m in [...ref.read(moneyProvider)]) {
+      await money.remove(m.id);
     }
     await ref.read(auditLogProvider).clear();
   }

@@ -13,6 +13,7 @@ import '../../core/planner/planner.dart';
 import '../../core/planner/when_parser.dart';
 import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
+import '../../core/money/money.dart';
 import '../../core/phone/contacts.dart';
 import '../../core/planner/phone_calendar.dart';
 import '../../core/phone/phone_actions.dart';
@@ -84,6 +85,7 @@ class ChatController extends Notifier<ChatState> {
     ref.listen(plannerProvider, (_, __) {});
     ref.listen(documentsProvider, (_, __) {});
     ref.listen(phoneEventsProvider, (_, __) {});
+    ref.listen(moneyProvider, (_, __) {});
     return const ChatState();
   }
 
@@ -165,6 +167,11 @@ class ChatController extends Notifier<ChatState> {
         '${phone.label}${phone.text.isEmpty ? '' : ': "${phone.text}"'}\n'
         '${_say('Tap **Open** below. AURIX fills it in; you press Call or Send yourself.', 'Neeche **Open** dabao. AURIX sab bhar dega; Call ya Send aap khud dabana.', 'नीचे **Open** दबाइए। AURIX सब भर देगा; Call या Send आप खुद दबाइए।')}',
       );
+      return;
+    }
+    final money = parseMoneyCommand(limited);
+    if (money != null) {
+      _answerMoney(money);
       return;
     }
     final person = parseContactRequest(limited);
@@ -452,6 +459,50 @@ class ChatController extends Notifier<ChatState> {
       );
     }
     _saveAnswer(answer.id);
+  }
+
+  /// "spent 200 on books" or "kitna kharcha hua?": the money log on the
+  /// phone.
+  Future<void> _answerMoney(MoneyCommand command) async {
+    final ctrl = ref.read(moneyProvider.notifier);
+    switch (command) {
+      case AddMoney(:final paise, :final note, :final earned):
+        final item = await ctrl.add(paise, note: note, earned: earned);
+        if (!ref.mounted) return;
+        final month = monthMoney(ref.read(moneyProvider), _now());
+        final budget = ref.read(budgetProvider);
+        final warn = !earned && budget > 0 && month.spent >= budget * 0.8
+            ? '\n${month.spent > budget ? _say('⚠️ Over your monthly limit by ${rupees(month.spent - budget)}.', '⚠️ Mahine ki limit se ${rupees(month.spent - budget)} zyada.', '⚠️ महीने की सीमा से ${rupees(month.spent - budget)} ज़्यादा।') : _say('⚠️ ${rupees(budget - month.spent)} left of your monthly limit.', '⚠️ Mahine ki limit mein ${rupees(budget - month.spent)} bache.', '⚠️ महीने की सीमा में ${rupees(budget - month.spent)} बचे।')}'
+            : '';
+        _localAnswer(earned
+            ? '${_say('Saved: +${rupees(paise)}', 'Save kiya: +${rupees(paise)}', 'सेव किया: +${rupees(paise)}')}${note.isEmpty ? '' : ' ($note)'}. '
+                '${_say('Earned this month', 'Is mahine kamaye', 'इस महीने कमाए')}: ${rupees(month.earned)}.'
+            : '${_say('Saved: ${rupees(paise)} on ${item.category.label}', 'Save kiya: ${rupees(paise)}, ${item.category.label}', 'सेव किया: ${rupees(paise)}, ${item.category.label}')}${note.isEmpty ? '' : ' ($note)'}. '
+                '${_say('Spent this month', 'Is mahine kharcha', 'इस महीने खर्च')}: ${rupees(month.spent)}.$warn');
+      case AskMoney(:final lastMonth):
+        await ctrl.ready();
+        if (!ref.mounted) return;
+        final now = _now();
+        final month = monthMoney(ref.read(moneyProvider),
+            DateTime(now.year, now.month - (lastMonth ? 1 : 0)));
+        if (month.items.isEmpty) {
+          _localAnswer(_say(
+              'Nothing saved for that month yet. Tell me "spent 120 on lunch" to start.',
+              'Us mahine ka kuch save nahi hai. "120 ka khana" bolo, shuru ho jayega.',
+              'उस महीने का कुछ सेव नहीं है। "120 का खाना" बोलिए, शुरू हो जाएगा।'));
+          return;
+        }
+        final top = month.byCategory.entries
+            .take(3)
+            .map((e) => '- ${e.key.label}: ${rupees(e.value)}')
+            .join('\n');
+        _localAnswer(
+          '${_say(lastMonth ? 'Last month' : 'This month', lastMonth ? 'Pichhle mahine' : 'Is mahine', lastMonth ? 'पिछले महीने' : 'इस महीने')}: '
+          '${_say('spent', 'kharcha', 'खर्च')} ${rupees(month.spent)}, '
+          '${_say('earned', 'kamaye', 'कमाए')} ${rupees(month.earned)}.'
+          '${top.isEmpty ? '' : '\n$top'}',
+        );
+    }
   }
 
   /// "call Papa": finds the number in the phone's contacts (which never

@@ -89,6 +89,13 @@ const List<_MoreItem> _items = [
     route: AurixRoutes.goals,
   ),
   _MoreItem(
+    id: 'money',
+    title: 'Money',
+    subtitle: 'What you spent and earned, by month',
+    icon: Icons.account_balance_wallet_outlined,
+    route: AurixRoutes.money,
+  ),
+  _MoreItem(
     id: 'routines',
     title: 'Routines',
     subtitle: 'Morning, study and night steps in one tap',

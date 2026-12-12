@@ -2,6 +2,18 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 241–250 — 2026-12-12 (money tracker)
+
+Built:
+- Tell AURIX in Chat what you spent or earned: "spent 200 on books", "₹150 auto", "kharcha 300 petrol", "120 ka khana", "khane pe 120 kharch kiye", "earned 1500 from editing", "1500 mile editing se". It saves it, picks a category (Food, Travel, Study, Bills, Shopping, Fun, Health, Other) and says this month's total.
+- "is mahine kitna kharcha hua?" / "how much did I spend last month?" answers with spent, earned and the top categories.
+- More → Money: month by month (spent, earned, left), where the money went by category, every entry with delete, an Add button, and a monthly limit with a warning at 80% (also in Chat).
+- Saved in the encrypted database (version 8; older databases upgrade and keep everything). Included in Copy out my data and Delete everything. Amounts are kept in paise so totals are exact.
+
+Status: waiting for CI.
+
+Phone check: say "spent 50 on chai", open More → Money and check it shows under Food.
+
 ## V2, Days 231–240 — 2026-12-12 (home-screen widget)
 
 Built:
@@ -10,7 +22,7 @@ Built:
 - Built into AURIX itself (no extra library): AurixWidgetProvider reads the summary AURIX saves.
 - iPhone widgets need a separate WidgetKit part and a signed build; they stay Planned.
 
-Status: waiting for CI.
+Status: Built. CI build 39 published AURIX-1.0.39 (318 tests, coverage 91.2%). Not yet verified on a phone.
 
 Phone check: add the AURIX widget, add a reminder for today in AURIX, go back to the home screen and check the widget shows it.
 

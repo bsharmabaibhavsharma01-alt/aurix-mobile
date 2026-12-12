@@ -3842,6 +3842,348 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
   }
 }
 
+class $MoneyEntriesTable extends MoneyEntries
+    with TableInfo<$MoneyEntriesTable, MoneyEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MoneyEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _paiseMeta = const VerificationMeta('paise');
+  @override
+  late final GeneratedColumn<int> paise = GeneratedColumn<int>(
+      'paise', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _earnedMeta = const VerificationMeta('earned');
+  @override
+  late final GeneratedColumn<bool> earned = GeneratedColumn<bool>(
+      'earned', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("earned" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _categoryMeta =
+      const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+      'category', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+      'note', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(''));
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+      'at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, paise, earned, category, note, at];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'money_entries';
+  @override
+  VerificationContext validateIntegrity(Insertable<MoneyEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('paise')) {
+      context.handle(
+          _paiseMeta, paise.isAcceptableOrUnknown(data['paise']!, _paiseMeta));
+    } else if (isInserting) {
+      context.missing(_paiseMeta);
+    }
+    if (data.containsKey('earned')) {
+      context.handle(_earnedMeta,
+          earned.isAcceptableOrUnknown(data['earned']!, _earnedMeta));
+    }
+    if (data.containsKey('category')) {
+      context.handle(_categoryMeta,
+          category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+          _noteMeta, note.isAcceptableOrUnknown(data['note']!, _noteMeta));
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MoneyEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MoneyEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      paise: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}paise'])!,
+      earned: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}earned'])!,
+      category: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}category'])!,
+      note: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}note'])!,
+      at: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
+    );
+  }
+
+  @override
+  $MoneyEntriesTable createAlias(String alias) {
+    return $MoneyEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class MoneyEntry extends DataClass implements Insertable<MoneyEntry> {
+  final String id;
+  final int paise;
+
+  /// True for money coming in; false for spending.
+  final bool earned;
+  final String category;
+  final String note;
+  final DateTime at;
+  const MoneyEntry(
+      {required this.id,
+      required this.paise,
+      required this.earned,
+      required this.category,
+      required this.note,
+      required this.at});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['paise'] = Variable<int>(paise);
+    map['earned'] = Variable<bool>(earned);
+    map['category'] = Variable<String>(category);
+    map['note'] = Variable<String>(note);
+    map['at'] = Variable<DateTime>(at);
+    return map;
+  }
+
+  MoneyEntriesCompanion toCompanion(bool nullToAbsent) {
+    return MoneyEntriesCompanion(
+      id: Value(id),
+      paise: Value(paise),
+      earned: Value(earned),
+      category: Value(category),
+      note: Value(note),
+      at: Value(at),
+    );
+  }
+
+  factory MoneyEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MoneyEntry(
+      id: serializer.fromJson<String>(json['id']),
+      paise: serializer.fromJson<int>(json['paise']),
+      earned: serializer.fromJson<bool>(json['earned']),
+      category: serializer.fromJson<String>(json['category']),
+      note: serializer.fromJson<String>(json['note']),
+      at: serializer.fromJson<DateTime>(json['at']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'paise': serializer.toJson<int>(paise),
+      'earned': serializer.toJson<bool>(earned),
+      'category': serializer.toJson<String>(category),
+      'note': serializer.toJson<String>(note),
+      'at': serializer.toJson<DateTime>(at),
+    };
+  }
+
+  MoneyEntry copyWith(
+          {String? id,
+          int? paise,
+          bool? earned,
+          String? category,
+          String? note,
+          DateTime? at}) =>
+      MoneyEntry(
+        id: id ?? this.id,
+        paise: paise ?? this.paise,
+        earned: earned ?? this.earned,
+        category: category ?? this.category,
+        note: note ?? this.note,
+        at: at ?? this.at,
+      );
+  MoneyEntry copyWithCompanion(MoneyEntriesCompanion data) {
+    return MoneyEntry(
+      id: data.id.present ? data.id.value : this.id,
+      paise: data.paise.present ? data.paise.value : this.paise,
+      earned: data.earned.present ? data.earned.value : this.earned,
+      category: data.category.present ? data.category.value : this.category,
+      note: data.note.present ? data.note.value : this.note,
+      at: data.at.present ? data.at.value : this.at,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MoneyEntry(')
+          ..write('id: $id, ')
+          ..write('paise: $paise, ')
+          ..write('earned: $earned, ')
+          ..write('category: $category, ')
+          ..write('note: $note, ')
+          ..write('at: $at')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, paise, earned, category, note, at);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MoneyEntry &&
+          other.id == this.id &&
+          other.paise == this.paise &&
+          other.earned == this.earned &&
+          other.category == this.category &&
+          other.note == this.note &&
+          other.at == this.at);
+}
+
+class MoneyEntriesCompanion extends UpdateCompanion<MoneyEntry> {
+  final Value<String> id;
+  final Value<int> paise;
+  final Value<bool> earned;
+  final Value<String> category;
+  final Value<String> note;
+  final Value<DateTime> at;
+  final Value<int> rowid;
+  const MoneyEntriesCompanion({
+    this.id = const Value.absent(),
+    this.paise = const Value.absent(),
+    this.earned = const Value.absent(),
+    this.category = const Value.absent(),
+    this.note = const Value.absent(),
+    this.at = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MoneyEntriesCompanion.insert({
+    required String id,
+    required int paise,
+    this.earned = const Value.absent(),
+    required String category,
+    this.note = const Value.absent(),
+    required DateTime at,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        paise = Value(paise),
+        category = Value(category),
+        at = Value(at);
+  static Insertable<MoneyEntry> custom({
+    Expression<String>? id,
+    Expression<int>? paise,
+    Expression<bool>? earned,
+    Expression<String>? category,
+    Expression<String>? note,
+    Expression<DateTime>? at,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (paise != null) 'paise': paise,
+      if (earned != null) 'earned': earned,
+      if (category != null) 'category': category,
+      if (note != null) 'note': note,
+      if (at != null) 'at': at,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MoneyEntriesCompanion copyWith(
+      {Value<String>? id,
+      Value<int>? paise,
+      Value<bool>? earned,
+      Value<String>? category,
+      Value<String>? note,
+      Value<DateTime>? at,
+      Value<int>? rowid}) {
+    return MoneyEntriesCompanion(
+      id: id ?? this.id,
+      paise: paise ?? this.paise,
+      earned: earned ?? this.earned,
+      category: category ?? this.category,
+      note: note ?? this.note,
+      at: at ?? this.at,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (paise.present) {
+      map['paise'] = Variable<int>(paise.value);
+    }
+    if (earned.present) {
+      map['earned'] = Variable<bool>(earned.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MoneyEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('paise: $paise, ')
+          ..write('earned: $earned, ')
+          ..write('category: $category, ')
+          ..write('note: $note, ')
+          ..write('at: $at, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3856,6 +4198,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $HabitsTable habits = $HabitsTable(this);
   late final $HabitChecksTable habitChecks = $HabitChecksTable(this);
   late final $GoalsTable goals = $GoalsTable(this);
+  late final $MoneyEntriesTable moneyEntries = $MoneyEntriesTable(this);
   late final Index messagesByConversation = Index('messages_by_conversation',
       'CREATE INDEX messages_by_conversation ON messages (conversation_id, created_at)');
   @override
@@ -3874,6 +4217,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         habits,
         habitChecks,
         goals,
+        moneyEntries,
         messagesByConversation
       ];
   @override
@@ -6507,6 +6851,192 @@ typedef $$GoalsTableProcessedTableManager = ProcessedTableManager<
     (Goal, BaseReferences<_$AppDatabase, $GoalsTable, Goal>),
     Goal,
     PrefetchHooks Function()>;
+typedef $$MoneyEntriesTableCreateCompanionBuilder = MoneyEntriesCompanion
+    Function({
+  required String id,
+  required int paise,
+  Value<bool> earned,
+  required String category,
+  Value<String> note,
+  required DateTime at,
+  Value<int> rowid,
+});
+typedef $$MoneyEntriesTableUpdateCompanionBuilder = MoneyEntriesCompanion
+    Function({
+  Value<String> id,
+  Value<int> paise,
+  Value<bool> earned,
+  Value<String> category,
+  Value<String> note,
+  Value<DateTime> at,
+  Value<int> rowid,
+});
+
+class $$MoneyEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $MoneyEntriesTable> {
+  $$MoneyEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get paise => $composableBuilder(
+      column: $table.paise, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get earned => $composableBuilder(
+      column: $table.earned, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get note => $composableBuilder(
+      column: $table.note, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get at => $composableBuilder(
+      column: $table.at, builder: (column) => ColumnFilters(column));
+}
+
+class $$MoneyEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $MoneyEntriesTable> {
+  $$MoneyEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get paise => $composableBuilder(
+      column: $table.paise, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get earned => $composableBuilder(
+      column: $table.earned, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get note => $composableBuilder(
+      column: $table.note, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get at => $composableBuilder(
+      column: $table.at, builder: (column) => ColumnOrderings(column));
+}
+
+class $$MoneyEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MoneyEntriesTable> {
+  $$MoneyEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get paise =>
+      $composableBuilder(column: $table.paise, builder: (column) => column);
+
+  GeneratedColumn<bool> get earned =>
+      $composableBuilder(column: $table.earned, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+}
+
+class $$MoneyEntriesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $MoneyEntriesTable,
+    MoneyEntry,
+    $$MoneyEntriesTableFilterComposer,
+    $$MoneyEntriesTableOrderingComposer,
+    $$MoneyEntriesTableAnnotationComposer,
+    $$MoneyEntriesTableCreateCompanionBuilder,
+    $$MoneyEntriesTableUpdateCompanionBuilder,
+    (MoneyEntry, BaseReferences<_$AppDatabase, $MoneyEntriesTable, MoneyEntry>),
+    MoneyEntry,
+    PrefetchHooks Function()> {
+  $$MoneyEntriesTableTableManager(_$AppDatabase db, $MoneyEntriesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MoneyEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MoneyEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MoneyEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<int> paise = const Value.absent(),
+            Value<bool> earned = const Value.absent(),
+            Value<String> category = const Value.absent(),
+            Value<String> note = const Value.absent(),
+            Value<DateTime> at = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              MoneyEntriesCompanion(
+            id: id,
+            paise: paise,
+            earned: earned,
+            category: category,
+            note: note,
+            at: at,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required int paise,
+            Value<bool> earned = const Value.absent(),
+            required String category,
+            Value<String> note = const Value.absent(),
+            required DateTime at,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              MoneyEntriesCompanion.insert(
+            id: id,
+            paise: paise,
+            earned: earned,
+            category: category,
+            note: note,
+            at: at,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$MoneyEntriesTable, MoneyEntry>(table),
+                    BaseReferences<_$AppDatabase, $MoneyEntriesTable,
+                        MoneyEntry>(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$MoneyEntriesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $MoneyEntriesTable,
+    MoneyEntry,
+    $$MoneyEntriesTableFilterComposer,
+    $$MoneyEntriesTableOrderingComposer,
+    $$MoneyEntriesTableAnnotationComposer,
+    $$MoneyEntriesTableCreateCompanionBuilder,
+    $$MoneyEntriesTableUpdateCompanionBuilder,
+    (MoneyEntry, BaseReferences<_$AppDatabase, $MoneyEntriesTable, MoneyEntry>),
+    MoneyEntry,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6533,4 +7063,6 @@ class $AppDatabaseManager {
       $$HabitChecksTableTableManager(_db, _db.habitChecks);
   $$GoalsTableTableManager get goals =>
       $$GoalsTableTableManager(_db, _db.goals);
+  $$MoneyEntriesTableTableManager get moneyEntries =>
+      $$MoneyEntriesTableTableManager(_db, _db.moneyEntries);
 }

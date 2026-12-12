@@ -12,6 +12,7 @@ import 'package:aurix/features/planner/calendar_view.dart';
 import 'package:aurix/features/planner/plan_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:aurix/core/docs/documents.dart';
+import 'package:aurix/core/money/money.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -39,6 +40,7 @@ Future<(ProviderContainer, FakeReminderScheduler, InMemoryPlannerStore)>
       memoryStoreProvider.overrideWithValue(InMemoryMemoryStore()),
       plannerStoreProvider.overrideWithValue(store),
       docStoreProvider.overrideWithValue(InMemoryDocStore()),
+      moneyStoreProvider.overrideWithValue(InMemoryMoneyStore()),
       reminderSchedulerProvider.overrideWithValue(rings),
       auditLogProvider.overrideWithValue(MemoryAuditLog()),
       aiGatewayProvider.overrideWithValue(gateway ?? FakeGateway()),

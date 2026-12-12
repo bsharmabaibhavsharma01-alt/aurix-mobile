@@ -81,6 +81,16 @@ const helpTopics = <HelpTopic>[
       'Habits with days, streaks and a daily reminder; goals with progress. '
           'More → Goals and productivity.',
       ['Read 20 pages, Mon to Fri, 9 PM']),
+  HelpTopic('Money', Icons.account_balance_wallet_outlined,
+      'Tell AURIX what you spent or earned and it sorts it by category and '
+          'month. More → Money shows totals, where the money went and a '
+          'monthly limit. It stays on your phone.',
+      [
+        'Spent 200 on books',
+        '120 ka khana',
+        '1500 mile editing se',
+        'Is mahine kitna kharcha hua?',
+      ]),
   HelpTopic('Routines', Icons.playlist_play,
       'A few steps that run together: Morning, Study session, Wind down or '
           'your own. Run them by a tap, from Chat, or from a daily '
