@@ -1,0 +1,7 @@
+Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 493b58a7f9 (31 hours ago) • 2026-12-10 11:52:49 -0800
+Engine • hash c2f14115add05f48beb96e5b5fbd13086b6e8dd7 (revision 9512202666) (2 days ago) • 2026-12-10 00:27:21.000Z
+Tools • Dart 3.14.3 • DevTools 2.61.0
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)

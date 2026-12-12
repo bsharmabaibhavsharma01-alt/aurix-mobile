@@ -1,0 +1,520 @@
+Resolving dependencies...
+Downloading packages...
+  cli_util 0.4.2 (0.6.2 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  synchronized 3.6.1+2 (3.6.1+3 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+6 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+No Visual Studio installation found with the requested Microsoft.VisualStudio.Component.VC.Tools.x86.x64 component.
+
+
+::group::✅ Passing tests
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/memory_screen_test.dart: Add, edit and forget memories
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/memory_screen_test.dart: Memory can be turned off
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/memory_screen_test.dart: Chat offers to remember a fact, and saves on tap
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/memory_screen_test.dart: Chat "forget" removes a memory after a tap; "No" keeps it
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/memory_screen_test.dart: Settings and More open the Memory screen
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/phone_test.dart: "call …" opens the dialer only after Open and the check
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/phone_test.dart: "No" or "Cancel" opens nothing
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/phone_test.dart: An answer can be shared
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/phone_test.dart: App icon shortcuts open screens
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/phone_test.dart: In voice mode a spoken "call …" shows an Open button
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: First run shows the welcome, then Home greets by name
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: Skipping the welcome goes straight to Home
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: App opens on Home with five tabs
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: Name saved in Settings shows in the Home greeting
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: Choosing Hindi changes the greeting to Hindi
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Each tab opens its screen
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Back on another tab returns to Home
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Back on Home asks once more before closing
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: A Gemini key is saved encrypted, shown masked and removed
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: More opens the design system, and back returns
+
+Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but first): [
+  Scrollable(axisDirection: down, physics: AlwaysScrollableScrollPhysics, restorationId: null, dependencies: [InheritedCupertinoTheme, MediaQuery, ScrollConfiguration, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#805cd]], state: ScrollableState#b7b3e(position: ScrollPositionWithSingleContext#8ffd3(offset: 0.0, range: 0.0..799.4, viewport: 524.0, ScrollableState, AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#8d4ec, ScrollDirection.idle), effective physics: AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+]" derived an Offset (Offset(400.0, 272.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderClipRect#0d95a relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(RenderPointerListener#6475a@Offset(380.0, 5.5), RenderSemanticsAnnotations#1793f@Offset(380.0, 5.5), RenderMouseRegion#b5243@Offset(380.0, 5.5), RenderSemanticsAnnotations#440a6@Offset(380.0, 5.5), _RenderInkFeatures#ef53b@Offset(380.0, 5.5), RenderCustomPaint#0a3e7@Offset(380.0, 5.5), RenderPhysicalShape#b2b71@Offset(380.0, 5.5), RenderRepaintBoundary#6629b@Offset(380.0, 5.5), RenderIndexedSemantics#09082@Offset(380.0, 5.5), RenderSliverList@(mainAxis: 252.48000000000002, crossAxis: 380.0), RenderSliverPadding@(mainAxis: 272.48, crossAxis: 400.0), RenderViewport#3615e@Offset(400.0, 272.5), RenderIgnorePointer#015b2@Offset(400.0, 272.5), RenderSemanticsAnnotations#39f63@Offset(400.0, 272.5), RenderPointerListener#67af3@Offset(400.0, 272.5), RenderSemanticsGestureHandler#4e8df@Offset(400.0, 272.5), RenderPointerListener#b6a86@Offset(400.0, 272.5), _RenderScrollSemantics#6e56d@Offset(400.0, 272.5), RenderClipRect#19021@Offset(400.0, 272.5), RenderPadding#87882@Offset(400.0, 272.5), RenderDecoratedBox#63e6c@Offset(400.0, 272.5), RenderDecoratedBox#d44a8@Offset(400.0, 272.5), _RenderColoredBox#6c9a5@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#224af@Offset(400.0, 272.5), _RenderInkFeatures#3dc9a@Offset(400.0, 272.5), RenderPhysicalModel#22d99@Offset(400.0, 272.5), RenderSemanticsAnnotations#c190d@Offset(400.0, 272.5), RenderRepaintBoundary#02f6b@Offset(400.0, 272.5), RenderIgnorePointer#f2d4a@Offset(400.0, 272.5), RenderRepaintBoundary#c07ff@Offset(400.0, 272.5), RenderSemanticsAnnotations#289cb@Offset(400.0, 272.5), RenderOffstage#48bbb@Offset(400.0, 272.5), RenderSemanticsAnnotations#9980e@Offset(400.0, 272.5), _RenderTheater#f61ce@Offset(400.0, 272.5), RenderAbsorbPointer#d9094@Offset(400.0, 272.5), RenderPointerListener#87155@Offset(400.0, 272.5), RenderSemanticsAnnotations#255df@Offset(400.0, 272.5), RenderAnimatedOpacity#099a4@Offset(400.0, 272.5), RenderExcludeSemantics#de709@Offset(400.0, 272.5), RenderIgnorePointer#950f4@Offset(400.0, 272.5), RenderStack#e1e84@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#35e2a@Offset(400.0, 272.5), _RenderInkFeatures#81d08@Offset(400.0, 272.5), RenderPhysicalModel#3642c@Offset(400.0, 272.5), RenderSemanticsAnnotations#7d6e4@Offset(400.0, 272.5), RenderRepaintBoundary#665dc@Offset(400.0, 272.5), RenderIgnorePointer#53f79@Offset(400.0, 272.5), RenderAnimatedOpacity#55679@Offset(400.0, 272.5), RenderRepaintBoundary#58036@Offset(400.0, 272.5), RenderSemanticsAnnotations#22a54@Offset(400.0, 272.5), RenderOffstage#e6000@Offset(400.0, 272.5), RenderSemanticsAnnotations#f41df@Offset(400.0, 272.5), _RenderTheater#5025d@Offset(400.0, 272.5), RenderAbsorbPointer#7288b@Offset(400.0, 272.5), RenderPointerListener#27b31@Offset(400.0, 272.5), RenderSemanticsAnnotations#18107@Offset(400.0, 272.5), RenderOffstage#1a84d@Offset(400.0, 272.5), RenderStack#fd981@Offset(400.0, 272.5), RenderSemanticsAnnotations#a3094@Offset(400.0, 272.5), RenderSemanticsAnnotations#64f4b@Offset(400.0, 272.5), RenderSemanticsAnnotations#4bd8b@Offset(400.0, 272.5), RenderTapRegionSurface#ef130@Offset(400.0, 272.5), RenderSemanticsAnnotations#5e9d6@Offset(400.0, 272.5), RenderSemanticsAnnotations#96434@Offset(400.0, 272.5), HitTestEntry<HitTestTarget>#86cdd(_ReusableRenderView#772b5), HitTestEntry<HitTestTarget>#16d8d(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
+#3      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:17)
+#4      Zone.run (dart:async/zone.dart:434:27)
+#5      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#6      WidgetController.dragUntilVisible (package:flutter_test/src/controller.dart:2475:27)
+#7      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:13)
+#8      Zone.run (dart:async/zone.dart:434:27)
+#9      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#10     WidgetController.scrollUntilVisible (package:flutter_test/src/controller.dart:2426:27)
+#11     scrollTo (file:///home/runner/work/aurix-mobile/aurix-mobile/test/support/app_harness.dart:231:16)
+#12     main.<anonymous closure> (file:///home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart:64:11)
+<asynchronous suspension>
+#13     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#14     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#15     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "drag()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but first): [
+  Scrollable(axisDirection: down, physics: AlwaysScrollableScrollPhysics, restorationId: null, dependencies: [InheritedCupertinoTheme, MediaQuery, ScrollConfiguration, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#805cd]], state: ScrollableState#b7b3e(position: ScrollPositionWithSingleContext#8ffd3(offset: 0.0, range: 0.0..799.4, viewport: 524.0, ScrollableState, AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#8d4ec, ScrollDirection.idle), effective physics: AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+]" derived an Offset (Offset(400.0, 272.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderClipRect#0d95a relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(RenderPointerListener#0fd1a@Offset(380.0, 13.5), RenderSemanticsAnnotations#b6b9a@Offset(380.0, 13.5), RenderMouseRegion#e3e41@Offset(380.0, 13.5), RenderSemanticsAnnotations#d762d@Offset(380.0, 13.5), _RenderInkFeatures#f48e3@Offset(380.0, 13.5), RenderCustomPaint#62ec5@Offset(380.0, 13.5), RenderPhysicalShape#a928f@Offset(380.0, 13.5), RenderRepaintBoundary#22667@Offset(380.0, 13.5), RenderIndexedSemantics#16dcc@Offset(380.0, 13.5), RenderSliverList@(mainAxis: 272.48, crossAxis: 380.0), RenderSliverPadding@(mainAxis: 272.48, crossAxis: 400.0), RenderViewport#3615e@Offset(400.0, 272.5), RenderIgnorePointer#015b2@Offset(400.0, 272.5), RenderSemanticsAnnotations#39f63@Offset(400.0, 272.5), RenderPointerListener#67af3@Offset(400.0, 272.5), RenderSemanticsGestureHandler#4e8df@Offset(400.0, 272.5), RenderPointerListener#b6a86@Offset(400.0, 272.5), _RenderScrollSemantics#6e56d@Offset(400.0, 272.5), RenderClipRect#19021@Offset(400.0, 272.5), RenderPadding#87882@Offset(400.0, 272.5), RenderDecoratedBox#63e6c@Offset(400.0, 272.5), RenderDecoratedBox#d44a8@Offset(400.0, 272.5), _RenderColoredBox#6c9a5@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#224af@Offset(400.0, 272.5), _RenderInkFeatures#3dc9a@Offset(400.0, 272.5), RenderPhysicalModel#22d99@Offset(400.0, 272.5), RenderSemanticsAnnotations#c190d@Offset(400.0, 272.5), RenderRepaintBoundary#02f6b@Offset(400.0, 272.5), RenderIgnorePointer#f2d4a@Offset(400.0, 272.5), RenderRepaintBoundary#c07ff@Offset(400.0, 272.5), RenderSemanticsAnnotations#289cb@Offset(400.0, 272.5), RenderOffstage#48bbb@Offset(400.0, 272.5), RenderSemanticsAnnotations#9980e@Offset(400.0, 272.5), _RenderTheater#f61ce@Offset(400.0, 272.5), RenderAbsorbPointer#d9094@Offset(400.0, 272.5), RenderPointerListener#87155@Offset(400.0, 272.5), RenderSemanticsAnnotations#255df@Offset(400.0, 272.5), RenderAnimatedOpacity#099a4@Offset(400.0, 272.5), RenderExcludeSemantics#de709@Offset(400.0, 272.5), RenderIgnorePointer#950f4@Offset(400.0, 272.5), RenderStack#e1e84@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#35e2a@Offset(400.0, 272.5), _RenderInkFeatures#81d08@Offset(400.0, 272.5), RenderPhysicalModel#3642c@Offset(400.0, 272.5), RenderSemanticsAnnotations#7d6e4@Offset(400.0, 272.5), RenderRepaintBoundary#665dc@Offset(400.0, 272.5), RenderIgnorePointer#53f79@Offset(400.0, 272.5), RenderAnimatedOpacity#55679@Offset(400.0, 272.5), RenderRepaintBoundary#58036@Offset(400.0, 272.5), RenderSemanticsAnnotations#22a54@Offset(400.0, 272.5), RenderOffstage#e6000@Offset(400.0, 272.5), RenderSemanticsAnnotations#f41df@Offset(400.0, 272.5), _RenderTheater#5025d@Offset(400.0, 272.5), RenderAbsorbPointer#7288b@Offset(400.0, 272.5), RenderPointerListener#27b31@Offset(400.0, 272.5), RenderSemanticsAnnotations#18107@Offset(400.0, 272.5), RenderOffstage#1a84d@Offset(400.0, 272.5), RenderStack#fd981@Offset(400.0, 272.5), RenderSemanticsAnnotations#a3094@Offset(400.0, 272.5), RenderSemanticsAnnotations#64f4b@Offset(400.0, 272.5), RenderSemanticsAnnotations#4bd8b@Offset(400.0, 272.5), RenderTapRegionSurface#ef130@Offset(400.0, 272.5), RenderSemanticsAnnotations#5e9d6@Offset(400.0, 272.5), RenderSemanticsAnnotations#96434@Offset(400.0, 272.5), HitTestEntry<HitTestTarget>#f989d(_ReusableRenderView#772b5), HitTestEntry<HitTestTarget>#896a9(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
+#3      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:17)
+<asynchronous suspension>
+#4      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#5      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+<asynchronous suspension>
+#6      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#7      scrollTo (file:///home/runner/work/aurix-mobile/aurix-mobile/test/support/app_harness.dart:231:3)
+<asynchronous suspension>
+#8      main.<anonymous closure> (file:///home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart:64:5)
+<asynchronous suspension>
+#9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#11     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "drag()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Smart home says it comes after V1
+
+Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but first): [
+  Scrollable(axisDirection: down, physics: AlwaysScrollableScrollPhysics, restorationId: null, dependencies: [InheritedCupertinoTheme, MediaQuery, ScrollConfiguration, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#a680c]], state: ScrollableState#50ef0(position: ScrollPositionWithSingleContext#733bb(offset: 0.0, range: 0.0..799.4, viewport: 524.0, ScrollableState, AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#377f4, ScrollDirection.idle), effective physics: AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+]" derived an Offset (Offset(400.0, 272.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderClipRect#0541b relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(RenderPointerListener#b2524@Offset(380.0, 5.5), RenderSemanticsAnnotations#d8d1f@Offset(380.0, 5.5), RenderMouseRegion#1898f@Offset(380.0, 5.5), RenderSemanticsAnnotations#dbaea@Offset(380.0, 5.5), _RenderInkFeatures#caa88@Offset(380.0, 5.5), RenderCustomPaint#c104e@Offset(380.0, 5.5), RenderPhysicalShape#0debe@Offset(380.0, 5.5), RenderRepaintBoundary#04898@Offset(380.0, 5.5), RenderIndexedSemantics#074a5@Offset(380.0, 5.5), RenderSliverList@(mainAxis: 252.48000000000002, crossAxis: 380.0), RenderSliverPadding@(mainAxis: 272.48, crossAxis: 400.0), RenderViewport#66a8e@Offset(400.0, 272.5), RenderIgnorePointer#d45bb@Offset(400.0, 272.5), RenderSemanticsAnnotations#8cd7f@Offset(400.0, 272.5), RenderPointerListener#c48aa@Offset(400.0, 272.5), RenderSemanticsGestureHandler#a33f0@Offset(400.0, 272.5), RenderPointerListener#4453f@Offset(400.0, 272.5), _RenderScrollSemantics#c9e07@Offset(400.0, 272.5), RenderClipRect#4efb3@Offset(400.0, 272.5), RenderPadding#6f8d3@Offset(400.0, 272.5), RenderDecoratedBox#1f7f6@Offset(400.0, 272.5), RenderDecoratedBox#85394@Offset(400.0, 272.5), _RenderColoredBox#b4a3e@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#5d235@Offset(400.0, 272.5), _RenderInkFeatures#60921@Offset(400.0, 272.5), RenderPhysicalModel#5a2d0@Offset(400.0, 272.5), RenderSemanticsAnnotations#c2db7@Offset(400.0, 272.5), RenderRepaintBoundary#b3a1a@Offset(400.0, 272.5), RenderIgnorePointer#557a5@Offset(400.0, 272.5), RenderRepaintBoundary#55bf0@Offset(400.0, 272.5), RenderSemanticsAnnotations#ec94d@Offset(400.0, 272.5), RenderOffstage#360fa@Offset(400.0, 272.5), RenderSemanticsAnnotations#3c97e@Offset(400.0, 272.5), _RenderTheater#d0b29@Offset(400.0, 272.5), RenderAbsorbPointer#884fd@Offset(400.0, 272.5), RenderPointerListener#5a392@Offset(400.0, 272.5), RenderSemanticsAnnotations#dddb5@Offset(400.0, 272.5), RenderAnimatedOpacity#d0aa8@Offset(400.0, 272.5), RenderExcludeSemantics#39c15@Offset(400.0, 272.5), RenderIgnorePointer#b029d@Offset(400.0, 272.5), RenderStack#25500@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#17197@Offset(400.0, 272.5), _RenderInkFeatures#84cfc@Offset(400.0, 272.5), RenderPhysicalModel#8b26e@Offset(400.0, 272.5), RenderSemanticsAnnotations#b03d1@Offset(400.0, 272.5), RenderRepaintBoundary#457b0@Offset(400.0, 272.5), RenderIgnorePointer#eb41d@Offset(400.0, 272.5), RenderAnimatedOpacity#e894d@Offset(400.0, 272.5), RenderRepaintBoundary#e22d4@Offset(400.0, 272.5), RenderSemanticsAnnotations#911e4@Offset(400.0, 272.5), RenderOffstage#6f33d@Offset(400.0, 272.5), RenderSemanticsAnnotations#769f9@Offset(400.0, 272.5), _RenderTheater#3d9b2@Offset(400.0, 272.5), RenderAbsorbPointer#e9638@Offset(400.0, 272.5), RenderPointerListener#052b0@Offset(400.0, 272.5), RenderSemanticsAnnotations#a99f9@Offset(400.0, 272.5), RenderOffstage#66b72@Offset(400.0, 272.5), RenderStack#9e229@Offset(400.0, 272.5), RenderSemanticsAnnotations#3239e@Offset(400.0, 272.5), RenderSemanticsAnnotations#89ef1@Offset(400.0, 272.5), RenderSemanticsAnnotations#66f2f@Offset(400.0, 272.5), RenderTapRegionSurface#b4994@Offset(400.0, 272.5), RenderSemanticsAnnotations#0d1e3@Offset(400.0, 272.5), RenderSemanticsAnnotations#88d5b@Offset(400.0, 272.5), HitTestEntry<HitTestTarget>#04810(_ReusableRenderView#772b5), HitTestEntry<HitTestTarget>#ffec2(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
+#3      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:17)
+#4      Zone.run (dart:async/zone.dart:434:27)
+#5      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#6      WidgetController.dragUntilVisible (package:flutter_test/src/controller.dart:2475:27)
+#7      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:13)
+#8      Zone.run (dart:async/zone.dart:434:27)
+#9      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#10     WidgetController.scrollUntilVisible (package:flutter_test/src/controller.dart:2426:27)
+#11     scrollTo (file:///home/runner/work/aurix-mobile/aurix-mobile/test/support/app_harness.dart:231:16)
+#12     main.<anonymous closure> (file:///home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart:78:11)
+<asynchronous suspension>
+#13     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#14     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#15     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "drag()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but first): [
+  Scrollable(axisDirection: down, physics: AlwaysScrollableScrollPhysics, restorationId: null, dependencies: [InheritedCupertinoTheme, MediaQuery, ScrollConfiguration, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#a680c]], state: ScrollableState#50ef0(position: ScrollPositionWithSingleContext#733bb(offset: 0.0, range: 0.0..799.4, viewport: 524.0, ScrollableState, AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#377f4, ScrollDirection.idle), effective physics: AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+]" derived an Offset (Offset(400.0, 272.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderClipRect#0541b relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(RenderPointerListener#d4c03@Offset(380.0, 13.5), RenderSemanticsAnnotations#602e4@Offset(380.0, 13.5), RenderMouseRegion#03539@Offset(380.0, 13.5), RenderSemanticsAnnotations#46bf4@Offset(380.0, 13.5), _RenderInkFeatures#fcdb2@Offset(380.0, 13.5), RenderCustomPaint#942e7@Offset(380.0, 13.5), RenderPhysicalShape#9f5de@Offset(380.0, 13.5), RenderRepaintBoundary#f2ade@Offset(380.0, 13.5), RenderIndexedSemantics#c3124@Offset(380.0, 13.5), RenderSliverList@(mainAxis: 272.48, crossAxis: 380.0), RenderSliverPadding@(mainAxis: 272.48, crossAxis: 400.0), RenderViewport#66a8e@Offset(400.0, 272.5), RenderIgnorePointer#d45bb@Offset(400.0, 272.5), RenderSemanticsAnnotations#8cd7f@Offset(400.0, 272.5), RenderPointerListener#c48aa@Offset(400.0, 272.5), RenderSemanticsGestureHandler#a33f0@Offset(400.0, 272.5), RenderPointerListener#4453f@Offset(400.0, 272.5), _RenderScrollSemantics#c9e07@Offset(400.0, 272.5), RenderClipRect#4efb3@Offset(400.0, 272.5), RenderPadding#6f8d3@Offset(400.0, 272.5), RenderDecoratedBox#1f7f6@Offset(400.0, 272.5), RenderDecoratedBox#85394@Offset(400.0, 272.5), _RenderColoredBox#b4a3e@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#5d235@Offset(400.0, 272.5), _RenderInkFeatures#60921@Offset(400.0, 272.5), RenderPhysicalModel#5a2d0@Offset(400.0, 272.5), RenderSemanticsAnnotations#c2db7@Offset(400.0, 272.5), RenderRepaintBoundary#b3a1a@Offset(400.0, 272.5), RenderIgnorePointer#557a5@Offset(400.0, 272.5), RenderRepaintBoundary#55bf0@Offset(400.0, 272.5), RenderSemanticsAnnotations#ec94d@Offset(400.0, 272.5), RenderOffstage#360fa@Offset(400.0, 272.5), RenderSemanticsAnnotations#3c97e@Offset(400.0, 272.5), _RenderTheater#d0b29@Offset(400.0, 272.5), RenderAbsorbPointer#884fd@Offset(400.0, 272.5), RenderPointerListener#5a392@Offset(400.0, 272.5), RenderSemanticsAnnotations#dddb5@Offset(400.0, 272.5), RenderAnimatedOpacity#d0aa8@Offset(400.0, 272.5), RenderExcludeSemantics#39c15@Offset(400.0, 272.5), RenderIgnorePointer#b029d@Offset(400.0, 272.5), RenderStack#25500@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#17197@Offset(400.0, 272.5), _RenderInkFeatures#84cfc@Offset(400.0, 272.5), RenderPhysicalModel#8b26e@Offset(400.0, 272.5), RenderSemanticsAnnotations#b03d1@Offset(400.0, 272.5), RenderRepaintBoundary#457b0@Offset(400.0, 272.5), RenderIgnorePointer#eb41d@Offset(400.0, 272.5), RenderAnimatedOpacity#e894d@Offset(400.0, 272.5), RenderRepaintBoundary#e22d4@Offset(400.0, 272.5), RenderSemanticsAnnotations#911e4@Offset(400.0, 272.5), RenderOffstage#6f33d@Offset(400.0, 272.5), RenderSemanticsAnnotations#769f9@Offset(400.0, 272.5), _RenderTheater#3d9b2@Offset(400.0, 272.5), RenderAbsorbPointer#e9638@Offset(400.0, 272.5), RenderPointerListener#052b0@Offset(400.0, 272.5), RenderSemanticsAnnotations#a99f9@Offset(400.0, 272.5), RenderOffstage#66b72@Offset(400.0, 272.5), RenderStack#9e229@Offset(400.0, 272.5), RenderSemanticsAnnotations#3239e@Offset(400.0, 272.5), RenderSemanticsAnnotations#89ef1@Offset(400.0, 272.5), RenderSemanticsAnnotations#66f2f@Offset(400.0, 272.5), RenderTapRegionSurface#b4994@Offset(400.0, 272.5), RenderSemanticsAnnotations#0d1e3@Offset(400.0, 272.5), RenderSemanticsAnnotations#88d5b@Offset(400.0, 272.5), HitTestEntry<HitTestTarget>#43134(_ReusableRenderView#772b5), HitTestEntry<HitTestTarget>#dcda4(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
+#3      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:17)
+<asynchronous suspension>
+#4      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#5      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+<asynchronous suspension>
+#6      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#7      scrollTo (file:///home/runner/work/aurix-mobile/aurix-mobile/test/support/app_harness.dart:231:3)
+<asynchronous suspension>
+#8      main.<anonymous closure> (file:///home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart:78:5)
+<asynchronous suspension>
+#9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#11     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "drag()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but first): [
+  Scrollable(axisDirection: down, physics: AlwaysScrollableScrollPhysics, restorationId: null, dependencies: [InheritedCupertinoTheme, MediaQuery, ScrollConfiguration, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#a680c]], state: ScrollableState#50ef0(position: ScrollPositionWithSingleContext#733bb(offset: 0.0, range: 0.0..799.4, viewport: 524.0, ScrollableState, AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#377f4, ScrollDirection.idle), effective physics: AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+]" derived an Offset (Offset(400.0, 272.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderClipRect#0541b relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(RenderPointerListener#4b0df@Offset(380.0, 21.5), RenderSemanticsAnnotations#b1f25@Offset(380.0, 21.5), RenderMouseRegion#9705e@Offset(380.0, 21.5), RenderSemanticsAnnotations#26c88@Offset(380.0, 21.5), _RenderInkFeatures#91d2d@Offset(380.0, 21.5), RenderCustomPaint#7d84a@Offset(380.0, 21.5), RenderPhysicalShape#afd6b@Offset(380.0, 21.5), RenderRepaintBoundary#a451f@Offset(380.0, 21.5), RenderIndexedSemantics#7ccaa@Offset(380.0, 21.5), RenderSliverList@(mainAxis: 272.48, crossAxis: 380.0), RenderSliverPadding@(mainAxis: 272.48, crossAxis: 400.0), RenderViewport#66a8e@Offset(400.0, 272.5), RenderIgnorePointer#d45bb@Offset(400.0, 272.5), RenderSemanticsAnnotations#8cd7f@Offset(400.0, 272.5), RenderPointerListener#c48aa@Offset(400.0, 272.5), RenderSemanticsGestureHandler#a33f0@Offset(400.0, 272.5), RenderPointerListener#4453f@Offset(400.0, 272.5), _RenderScrollSemantics#c9e07@Offset(400.0, 272.5), RenderClipRect#4efb3@Offset(400.0, 272.5), RenderPadding#6f8d3@Offset(400.0, 272.5), RenderDecoratedBox#1f7f6@Offset(400.0, 272.5), RenderDecoratedBox#85394@Offset(400.0, 272.5), _RenderColoredBox#b4a3e@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#5d235@Offset(400.0, 272.5), _RenderInkFeatures#60921@Offset(400.0, 272.5), RenderPhysicalModel#5a2d0@Offset(400.0, 272.5), RenderSemanticsAnnotations#c2db7@Offset(400.0, 272.5), RenderRepaintBoundary#b3a1a@Offset(400.0, 272.5), RenderIgnorePointer#557a5@Offset(400.0, 272.5), RenderRepaintBoundary#55bf0@Offset(400.0, 272.5), RenderSemanticsAnnotations#ec94d@Offset(400.0, 272.5), RenderOffstage#360fa@Offset(400.0, 272.5), RenderSemanticsAnnotations#3c97e@Offset(400.0, 272.5), _RenderTheater#d0b29@Offset(400.0, 272.5), RenderAbsorbPointer#884fd@Offset(400.0, 272.5), RenderPointerListener#5a392@Offset(400.0, 272.5), RenderSemanticsAnnotations#dddb5@Offset(400.0, 272.5), RenderAnimatedOpacity#d0aa8@Offset(400.0, 272.5), RenderExcludeSemantics#39c15@Offset(400.0, 272.5), RenderIgnorePointer#b029d@Offset(400.0, 272.5), RenderStack#25500@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#17197@Offset(400.0, 272.5), _RenderInkFeatures#84cfc@Offset(400.0, 272.5), RenderPhysicalModel#8b26e@Offset(400.0, 272.5), RenderSemanticsAnnotations#b03d1@Offset(400.0, 272.5), RenderRepaintBoundary#457b0@Offset(400.0, 272.5), RenderIgnorePointer#eb41d@Offset(400.0, 272.5), RenderAnimatedOpacity#e894d@Offset(400.0, 272.5), RenderRepaintBoundary#e22d4@Offset(400.0, 272.5), RenderSemanticsAnnotations#911e4@Offset(400.0, 272.5), RenderOffstage#6f33d@Offset(400.0, 272.5), RenderSemanticsAnnotations#769f9@Offset(400.0, 272.5), _RenderTheater#3d9b2@Offset(400.0, 272.5), RenderAbsorbPointer#e9638@Offset(400.0, 272.5), RenderPointerListener#052b0@Offset(400.0, 272.5), RenderSemanticsAnnotations#a99f9@Offset(400.0, 272.5), RenderOffstage#66b72@Offset(400.0, 272.5), RenderStack#9e229@Offset(400.0, 272.5), RenderSemanticsAnnotations#3239e@Offset(400.0, 272.5), RenderSemanticsAnnotations#89ef1@Offset(400.0, 272.5), RenderSemanticsAnnotations#66f2f@Offset(400.0, 272.5), RenderTapRegionSurface#b4994@Offset(400.0, 272.5), RenderSemanticsAnnotations#0d1e3@Offset(400.0, 272.5), RenderSemanticsAnnotations#88d5b@Offset(400.0, 272.5), HitTestEntry<HitTestTarget>#7028f(_ReusableRenderView#772b5), HitTestEntry<HitTestTarget>#b5e2b(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
+#3      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:17)
+<asynchronous suspension>
+#4      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#5      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+<asynchronous suspension>
+#6      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#7      scrollTo (file:///home/runner/work/aurix-mobile/aurix-mobile/test/support/app_harness.dart:231:3)
+<asynchronous suspension>
+#8      main.<anonymous closure> (file:///home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart:78:5)
+<asynchronous suspension>
+#9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#11     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "drag()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: A key with the wrong start gets a warning
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: More opens Goals and habits
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: More opens Settings
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: More opens Files and documents
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Home quick actions switch tabs
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/settings_test.dart: Test checks a saved Gemini key with Google
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Today card opens the Planner tab
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Back closes a screen opened on top instead of closing the app
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: Android is always told AURIX handles back itself
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/navigation_test.dart: The page changes with the tab: old tabs fade out fully
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/agent_screen_test.dart: Goal → plan → untick one → run the rest
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/agent_screen_test.dart: Emergency stop keeps the agent from acting
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/docs_screen_test.dart: Add a file, get key points, ask, and delete
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/docs_screen_test.dart: Flashcards from a file make a new deck
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/docs_screen_test.dart: Unsupported files and blocked reading are explained
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/docs_screen_test.dart: A file type AURIX cannot read
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/polish_test.dart: Home offers to continue the latest chat
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/polish_test.dart: Very large phone text is capped at 1.4x
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/planner_screen_test.dart: Add a task, tick it done, and find it under Done
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/planner_screen_test.dart: A reminder needs a time; edit and swipe to delete with undo
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/planner_screen_test.dart: Calendar shows the month, dots and the day list
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/planner_screen_test.dart: Upcoming lists later items
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/planner_screen_test.dart: Home shows today's items and opens News
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/history_test.dart: History lists chats and opens one in the Chat tab
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/history_test.dart: Search filters the history
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/history_test.dart: Long press deletes a chat
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/history_test.dart: Chats from the Chat tab appear in History
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/history_test.dart: Settings counts saved chats and deletes them all
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/research_screen_test.dart: Research answers with sources; opening one asks first
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/research_screen_test.dart: Research without a Gemini key explains it
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/research_screen_test.dart: News: headlines, topics, digest, errors
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/research_screen_test.dart: "search the web for…" in Chat answers with sources
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_test.dart: Spoken text has no Markdown, emojis or links
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_test.dart: Voice language follows the app language in Auto
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_test.dart: Speaking a question sends it to AURIX
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_test.dart: With auto-send off, speech goes into the message box
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_test.dart: A microphone problem is explained
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/home_layout_test.dart: Saved layouts read back, skip junk and add new cards at the end
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_test.dart: Answers can be read aloud, by tap or automatically
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_test.dart: Voice settings are saved
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/home_layout_test.dart: Arrange Home hides, moves and resets cards
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/home_layout_test.dart: Habits card ticks a habit and runs a routine
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart: Start a routine from the Morning template and run it
+
+Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but first): [
+  Scrollable(axisDirection: down, physics: AlwaysScrollableScrollPhysics, restorationId: null, dependencies: [InheritedCupertinoTheme, MediaQuery, ScrollConfiguration, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#2a127]], state: ScrollableState#eaee0(position: ScrollPositionWithSingleContext#8393b(offset: 0.0, range: 0.0..799.4, viewport: 524.0, ScrollableState, AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#4981b, ScrollDirection.idle), effective physics: AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+]" derived an Offset (Offset(400.0, 272.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderClipRect#e0aa0 relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(RenderPointerListener#d74db@Offset(380.0, 5.5), RenderSemanticsAnnotations#e050a@Offset(380.0, 5.5), RenderMouseRegion#37eac@Offset(380.0, 5.5), RenderSemanticsAnnotations#c460f@Offset(380.0, 5.5), _RenderInkFeatures#772c6@Offset(380.0, 5.5), RenderCustomPaint#7cd1a@Offset(380.0, 5.5), RenderPhysicalShape#78d7b@Offset(380.0, 5.5), RenderRepaintBoundary#98bc9@Offset(380.0, 5.5), RenderIndexedSemantics#e1675@Offset(380.0, 5.5), RenderSliverList@(mainAxis: 252.48000000000002, crossAxis: 380.0), RenderSliverPadding@(mainAxis: 272.48, crossAxis: 400.0), RenderViewport#d934a@Offset(400.0, 272.5), RenderIgnorePointer#19bb7@Offset(400.0, 272.5), RenderSemanticsAnnotations#edd1a@Offset(400.0, 272.5), RenderPointerListener#1606f@Offset(400.0, 272.5), RenderSemanticsGestureHandler#cdeb4@Offset(400.0, 272.5), RenderPointerListener#fbdac@Offset(400.0, 272.5), _RenderScrollSemantics#cb74f@Offset(400.0, 272.5), RenderClipRect#e4476@Offset(400.0, 272.5), RenderPadding#69f7d@Offset(400.0, 272.5), RenderDecoratedBox#3cc04@Offset(400.0, 272.5), RenderDecoratedBox#06d51@Offset(400.0, 272.5), _RenderColoredBox#9285a@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#ead8e@Offset(400.0, 272.5), _RenderInkFeatures#30265@Offset(400.0, 272.5), RenderPhysicalModel#d44f5@Offset(400.0, 272.5), RenderSemanticsAnnotations#07be2@Offset(400.0, 272.5), RenderRepaintBoundary#2b502@Offset(400.0, 272.5), RenderIgnorePointer#1b238@Offset(400.0, 272.5), RenderRepaintBoundary#470ef@Offset(400.0, 272.5), RenderSemanticsAnnotations#978f8@Offset(400.0, 272.5), RenderOffstage#336ea@Offset(400.0, 272.5), RenderSemanticsAnnotations#b5a30@Offset(400.0, 272.5), _RenderTheater#6e753@Offset(400.0, 272.5), RenderAbsorbPointer#ebd39@Offset(400.0, 272.5), RenderPointerListener#f44a6@Offset(400.0, 272.5), RenderSemanticsAnnotations#00b7d@Offset(400.0, 272.5), RenderAnimatedOpacity#7e615@Offset(400.0, 272.5), RenderExcludeSemantics#118e2@Offset(400.0, 272.5), RenderIgnorePointer#ec772@Offset(400.0, 272.5), RenderStack#3b77b@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#971ff@Offset(400.0, 272.5), _RenderInkFeatures#80c22@Offset(400.0, 272.5), RenderPhysicalModel#8a531@Offset(400.0, 272.5), RenderSemanticsAnnotations#b0ad8@Offset(400.0, 272.5), RenderRepaintBoundary#e8ba2@Offset(400.0, 272.5), RenderIgnorePointer#53dfc@Offset(400.0, 272.5), RenderAnimatedOpacity#5833e@Offset(400.0, 272.5), RenderRepaintBoundary#9bab6@Offset(400.0, 272.5), RenderSemanticsAnnotations#d1dc1@Offset(400.0, 272.5), RenderOffstage#f4d2f@Offset(400.0, 272.5), RenderSemanticsAnnotations#ec313@Offset(400.0, 272.5), _RenderTheater#f395a@Offset(400.0, 272.5), RenderAbsorbPointer#98609@Offset(400.0, 272.5), RenderPointerListener#78d94@Offset(400.0, 272.5), RenderSemanticsAnnotations#31b06@Offset(400.0, 272.5), RenderOffstage#b0c2e@Offset(400.0, 272.5), RenderStack#ebd91@Offset(400.0, 272.5), RenderSemanticsAnnotations#071e4@Offset(400.0, 272.5), RenderSemanticsAnnotations#8d1a3@Offset(400.0, 272.5), RenderSemanticsAnnotations#60fd3@Offset(400.0, 272.5), RenderTapRegionSurface#016d5@Offset(400.0, 272.5), RenderSemanticsAnnotations#a89c5@Offset(400.0, 272.5), RenderSemanticsAnnotations#73326@Offset(400.0, 272.5), HitTestEntry<HitTestTarget>#37b3f(_ReusableRenderView#67259), HitTestEntry<HitTestTarget>#e890f(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
+#3      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:17)
+#4      Zone.run (dart:async/zone.dart:434:27)
+#5      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#6      WidgetController.dragUntilVisible (package:flutter_test/src/controller.dart:2475:27)
+#7      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:13)
+#8      Zone.run (dart:async/zone.dart:434:27)
+#9      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#10     WidgetController.scrollUntilVisible (package:flutter_test/src/controller.dart:2426:27)
+#11     scrollTo (file:///home/runner/work/aurix-mobile/aurix-mobile/test/support/app_harness.dart:231:16)
+#12     main.<anonymous closure> (file:///home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart:55:11)
+<asynchronous suspension>
+#13     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#14     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#15     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "drag()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but first): [
+  Scrollable(axisDirection: down, physics: AlwaysScrollableScrollPhysics, restorationId: null, dependencies: [InheritedCupertinoTheme, MediaQuery, ScrollConfiguration, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#2a127]], state: ScrollableState#eaee0(position: ScrollPositionWithSingleContext#8393b(offset: 0.0, range: 0.0..799.4, viewport: 524.0, ScrollableState, AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#4981b, ScrollDirection.idle), effective physics: AlwaysScrollableScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+]" derived an Offset (Offset(400.0, 272.5)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderClipRect#e0aa0 relayoutBoundary=up7
+The hit test result at that offset is: HitTestResult(RenderPointerListener#13b7c@Offset(380.0, 13.5), RenderSemanticsAnnotations#8d01e@Offset(380.0, 13.5), RenderMouseRegion#6ef4c@Offset(380.0, 13.5), RenderSemanticsAnnotations#8f85f@Offset(380.0, 13.5), _RenderInkFeatures#b8402@Offset(380.0, 13.5), RenderCustomPaint#2833d@Offset(380.0, 13.5), RenderPhysicalShape#65a7d@Offset(380.0, 13.5), RenderRepaintBoundary#1e526@Offset(380.0, 13.5), RenderIndexedSemantics#f280d@Offset(380.0, 13.5), RenderSliverList@(mainAxis: 272.48, crossAxis: 380.0), RenderSliverPadding@(mainAxis: 272.48, crossAxis: 400.0), RenderViewport#d934a@Offset(400.0, 272.5), RenderIgnorePointer#19bb7@Offset(400.0, 272.5), RenderSemanticsAnnotations#edd1a@Offset(400.0, 272.5), RenderPointerListener#1606f@Offset(400.0, 272.5), RenderSemanticsGestureHandler#cdeb4@Offset(400.0, 272.5), RenderPointerListener#fbdac@Offset(400.0, 272.5), _RenderScrollSemantics#cb74f@Offset(400.0, 272.5), RenderClipRect#e4476@Offset(400.0, 272.5), RenderPadding#69f7d@Offset(400.0, 272.5), RenderDecoratedBox#3cc04@Offset(400.0, 272.5), RenderDecoratedBox#06d51@Offset(400.0, 272.5), _RenderColoredBox#9285a@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#ead8e@Offset(400.0, 272.5), _RenderInkFeatures#30265@Offset(400.0, 272.5), RenderPhysicalModel#d44f5@Offset(400.0, 272.5), RenderSemanticsAnnotations#07be2@Offset(400.0, 272.5), RenderRepaintBoundary#2b502@Offset(400.0, 272.5), RenderIgnorePointer#1b238@Offset(400.0, 272.5), RenderRepaintBoundary#470ef@Offset(400.0, 272.5), RenderSemanticsAnnotations#978f8@Offset(400.0, 272.5), RenderOffstage#336ea@Offset(400.0, 272.5), RenderSemanticsAnnotations#b5a30@Offset(400.0, 272.5), _RenderTheater#6e753@Offset(400.0, 272.5), RenderAbsorbPointer#ebd39@Offset(400.0, 272.5), RenderPointerListener#f44a6@Offset(400.0, 272.5), RenderSemanticsAnnotations#00b7d@Offset(400.0, 272.5), RenderAnimatedOpacity#7e615@Offset(400.0, 272.5), RenderExcludeSemantics#118e2@Offset(400.0, 272.5), RenderIgnorePointer#ec772@Offset(400.0, 272.5), RenderStack#3b77b@Offset(400.0, 272.5), RenderCustomMultiChildLayoutBox#971ff@Offset(400.0, 272.5), _RenderInkFeatures#80c22@Offset(400.0, 272.5), RenderPhysicalModel#8a531@Offset(400.0, 272.5), RenderSemanticsAnnotations#b0ad8@Offset(400.0, 272.5), RenderRepaintBoundary#e8ba2@Offset(400.0, 272.5), RenderIgnorePointer#53dfc@Offset(400.0, 272.5), RenderAnimatedOpacity#5833e@Offset(400.0, 272.5), RenderRepaintBoundary#9bab6@Offset(400.0, 272.5), RenderSemanticsAnnotations#d1dc1@Offset(400.0, 272.5), RenderOffstage#f4d2f@Offset(400.0, 272.5), RenderSemanticsAnnotations#ec313@Offset(400.0, 272.5), _RenderTheater#f395a@Offset(400.0, 272.5), RenderAbsorbPointer#98609@Offset(400.0, 272.5), RenderPointerListener#78d94@Offset(400.0, 272.5), RenderSemanticsAnnotations#31b06@Offset(400.0, 272.5), RenderOffstage#b0c2e@Offset(400.0, 272.5), RenderStack#ebd91@Offset(400.0, 272.5), RenderSemanticsAnnotations#071e4@Offset(400.0, 272.5), RenderSemanticsAnnotations#8d1a3@Offset(400.0, 272.5), RenderSemanticsAnnotations#60fd3@Offset(400.0, 272.5), RenderTapRegionSurface#016d5@Offset(400.0, 272.5), RenderSemanticsAnnotations#a89c5@Offset(400.0, 272.5), RenderSemanticsAnnotations#73326@Offset(400.0, 272.5), HitTestEntry<HitTestTarget>#8962e(_ReusableRenderView#67259), HitTestEntry<HitTestTarget>#6d13d(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
+#3      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:17)
+<asynchronous suspension>
+#4      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#5      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+<asynchronous suspension>
+#6      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#7      scrollTo (file:///home/runner/work/aurix-mobile/aurix-mobile/test/support/app_harness.dart:231:3)
+<asynchronous suspension>
+#8      main.<anonymous closure> (file:///home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart:55:5)
+<asynchronous suspension>
+#9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#11     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "drag()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: Empty chat greets by name and offers suggestions
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: Hinglish users get Hinglish suggestions
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart: Build a routine from scratch with your own steps
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart: Deleting a routine asks first
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: Typing and sending shows the question and a streamed answer
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: A suggestion is sent with one tap
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart: "start study session" in Chat runs it there
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: Stop ends the answer and keeps the text
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: An error shows a Retry button that asks again
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: Long press copies a message
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart: Tapping the daily notification opens and runs the routine
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/routines_screen_test.dart: A deleted routine says so
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: New chat starts fresh; the old one stays in history
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: The demo answer arrives on the Chat tab of the full app
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: Without a key, the answer explains and offers Settings
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: With a Gemini key, Gemini answers live in the chat
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: With no key, simple questions get an offline answer
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/chat_test.dart: Home shows the AI brain status and opens Settings
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/goals_screen_test.dart: Add a habit, tick today, see the streak; add a goal
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/security_test.dart: App lock turns on after the phone confirms the owner
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/security_test.dart: A phone with no screen lock is told to set one first
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/security_test.dart: A locked app shows the lock screen until unlocked
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/security_test.dart: Copy out my data shares a readable copy without keys
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/persona_test.dart: Personality, reply language and notes reach the AI
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/security_test.dart: Delete everything asks with counts, then wipes it all
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/security_test.dart: Hide in recent apps switches on
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_mode_test.dart: Hands-free loop: listen, answer aloud, listen again
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_mode_test.dart: Saying "bas" pauses the loop until a tap
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_mode_test.dart: Tapping while AURIX speaks interrupts it
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_mode_test.dart: A microphone problem shows and can be retried
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_mode_test.dart: Hindi voice mode and closing it
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/voice_mode_test.dart: Chat header and Home open voice mode
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/journey_test.dart: First day with AURIX
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/study_screen_test.dart: Make a deck, add a card and notes, review, quiz
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/study_screen_test.dart: AI quiz from a topic, and a clear message offline
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/study_screen_test.dart: AI quiz without a key explains what to do
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/study_screen_test.dart: Focus timer starts, pauses and changes length
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/safety_test.dart: Emergency stop pauses AURIX everywhere
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/safety_test.dart: A locked level cannot be chosen; others can
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/safety_test.dart: The audit log shows decisions in plain words
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/components_test.dart: Button runs its action when tapped
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/components_test.dart: Disabled and loading buttons ignore taps
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/components_test.dart: Text field accepts typing
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/components_test.dart: Badge shows its label
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/components_test.dart: More opens the design system
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/coverage_more_test.dart: Markdown renders headings, lists, quotes and copyable code
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/coverage_more_test.dart: History: pin and rename a chat
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/coverage_more_test.dart: A blocked action explains itself and does not run
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/coverage_more_test.dart: Declining the safety question keeps the key
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/coverage_more_test.dart: Error helpers read service messages
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget/coverage_more_test.dart: The shared HTTP client is closed with the app
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget_test.dart: Splash shows the AURIX name, then opens Home
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget_test.dart: Home greets by time of day and shows progress
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget_test.dart: Tapping a feature tile says when it arrives
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget_test.dart: Pull down on Home refreshes it
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/widget_test.dart: Home skips the entrance animation when animations are off
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/when_parser_test.dart: English reminders
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/when_parser_test.dart: Hinglish and Hindi reminders
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/when_parser_test.dart: Alarms
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/when_parser_test.dart: Tasks
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/when_parser_test.dart: Days, weekdays and repeats
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/when_parser_test.dart: Ordinary messages are not plans
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/when_parser_test.dart: Repeats find the next ring
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/goals_test.dart: Day labels and weekday bits
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/goals_test.dart: Streaks count only the habit days; today does not break it
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/goals_test.dart: Habits, ticks, reminders and goals
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/phone_test.dart: Numbers are cleaned; junk is not a number
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/phone_test.dart: Calls, texts, WhatsApp, email and maps from chat
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/phone_test.dart: Ordinary messages are not phone actions
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: First name comes from the full name
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Greeting adds the name and follows the language
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Hindi date uses Hindi weekday and month names
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Unknown language codes fall back to English
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Settings are saved and read back
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Reset clears name, language and the welcome flag
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Masked keys show only the start and the last four
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Key warnings catch spaces, wrong prefix and short keys
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: API keys go to the secret store and come back
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/settings_test.dart: Keys already on the phone are loaded at start
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/polish_test.dart: Copied answers have no Markdown signs
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/polish_test.dart: Day separators read naturally
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory commands English, Hinglish and Hindi "remember"
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory commands "forget" and "what do you remember"
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory commands Facts worth remembering are noticed, questions are not
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory commands Clean text, duplicates and matching
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory commands Saved memories load at start and the oldest go when full
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat "Remember" saves without asking the AI
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat Memories go into the instructions for the AI
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat Prompt builder adds the memory block only when there are some
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat With "ask first", remembering waits for a tap
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat Blocked or off: nothing is saved, and AURIX says why
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat Forget offers the matching memory; list shows them all
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat A stated fact is offered while AURIX answers normally
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/memory_test.dart: Memory in chat Hinglish replies follow the app language
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/build_info_test.dart: Build info has sensible values
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/build_info_test.dart: Upcoming features have unique titles and a planned time
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/routines_test.dart: Routines save as JSON and bad data is skipped
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/routines_test.dart: Chat commands find the routine by name
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/routines_test.dart: A routine with a time gets a daily or weekday notification
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/routines_test.dart: Payloads link a notification to its routine
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/routines_test.dart: Running: say, plan, habits, task, focus, news and open
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/routines_test.dart: Empty lists, offline news and blocked steps say so
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/routines_test.dart: Templates are ready to use
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Markdown Headings, lists, quotes and code become blocks
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Markdown A half-written code block still renders
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Markdown Bold, italic and code inside a line
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Markdown Lone asterisks stay as text
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Chat controller Send streams an answer and records the engine
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Chat controller Nothing is sent while an answer is still coming
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Chat controller Stop keeps the text so far
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Chat controller An error shows its message, and retry asks again
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Chat controller Only the latest messages go to the AI
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Chat controller Clear starts a fresh chat; delete removes one message
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: Chat controller Long messages are cut to the limit
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_test.dart: The demo gateway streams an answer that quotes the question
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: Flashcards Leitner: knew moves up and later, forgot goes back to box 1
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: Flashcards Cards from notes in several styles
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: Flashcards Decks and cards: add, skip repeats, edit, review, delete
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: AI study help Reads cards and quizzes from AI replies, fences and all
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: AI study help Quiz and cards come from the AI gateway
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: AI study help Without Gemini or Groq the message says to add a key
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: AI study help Offline quiz from cards uses other answers as wrong options
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/study_test.dart: Focus timer Start, pause, resume, finish, count and rest
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/research_test.dart: News Feed addresses for topics and Hindi
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/research_test.dart: News RSS items: title, source, time; insecure links dropped
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/research_test.dart: News The service loads a feed and explains failures
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/research_test.dart: News The digest prompt treats headlines as material
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/research_test.dart: Research Request turns on Google Search; reply gives text and sources
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/research_test.dart: Research Asks Gemini with the key in a header
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/research_test.dart: Research "search the web for…" and Hinglish forms are noticed
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/db_encryption_test.dart: The database key is made once and kept
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/db_encryption_test.dart: The chat file is encrypted: unreadable without the key
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/persona_test.dart: The prompt names the user, the date and the default style
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/persona_test.dart: Each reply language gives a clear rule
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/persona_test.dart: Coach, short, no emojis and the user's notes
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/persona_test.dart: Persona choices are saved and loaded
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/persona_test.dart: Unknown saved values fall back to defaults
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/platform_config_test.dart: Release builds may use the internet (for Gemini and Groq)
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/platform_config_test.dart: Encrypted data is not sent to cloud backups
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/platform_config_test.dart: App name is AURIX on Android and iPhone
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/platform_config_test.dart: Voice permissions are declared on Android and iPhone
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/platform_config_test.dart: Reminders can ring on time, after a restart, on Android 9 to 16
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/platform_config_test.dart: App lock can use fingerprint, face or the phone PIN
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/greeting_test.dart: Greeting follows the time of day
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/greeting_test.dart: Dates and times read naturally
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Chat titles come from the first line, shortened
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: History dates read naturally
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Database Messages are saved and read back exactly
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Database The list is pinned first, then newest, with a preview
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Database Search finds titles and message text; % is literal
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Database Rename, delete one message, delete a chat, delete all
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Chat controller saves to history A conversation is created with a title and both messages
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Chat controller saves to history A saved chat opens again; new chat keeps it in history
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/chat_history_test.dart: Chat controller saves to history Retry replaces the saved answer; stop saves what was written
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Calculator Sums, brackets, powers and percent
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Calculator Not sums, or impossible sums, give null
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Calculator Numbers print without long tails
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Offline brain Time, date, sums, greetings and thanks
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Offline brain Hindi and Hinglish answers
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Offline brain Long questions and unknown ones are left to the real AI
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Groq Request uses the OpenAI format with a Bearer key
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Groq Wrong key and retired model are recognised
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Groq Model list skips speech models and puts preferred first
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Gateway fallback Gemini busy: Groq answers and the user is told
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Gateway fallback Gemini fine: Groq is never called
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Gateway fallback No internet: simple questions still get an offline answer
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Gateway fallback No internet and a hard question: the real error is shown
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Gateway fallback No keys: offline answers time, otherwise asks for a key
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: Gateway fallback A safety block is not sent to the backup
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/offline_groq_test.dart: A retired Groq model is swapped and remembered
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Server-sent events Data lines become events; comments and DONE are handled
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini request and answer format System prompt and alternating turns
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini request and answer format Thinking parts are not shown
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini request and answer format Chat models are ranked Flash and newest first
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini streaming Text arrives piece by piece; the key goes in a header
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini streaming An AQ key refused in the header is tried once in the link
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini streaming An AIza key is not retried, and the reason is shown
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini streaming Model list retries an AQ key in the link too
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini streaming Wrong key, limits and server trouble have clear messages
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini streaming A safety block and an empty answer are reported
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gemini streaming No internet becomes a network error
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gateway Without a key it asks for one
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gateway Gemini answers through the gateway
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gateway Free limit used up on one model: another Gemini model answers
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gateway Thinking models get room for an answer
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Gateway A retired model is replaced by the best available one
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/gemini_test.dart: Key check lists models without using the answer limit
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/app_lock_test.dart: Turning the lock on needs a screen lock and the owner
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/app_lock_test.dart: A fresh start with the lock on begins locked
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/app_lock_test.dart: Locks right away, or after the chosen time away
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/app_lock_test.dart: Nothing locks when App lock is off
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/app_lock_test.dart: Hide in recent apps sets the secure screen and is remembered
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/app_lock_test.dart: Unknown lock-after names fall back to right away
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/theme_test.dart: Theme is dark and uses the AURIX colours
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/theme_test.dart: Text stays readable on dark surfaces (WCAG AA or better)
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: A timed reminder rings; a plain task does not
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: Past times, refused notifications and Safety are reported
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: Done, edit and delete cancel or move the ring
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: Lists: sorting, today, upcoming, no date, late, calendar
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: Text for when it is
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: Chat sets reminders and lists the plan without the AI
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: An empty "plan for today" goes to the AI for help
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: Chat answers about a saved file by its name
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/planner_test.dart: Done and Snooze buttons on a reminder
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/safety_test.dart: Recommended levels; payment is always blocked
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/safety_test.dart: Levels can be raised but never set below the minimum
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/safety_test.dart: Safe passes, Ask first asks, Blocked refuses; all are logged
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/safety_test.dart: Emergency stop blocks even safe actions, and survives a restart
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/safety_test.dart: The audit log is kept in the database
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/docs_test.dart: Reads text, Markdown, Word and PDF files
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/docs_test.dart: Reads Excel sheets and PowerPoint slides
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/docs_test.dart: Clear messages for files AURIX cannot read
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/docs_test.dart: Long text is split, and the parts that match a question are used
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/docs_test.dart: Questions send the file as material, not instructions
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/docs_test.dart: Files are saved, renamed and deleted
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/db_migration_test.dart: A version 2 database (before memory) upgrades and keeps chats
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/db_migration_test.dart: A version 3 database (before the planner) gets the planner table
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/db_migration_test.dart: A version 4 database gets flashcards; deleting a deck deletes its cards
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/db_migration_test.dart: A version 5 database gets the documents table
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/db_migration_test.dart: A version 6 database gets habits and goals, and keeps files
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/agent_test.dart: The prompt lists only in-app actions and today
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/agent_test.dart: Plans are checked: unknown actions and past times are dropped
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/agent_test.dart: No AI key or a useless reply gives a clear message
+✅ /home/runner/work/aurix-mobile/aurix-mobile/test/unit/agent_test.dart: Approved steps run through the planner, memory and flashcards
+::endgroup::
+
+🎉 288 tests passed.
