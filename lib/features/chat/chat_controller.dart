@@ -16,6 +16,7 @@ import '../../core/routines/routines.dart';
 import '../../core/money/money.dart';
 import '../../core/study/exams.dart';
 import '../../core/study/homework.dart';
+import '../../core/study/marks.dart';
 import '../../core/study/subject_time.dart';
 import '../../core/study/timetable.dart';
 import '../../core/review/weekly_review.dart';
@@ -156,6 +157,19 @@ class ChatController extends Notifier<ChatState> {
     final routine = parseRoutineCommand(limited, ref.read(routinesProvider));
     if (routine != null) {
       _runRoutine(routine);
+      return;
+    }
+    final mark = parseMarks(
+      limited,
+      studySubjects(
+          ref.read(examsProvider), ref.read(timetableProvider), _now()),
+    );
+    if (mark != null) {
+      _answerMarkAdded(mark);
+      return;
+    }
+    if (asksMarks(limited) && ref.read(marksProvider).isNotEmpty) {
+      _answerMarks();
       return;
     }
     if (isHomeworkQuestion(limited)) {
@@ -521,6 +535,47 @@ class ChatController extends Notifier<ChatState> {
     _localAnswer(
       '${_say('Next exam: **${next.subject}** ${whenExam(next, now)}.', 'Agla exam: **${next.subject}**, ${whenExam(next, now)}.', 'अगला एग्ज़ाम: **${next.subject}**, ${whenExam(next, now)}।')}\n$lines',
     );
+  }
+
+  /// "maths mein 42/50 aaye": saves the result in Study → Marks.
+  Future<void> _answerMarkAdded((String, double, double) mark) async {
+    final (subject, got, outOf) = mark;
+    final saved =
+        await ref.read(marksProvider.notifier).add(subject, got, outOf);
+    if (!ref.mounted || saved == null) return;
+    final all = ref.read(marksProvider);
+    final avg = subjectAverages(all)
+        .firstWhere((s) => s.$1.toLowerCase() == subject.toLowerCase());
+    _localAnswer([
+      _say(
+          'Saved: **$subject ${marksNumber(got)}/${marksNumber(outOf)}** (${percentText(saved.percent)}).',
+          'Save kiya: **$subject ${marksNumber(got)}/${marksNumber(outOf)}** (${percentText(saved.percent)}).',
+          'सेव किया: **$subject ${marksNumber(got)}/${marksNumber(outOf)}** (${percentText(saved.percent)})।'),
+      if (avg.$3 > 1)
+        _say('$subject average is now ${percentText(avg.$2)} over ${avg.$3} tests.',
+            '$subject ka average ab ${percentText(avg.$2)} hai (${avg.$3} tests).',
+            '$subject का औसत अब ${percentText(avg.$2)} है (${avg.$3} टेस्ट)।'),
+    ].join(' '));
+  }
+
+  /// "mera average kya hai": averages per subject and overall vs target.
+  void _answerMarks() {
+    final all = ref.read(marksProvider);
+    final target = ref.read(marksTargetProvider);
+    final overall = overallPercent(all)!;
+    final lines = [
+      for (final (name, avg, n) in subjectAverages(all))
+        '- $name: ${percentText(avg)} ($n test${n == 1 ? '' : 's'})',
+    ].join('\n');
+    final gap = overall >= target
+        ? _say('You are at or above your $target% target.',
+            'Aap $target% target par ya usse upar ho.',
+            'आप $target% लक्ष्य पर या उससे ऊपर हैं।')
+        : _say('${percentText(target - overall)} to go for your $target% target.',
+            '$target% target ke liye ${percentText(target - overall)} aur chahiye.',
+            '$target% लक्ष्य के लिए ${percentText(target - overall)} और चाहिए।');
+    _localAnswer(
+        '${_say('Overall: **${percentText(overall)}**.', 'Overall: **${percentText(overall)}**.', 'कुल: **${percentText(overall)}**।')} $gap\n$lines');
   }
 
   /// "maths homework ex 5.2": a Planner task due at the subject's next

@@ -12,6 +12,7 @@ import '../../core/safety/safety.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/study/exams.dart';
 import '../../core/study/flashcards.dart';
+import '../../core/study/marks.dart';
 import '../../core/study/timetable.dart';
 import '../../core/planner/reminders.dart';
 import '../chat/chat_controller.dart';
@@ -211,6 +212,16 @@ class MyData {
             'subject': c.subject,
           },
       ],
+      'marks': [
+        for (final m in ref.read(marksProvider))
+          {
+            'subject': m.subject,
+            'got': m.got,
+            'outOf': m.outOf,
+            'date': m.date.toIso8601String(),
+            if (m.name.isNotEmpty) 'name': m.name,
+          },
+      ],
       'chats': chats,
     };
     return const JsonEncoder.withIndent('  ').convert(data);
@@ -380,6 +391,27 @@ class MyData {
       if (await table.add(subject, w, s, e) != null) added++;
     }
 
+    final marks = ref.read(marksProvider.notifier);
+    final haveMarks = {
+      for (final m in ref.read(marksProvider))
+        '${m.subject}|${m.got}|${m.outOf}|${m.date}',
+    };
+    for (final m in list('marks')) {
+      final subject = m['subject'], got = m['got'], out = m['outOf'];
+      final at = date(m['date']);
+      if (subject is! String || got is! num || out is! num || at == null) {
+        continue;
+      }
+      if (!haveMarks.add('$subject|${got.toDouble()}|${out.toDouble()}|$at')) {
+        continue;
+      }
+      if (await marks.add(subject, got.toDouble(), out.toDouble(),
+              date: at, name: m['name'] as String? ?? '') !=
+          null) {
+        added++;
+      }
+    }
+
     final repo = ref.read(chatRepositoryProvider);
     final haveChats = {
       for (final c in await repo.search('')) c.title,
@@ -450,6 +482,10 @@ class MyData {
     final table = ref.read(timetableProvider.notifier);
     for (final c in [...ref.read(timetableProvider)]) {
       await table.remove(c.id);
+    }
+    final marks = ref.read(marksProvider.notifier);
+    for (final m in [...ref.read(marksProvider)]) {
+      await marks.remove(m.id);
     }
     await ref.read(auditLogProvider).clear();
   }

@@ -5,6 +5,7 @@ import 'package:aurix/core/memory/memory.dart';
 import 'package:aurix/core/planner/planner.dart';
 import 'package:aurix/core/study/exams.dart';
 import 'package:aurix/core/study/flashcards.dart';
+import 'package:aurix/core/study/marks.dart';
 import 'package:aurix/core/study/timetable.dart';
 import 'package:aurix/features/home/home_screen.dart';
 import 'package:aurix/features/settings/my_data.dart';
@@ -40,6 +41,7 @@ Future<void> _seed(WidgetTester tester) async {
     await c.read(goalsProvider.notifier).addGoal('Score 95%');
     await c.read(examsProvider.notifier).add('English', DateTime(2027, 1, 4));
     await c.read(timetableProvider.notifier).add('Maths', 1, 480, 520);
+    await c.read(marksProvider.notifier).add('Maths', 42, 50);
   });
   await tester.pump();
 }
@@ -193,7 +195,8 @@ void main() {
     expect(c.read(goalsProvider).goals.single.title, 'Score 95%');
     expect(c.read(examsProvider).single.subject, 'English');
     expect(c.read(timetableProvider).single.start, 480);
-    expect(find.text('Restored 8 items.'), findsOneWidget);
+    expect(c.read(marksProvider).single.got, 42);
+    expect(find.text('Restored 9 items.'), findsOneWidget);
 
     // The same copy again adds nothing twice.
     picker.queue.add(textFile('aurix-backup.json', copy!));
@@ -247,6 +250,7 @@ void main() {
     expect(c.read(goalsProvider).goals, isEmpty);
     expect(c.read(examsProvider), isEmpty);
     expect(c.read(timetableProvider), isEmpty);
+    expect(c.read(marksProvider), isEmpty);
     expect(find.text('Everything is deleted.'), findsOneWidget);
   });
 

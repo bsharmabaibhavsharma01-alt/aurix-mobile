@@ -22,6 +22,7 @@ void main() {
       extra: [studyClockProvider.overrideWithValue(() => now)],
     );
     await settle(tester);
+    await scrollTo(tester, find.byKey(const Key('study-no-decks')));
     expect(find.byKey(const Key('study-no-decks')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('study-new-deck')));
@@ -85,6 +86,7 @@ void main() {
     await tester.tap(find.byKey(const Key('gate-confirm')));
     await settle(tester);
     expect(store.deckList, isEmpty);
+    await scrollTo(tester, find.byKey(const Key('study-no-decks')));
     expect(find.byKey(const Key('study-no-decks')), findsOneWidget);
   });
 

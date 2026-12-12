@@ -113,6 +113,10 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Marks', Icons.grade_outlined,
+      'Study → Marks keeps your test results, the average per subject, and '
+          'how close you are to your target. Tap the target to change it.',
+      ['maths mein 42/50 aaye', 'mera average kya hai']),
   HelpTopic('Homework', Icons.menu_book_outlined,
       'Study → Homework, or tell AURIX in Chat. It is due at your next '
           'class of that subject, from the timetable.',

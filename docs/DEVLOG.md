@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 311–320 — 2026-12-12 (marks tracker)
+
+Built:
+- Study → Marks: add each test (subject, marks, out of, optional name). Each subject shows its average with a bar and an arrow when the latest test went up or down. The overall percent (each subject counted the same, as on a report card) is compared with your target, 90% to start; tap the target to change it.
+- Chat: "maths mein 42/50 aaye", "got 18 out of 20 in English" save a result and give the new subject average; "mera average kya hai" / "how are my marks" lists every subject and how far you are from the target. All worked out on the phone, no AI.
+- Marks are in the backup file, restore brings them back, and Delete everything clears them.
+
+Status: waiting for CI.
+
 ## V2, Days 301–310 — 2026-12-12 (homework tracker)
 
 Built:
@@ -9,7 +18,7 @@ Built:
 - Chat: "maths homework ex 5.2", "English ka homework essay on trees", "science homework kal tak page 40" add it the same way; "pending homework?" lists what is left, soonest first. "Remind me to do homework at 5 pm" stays a normal reminder.
 - Homework is a Planner task (so it also shows in Planner and the backup), and Home shows how many are due by tomorrow.
 
-Status: waiting for CI.
+Status: Built. CI build 46 published AURIX-1.0.46 (364 tests, coverage 91.6%). Not yet verified on a phone.
 
 ## V2, Days 291–300 — 2026-12-12 (study time by subject)
 
