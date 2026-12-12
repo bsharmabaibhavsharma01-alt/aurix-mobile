@@ -38,6 +38,7 @@ void main() {
       ],
     );
     await settle(tester);
+    await scrollTo(tester, find.byKey(const Key('exam-plan')));
     expect(find.text('English'), findsOneWidget);
     expect(find.textContaining('in 7 days'), findsOneWidget);
 
@@ -57,6 +58,8 @@ void main() {
     expect(planner.items.length, added, reason: 'no duplicates');
     expect(find.text('The plan is already in Planner.'), findsOneWidget);
 
+    await tester.ensureVisible(find.byKey(const Key('exam-delete-e2')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('exam-delete-e2')));
     await settle(tester);
     expect(find.text('Hindi'), findsNothing);

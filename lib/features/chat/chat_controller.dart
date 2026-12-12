@@ -19,6 +19,7 @@ import '../../core/study/homework.dart';
 import '../../core/study/marks.dart';
 import '../../core/study/subject_time.dart';
 import '../../core/study/syllabus.dart';
+import '../../core/study/today_plan.dart';
 import '../../core/study/timetable.dart';
 import '../../core/review/weekly_review.dart';
 import '../../core/phone/contacts.dart';
@@ -171,6 +172,10 @@ class ChatController extends Notifier<ChatState> {
     }
     if (asksMarks(limited) && ref.read(marksProvider).isNotEmpty) {
       _answerMarks();
+      return;
+    }
+    if (asksTodayPlan(limited)) {
+      _answerTodayPlan();
       return;
     }
     if (asksSyllabus(limited) && ref.read(syllabusProvider).isNotEmpty) {
@@ -554,6 +559,33 @@ class ChatController extends Notifier<ChatState> {
     _localAnswer(
       '${_say('Next exam: **${next.subject}** ${whenExam(next, now)}.', 'Agla exam: **${next.subject}**, ${whenExam(next, now)}.', 'अगला एग्ज़ाम: **${next.subject}**, ${whenExam(next, now)}।')}\n$lines',
     );
+  }
+
+  /// "aaj kya padhu?": today's chapters from the exams and syllabus.
+  void _answerTodayPlan() {
+    final now = _now();
+    final steps =
+        todayPlan(ref.read(examsProvider), ref.read(syllabusProvider), now);
+    if (steps.isEmpty) {
+      final hw = openHomework(ref.read(plannerProvider));
+      _localAnswer([
+        _say(
+            'I have no chapters to plan for today. Add exam dates and each subject\'s chapters in Study, and I will plan each day.',
+            'Aaj ke liye koi chapter plan nahi hai. Study mein exam dates aur chapters add karo, main roz plan bana dunga.',
+            'आज के लिए कोई अध्याय योजना नहीं है। Study में परीक्षा की तारीखें और अध्याय जोड़ें, मैं रोज़ योजना बना दूँगा।'),
+        if (hw.isNotEmpty)
+          _say('You do have ${hw.length} homework pending.',
+              'Waise ${hw.length} homework baaki hai.',
+              'वैसे ${hw.length} होमवर्क बाकी है।'),
+      ].join(' '));
+      return;
+    }
+    final lines = [
+      for (final s in steps)
+        '- ${s.revise ? 'Revise' : 'Study'} **${s.chapter.name}** (${s.exam.subject} exam ${whenExam(s.exam, now)})',
+    ].join('\n');
+    _localAnswer(
+        '${_say('Today\'s plan:', 'Aaj ka plan:', 'आज की योजना:')}\n$lines\n${_say('Tell me "<chapter> ho gaya" when you finish one.', 'Ek khatam ho to "<chapter> ho gaya" bolo.', 'एक पूरा होने पर "<chapter> ho gaya" कहें।')}');
   }
 
   /// "syllabus kitna hua?": chapters studied and revised per subject, or

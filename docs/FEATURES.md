@@ -50,6 +50,7 @@
 | Study time by subject in focus timer, weekly review and Chat | V2, Days 291–300 | Built (CI passed, awaiting phone check) |
 | Homework tracker, due at the next class of that subject | V2, Days 301–310 | Built (CI passed, awaiting phone check) |
 | Marks tracker: subject averages, overall vs target, by chat too | V2, Days 311–320 | Built (CI passed, awaiting phone check) |
-| Syllabus tracker: chapters studied and revised, percent on exams | V2, Days 321–330 | Built (CI pending) |
+| Syllabus tracker: chapters studied and revised, percent on exams | V2, Days 321–330 | Built (CI passed, awaiting phone check) |
+| Today's study plan from exams and syllabus, on Study, Home and Chat | V2, Days 331–340 | Built (CI pending) |
 | iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |

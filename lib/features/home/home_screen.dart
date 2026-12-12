@@ -14,6 +14,8 @@ import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
 import '../../core/study/exams.dart';
 import '../../core/study/homework.dart';
+import '../../core/study/syllabus.dart';
+import '../../core/study/today_plan.dart';
 import '../../core/study/timetable.dart';
 import '../../core/study/focus_timer.dart';
 import '../planner/plan_format.dart';
@@ -643,6 +645,8 @@ class _TodayCard extends ConsumerWidget {
     final nowClass = currentClass(classes, now);
     final upClass = nextClass(classes, now);
     final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final plan = todayPlan(
+        ref.watch(examsProvider), ref.watch(syllabusProvider), now);
     final homeworkSoon = openHomework(ref.watch(plannerProvider))
         .where((i) => i.due != null && !i.due!.isAfter(tomorrow))
         .length;
@@ -717,6 +721,18 @@ class _TodayCard extends ConsumerWidget {
                     : '🏫 Next class: ${upClass!.$1.subject} '
                         '${classDayText(upClass.$2, now)} at ${clockText(upClass.$1.start)}',
                 key: const Key('home-class'),
+                style: textTheme.bodySmall,
+              ),
+            ),
+          if (plan.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                '🎯 Study today: ${plan.first.revise ? 'revise ' : ''}${plan.first.chapter.name}'
+                '${plan.length > 1 ? ' (+${plan.length - 1} more in Study)' : ''}',
+                key: const Key('home-plan'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: textTheme.bodySmall,
               ),
             ),

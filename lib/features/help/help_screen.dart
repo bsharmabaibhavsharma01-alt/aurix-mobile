@@ -113,6 +113,10 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Today\'s study plan', Icons.track_changes,
+      'With exam dates and chapters added, Study shows what to study today '
+          'so every exam is covered in time. Tick each chapter when done.',
+      ['aaj kya padhu?']),
   HelpTopic('Syllabus', Icons.checklist_outlined,
       'Study → Syllabus: paste each subject\'s chapters, then tap a chapter '
           'when you have studied it and again when revised.',

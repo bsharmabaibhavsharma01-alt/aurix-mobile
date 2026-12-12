@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 331–340 — 2026-12-12 (today's study plan)
+
+Built:
+- Study → Today's plan: for each exam in the next 45 days, the chapters not started are spread over the study days left (other exam days are not study days), so a subject with 5 chapters and 3 days left gets 2 today. When every chapter is studied, revising is planned the same way. Nearest exam first, up to 6 chapters. The tick marks a chapter studied (or revised).
+- Home's Today card shows the first chapter to study, and how many more are planned.
+- Chat: "aaj kya padhu?" / "what should I study today?" lists today's chapters; with nothing to plan it says what to add, and mentions pending homework.
+
+Status: waiting for CI.
+
 ## V2, Days 321–330 — 2026-12-12 (syllabus tracker)
 
 Built:
@@ -10,7 +19,7 @@ Built:
 - Chat: "Climate chapter ho gaya", "revised Minerals" mark the chapter named; "syllabus kitna hua?" or "geography syllabus?" gives the progress, and for one subject, the chapters not started yet. No AI needed.
 - The syllabus is in the backup file, restore brings it back (no duplicates), and Delete everything clears it.
 
-Status: waiting for CI.
+Status: Built. CI build 48 published AURIX-1.0.48 (375 tests, coverage 91.7%). Not yet verified on a phone.
 
 ## V2, Days 311–320 — 2026-12-12 (marks tracker)
 
