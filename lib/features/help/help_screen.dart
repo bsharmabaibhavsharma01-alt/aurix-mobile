@@ -113,6 +113,10 @@ const helpTopics = <HelpTopic>[
           'phone. Settings → Lock and data has App lock, Copy out my data '
           'and Delete everything.',
       []),
+  HelpTopic('Homework', Icons.menu_book_outlined,
+      'Study → Homework, or tell AURIX in Chat. It is due at your next '
+          'class of that subject, from the timetable.',
+      ['maths homework ex 5.2', 'pending homework?']),
   HelpTopic('Study time by subject', Icons.timer_outlined,
       'In the focus timer, pick what you are studying before you start. '
           'Weekly review shows minutes per subject and flags exams you have '

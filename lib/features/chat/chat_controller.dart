@@ -15,6 +15,7 @@ import '../../core/research/research.dart';
 import '../../core/routines/routines.dart';
 import '../../core/money/money.dart';
 import '../../core/study/exams.dart';
+import '../../core/study/homework.dart';
 import '../../core/study/subject_time.dart';
 import '../../core/study/timetable.dart';
 import '../../core/review/weekly_review.dart';
@@ -155,6 +156,21 @@ class ChatController extends Notifier<ChatState> {
     final routine = parseRoutineCommand(limited, ref.read(routinesProvider));
     if (routine != null) {
       _runRoutine(routine);
+      return;
+    }
+    if (isHomeworkQuestion(limited)) {
+      _answerHomeworkList();
+      return;
+    }
+    final homework = parseHomework(
+      limited,
+      studySubjects(
+          ref.read(examsProvider), ref.read(timetableProvider), _now()),
+      ref.read(timetableProvider),
+      _now(),
+    );
+    if (homework != null) {
+      _answerHomework(homework);
       return;
     }
     final plan = parsePlanRequest(limited, _now());
@@ -505,6 +521,47 @@ class ChatController extends Notifier<ChatState> {
     _localAnswer(
       '${_say('Next exam: **${next.subject}** ${whenExam(next, now)}.', 'Agla exam: **${next.subject}**, ${whenExam(next, now)}.', 'अगला एग्ज़ाम: **${next.subject}**, ${whenExam(next, now)}।')}\n$lines',
     );
+  }
+
+  /// "maths homework ex 5.2": a Planner task due at the subject's next
+  /// class.
+  Future<void> _answerHomework(HomeworkRequest hw) async {
+    final planner = ref.read(plannerProvider.notifier);
+    final item = planner.draft(
+      hw.title,
+      due: hw.due,
+      notes: homeworkNotes(hw.subject),
+    );
+    await planner.add(item);
+    if (!ref.mounted) return;
+    final when = whenText(item, _now()).toLowerCase();
+    _localAnswer([
+      _say('Homework added: **${item.title}**, due $when.',
+          'Homework add kiya: **${item.title}**, $when tak.',
+          'होमवर्क जोड़ा: **${item.title}**, $when तक।'),
+      if (hw.fromTimetable)
+        _say('That is your next ${hw.subject} class.',
+            'Yeh aapki agli ${hw.subject} class hai.',
+            'यह आपकी अगली ${hw.subject} क्लास है।'),
+    ].join(' '));
+  }
+
+  /// "pending homework?": open homework, soonest first.
+  void _answerHomeworkList() {
+    final now = _now();
+    final open = openHomework(ref.read(plannerProvider));
+    if (open.isEmpty) {
+      _localAnswer(_say('No homework pending. Tell me "maths homework ex 5.2" to add one.',
+          'Koi homework baaki nahi. "maths homework ex 5.2" bolo to add ho jayega.',
+          'कोई होमवर्क बाकी नहीं। "maths homework ex 5.2" कहें तो जुड़ जाएगा।'));
+      return;
+    }
+    final lines = open
+        .take(10)
+        .map((i) => '- ${i.title} (${whenText(i, now)})')
+        .join('\n');
+    _localAnswer(
+        '${_say('${open.length} homework pending:', '${open.length} homework baaki:', '${open.length} होमवर्क बाकी:')}\n$lines');
   }
 
   /// "kitna padha is hafte?": focus minutes per subject this week.

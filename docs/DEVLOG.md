@@ -2,6 +2,15 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 301–310 — 2026-12-12 (homework tracker)
+
+Built:
+- Study → Homework: add the subject (or tap one from your exams and timetable) and what to do. It is due at that subject's next class after today, found from the timetable, or tomorrow if there is none; you can pick another date. Tick it off when done.
+- Chat: "maths homework ex 5.2", "English ka homework essay on trees", "science homework kal tak page 40" add it the same way; "pending homework?" lists what is left, soonest first. "Remind me to do homework at 5 pm" stays a normal reminder.
+- Homework is a Planner task (so it also shows in Planner and the backup), and Home shows how many are due by tomorrow.
+
+Status: waiting for CI.
+
 ## V2, Days 291–300 — 2026-12-12 (study time by subject)
 
 Built:
@@ -9,7 +18,7 @@ Built:
 - Weekly review → "Focus by subject": a bar for each subject this week, "Most studied", and a line for any subject whose exam is within 14 days but got no focus time this week. The AI tips also get these minutes (subject names only, no task names).
 - Chat: "kitna padha is hafte?" / "how much did I study this week?" gives the week's minutes, the split by subject and the exams not studied yet, without the AI.
 
-Status: waiting for CI.
+Status: Built. CI build 45 published AURIX-1.0.45 (357 tests, coverage 91.5%). Not yet verified on a phone.
 
 ## V2, Days 281–290 — 2026-12-12 (school timetable)
 

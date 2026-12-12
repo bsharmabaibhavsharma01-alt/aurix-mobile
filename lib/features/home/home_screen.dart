@@ -13,6 +13,7 @@ import '../../core/planner/phone_calendar.dart';
 import '../../core/planner/planner.dart';
 import '../../core/safety/safety.dart';
 import '../../core/study/exams.dart';
+import '../../core/study/homework.dart';
 import '../../core/study/timetable.dart';
 import '../../core/study/focus_timer.dart';
 import '../planner/plan_format.dart';
@@ -641,6 +642,10 @@ class _TodayCard extends ConsumerWidget {
     final classes = ref.watch(timetableProvider);
     final nowClass = currentClass(classes, now);
     final upClass = nextClass(classes, now);
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final homeworkSoon = openHomework(ref.watch(plannerProvider))
+        .where((i) => i.due != null && !i.due!.isAfter(tomorrow))
+        .length;
     final focus = ref.watch(focusTimerProvider);
     return AurixCard(
       key: const Key('home-today'),
@@ -712,6 +717,15 @@ class _TodayCard extends ConsumerWidget {
                     : '🏫 Next class: ${upClass!.$1.subject} '
                         '${classDayText(upClass.$2, now)} at ${clockText(upClass.$1.start)}',
                 key: const Key('home-class'),
+                style: textTheme.bodySmall,
+              ),
+            ),
+          if (homeworkSoon > 0)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                '📚 $homeworkSoon homework due by tomorrow',
+                key: const Key('home-homework'),
                 style: textTheme.bodySmall,
               ),
             ),

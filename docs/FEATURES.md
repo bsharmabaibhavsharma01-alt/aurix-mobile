@@ -47,6 +47,7 @@
 | Weekly review with chart and AI tips | V2, Days 261–270 | Built (CI passed, awaiting phone check) |
 | Backup file and restore (on this or a new phone) | V2, Days 271–280 | Built (CI passed, awaiting phone check) |
 | School timetable: now and next class on Home and in Chat | V2, Days 281–290 | Built (CI passed, awaiting phone check) |
-| Study time by subject in focus timer, weekly review and Chat | V2, Days 291–300 | Built (CI pending) |
+| Study time by subject in focus timer, weekly review and Chat | V2, Days 291–300 | Built (CI passed, awaiting phone check) |
+| Homework tracker, due at the next class of that subject | V2, Days 301–310 | Built (CI pending) |
 | iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |
