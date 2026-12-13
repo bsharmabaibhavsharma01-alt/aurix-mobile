@@ -49,7 +49,7 @@ unknown apps" for the browser the first time.
 - [ ] App lock: fingerprint unlocks; the phone PIN also unlocks.
 - [ ] App lock asks again after leaving AURIX (right away / 1 min / 5 min).
 - [ ] Hide in recent apps: the app switcher shows a blank card; screenshots are blocked.
-- [ ] Copy out my data opens the share sheet with a text file.
+- [ ] Copy out my data opens the share sheet with a file named aurix-backup-<date>.json.
 - [ ] Delete everything removes chats, memories, tasks, cards, files, habits and goals.
 
 ## 7. Phone sizes and text
@@ -60,5 +60,21 @@ unknown apps" for the browser the first time.
 ## 8. Battery and storage
 - [ ] AURIX does not stay at the top of Settings → Battery after a day.
 - [ ] Settings → Apps → AURIX → Storage stays under 150 MB after a week of use.
+
+## 9. V2 (Days 211–410)
+- [ ] "Call <a contact's name>" finds the contact after allowing Contacts, and opens the dialer.
+- [ ] Planner shows phone calendar events after allowing Calendar (OPPO A31 on Android 9 too).
+- [ ] The AURIX widget can be added to the home screen and shows today's plan and the study line.
+- [ ] "spent 200 on books" adds a money entry; Money shows the month total and the limit.
+- [ ] Restore from a copy on a second phone brings back tasks, decks, habits, money, exams, timetable, marks and syllabus.
+- [ ] Study → Timetable: Home shows "Now" during a class and "Next class" after school.
+- [ ] Focus timer with a subject picked: Weekly review shows minutes for that subject.
+- [ ] "maths homework ex 5.2" adds homework due at the next Maths class.
+- [ ] "maths mein 42/50 aaye" saves the mark; Study → Marks shows the average.
+- [ ] Syllabus: pasting a list of chapters adds each one; tapping cycles studied and revised.
+- [ ] Today's plan shows chapters; the quiz button opens a quiz (with an AI key).
+- [ ] "English exam on 4 January" adds the exam; the 8 PM reminder rings the evening before.
+- [ ] Share study report opens the share sheet with the report text.
+- [ ] More → What's new opens and lists the V2 features.
 
 Who checked, phone, date:

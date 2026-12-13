@@ -2,13 +2,21 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 401–410 — 2026-12-13 (phone checks for V2, "what's new" in Chat)
+
+Built:
+- docs/PHONE_TEST_CHECKLIST.md has a new section 9 with one check for each V2 feature, to tick on the OPPO A31 and the other phones.
+- Chat: "what's new?" / "kya naya hai" lists the newest V2 features and points to More → What's new.
+
+Status: waiting for CI.
+
 ## V2, Days 391–400 — 2026-12-13 (What's new, V2 notes)
 
 Built:
 - More → What's new: every feature V2 has added so far (18 of them), each with one line on what it does and where to find it.
 - docs/RELEASE_NOTES_V2.md: the same list for the GitHub release page, with what still needs a phone check.
 
-Status: waiting for CI.
+Status: Built. CI build 55 published AURIX-1.0.55 (400 tests, coverage 91.9%). Not yet verified on a phone.
 
 ## V2, Days 381–390 — 2026-12-13 (add exams by chat)
 

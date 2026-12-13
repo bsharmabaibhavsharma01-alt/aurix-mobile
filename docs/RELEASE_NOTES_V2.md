@@ -23,6 +23,7 @@ V2 runs from Day 211. Everything here passed the automatic tests on GitHub; **no
 | 371–380 | Exam reminders a week before and the evening before | Study → Exams |
 | 381–390 | Add exams by chat ("English exam on 4 January") | Chat |
 | 391–400 | What's new screen | More → What's new |
+| 401–410 | Phone checklist for V2; "what's new?" in Chat | docs, Chat |
 
 Still planned: iPhone home-screen widget (needs a signed build), Smart home (V3).
 

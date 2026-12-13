@@ -30,6 +30,7 @@ import '../../core/docs/doc_ai.dart';
 import '../../core/docs/documents.dart';
 import '../../core/study/ai_study.dart';
 import '../planner/plan_format.dart';
+import '../whats_new/whats_new_screen.dart';
 import '../../core/safety/safety.dart';
 import '../../core/settings/app_language.dart';
 import '../../core/settings/settings_controller.dart';
@@ -183,6 +184,17 @@ class ChatController extends Notifier<ChatState> {
     }
     if (asksMarks(limited) && ref.read(marksProvider).isNotEmpty) {
       _answerMarks();
+      return;
+    }
+    if (RegExp(r"\b(what'?s new|kya naya|naya kya|new features?)\b",
+            caseSensitive: false)
+        .hasMatch(limited)) {
+      final lines = whatsNewV2
+          .take(6)
+          .map((i) => '- **${i.title}**: ${i.text} (${i.where})')
+          .join('\n');
+      _localAnswer(
+          '${_say('New in AURIX V2:', 'AURIX V2 mein naya:', 'AURIX V2 में नया:')}\n$lines\n${_say('The full list is in More → What\'s new.', 'Poori list More → What\'s new mein hai.', 'पूरी सूची More → What\'s new में है।')}');
       return;
     }
     if (asksTodayPlan(limited)) {

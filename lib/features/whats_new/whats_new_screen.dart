@@ -19,6 +19,8 @@ class WhatsNewItem {
 
 /// What V2 added, newest first.
 const whatsNewV2 = <WhatsNewItem>[
+  WhatsNewItem('Ask what is new', Icons.chat_outlined,
+      'Ask "what\'s new?" in Chat for the latest features.', 'Chat'),
   WhatsNewItem('Add exams by chat', Icons.event_note_outlined,
       'Say "English exam on 4 January" and AURIX saves it with reminders.',
       'Chat'),
