@@ -58,6 +58,7 @@
 | Exam reminders a week before and the evening before | V2, Days 371–380 | Built (CI passed, awaiting phone check) |
 | Add exams by chat, with reminders | V2, Days 381–390 | Built (CI passed, awaiting phone check) |
 | What's new screen and V2 release notes | V2, Days 391–400 | Built (CI passed, awaiting phone check) |
-| V2 phone checklist, "what's new" in Chat | V2, Days 401–410 | Built (CI pending) |
+| V2 phone checklist, "what's new" in Chat | V2, Days 401–410 | Built (CI passed, awaiting phone check) |
+| Study status in Chat; V2 complete | V2, Days 411–420 | Built (CI pending) |
 | iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |

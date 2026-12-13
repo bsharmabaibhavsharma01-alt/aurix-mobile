@@ -19,6 +19,10 @@ class WhatsNewItem {
 
 /// What V2 added, newest first.
 const whatsNewV2 = <WhatsNewItem>[
+  WhatsNewItem('Study status in one line', Icons.dashboard_outlined,
+      'Ask "study status" for today\'s chapters, homework, next exam and '
+          'streak together.',
+      'Chat'),
   WhatsNewItem('Ask what is new', Icons.chat_outlined,
       'Ask "what\'s new?" in Chat for the latest features.', 'Chat'),
   WhatsNewItem('Add exams by chat', Icons.event_note_outlined,
@@ -98,7 +102,8 @@ class WhatsNewScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(AurixSpacing.lg),
           children: [
-            Text('V2 so far · build ${BuildInfo.version}', style: secondary),
+            Text('V2 complete (Days 211–420) · build ${BuildInfo.version}',
+                style: secondary),
             const SizedBox(height: AurixSpacing.md),
             for (final (i, item) in whatsNewV2.indexed)
               Card(

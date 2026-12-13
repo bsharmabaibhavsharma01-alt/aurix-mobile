@@ -186,6 +186,26 @@ class ChatController extends Notifier<ChatState> {
       _answerMarks();
       return;
     }
+    if (RegExp(r'\b(study status|padhai ka status|study summary|mera status)\b',
+            caseSensitive: false)
+        .hasMatch(limited)) {
+      final now = _now();
+      final prefs = ref.read(sharedPreferencesProvider);
+      final plan =
+          todayPlan(ref.read(examsProvider), ref.read(syllabusProvider), now);
+      final hw = openHomework(ref.read(plannerProvider));
+      final exam = upcomingExams(ref.read(examsProvider), now).firstOrNull;
+      final streak = studyStreak(prefs, now);
+      final goal = ref.read(dailyStudyGoalProvider);
+      final today = focusMinutesOn(prefs, now);
+      _localAnswer([
+        '- ${_say('Today', 'Aaj', 'आज')}: $today/$goal min${streak > 0 ? ' · 🔥 $streak' : ''}',
+        '- ${_say('To study', 'Padhna hai', 'पढ़ना है')}: ${plan.isEmpty ? '–' : plan.map((p) => p.chapter.name).take(3).join(', ')}',
+        '- ${_say('Homework', 'Homework', 'होमवर्क')}: ${hw.length}',
+        '- ${_say('Next exam', 'Agla exam', 'अगली परीक्षा')}: ${exam == null ? '–' : '${exam.subject} ${whenExam(exam, now)}'}',
+      ].join('\n'));
+      return;
+    }
     if (RegExp(r"\b(what'?s new|kya naya|naya kya|new features?)\b",
             caseSensitive: false)
         .hasMatch(limited)) {

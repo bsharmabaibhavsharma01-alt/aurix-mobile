@@ -1,4 +1,4 @@
-# AURIX V2 (so far): release notes
+# AURIX V2: release notes
 
 V2 runs from Day 211. Everything here passed the automatic tests on GitHub; **none of it has been checked on a phone yet** (see docs/PHONE_TEST_CHECKLIST.md). Status words: Planned → Built → Verified.
 
@@ -24,6 +24,7 @@ V2 runs from Day 211. Everything here passed the automatic tests on GitHub; **no
 | 381–390 | Add exams by chat ("English exam on 4 January") | Chat |
 | 391–400 | What's new screen | More → What's new |
 | 401–410 | Phone checklist for V2; "what's new?" in Chat | docs, Chat |
+| 411–420 | "study status" in Chat; V2 complete | Chat |
 
 Still planned: iPhone home-screen widget (needs a signed build), Smart home (V3).
 

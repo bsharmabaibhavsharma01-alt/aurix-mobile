@@ -2,13 +2,21 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 411–420 — 2026-12-13 (study status; V2 complete)
+
+Built:
+- Chat: "study status" / "padhai ka status" gives four lines: today's minutes against the goal and the streak, today's chapters, homework count and the next exam.
+- What's new now says V2 is complete (Days 211–420). This is the last part of the planned 420 days; work stops here until asked.
+
+Status: waiting for CI.
+
 ## V2, Days 401–410 — 2026-12-13 (phone checks for V2, "what's new" in Chat)
 
 Built:
 - docs/PHONE_TEST_CHECKLIST.md has a new section 9 with one check for each V2 feature, to tick on the OPPO A31 and the other phones.
 - Chat: "what's new?" / "kya naya hai" lists the newest V2 features and points to More → What's new.
 
-Status: waiting for CI.
+Status: Built. CI build 56 published AURIX-1.0.56 (401 tests, coverage 91.9%). Not yet verified on a phone.
 
 ## V2, Days 391–400 — 2026-12-13 (What's new, V2 notes)
 
