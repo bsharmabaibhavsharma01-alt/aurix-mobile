@@ -26,6 +26,7 @@ import '../features/goals/goals_screen.dart';
 import '../features/routines/routines_screen.dart';
 import '../features/diagnostics/problems_screen.dart';
 import '../features/help/help_screen.dart';
+import '../features/whats_new/whats_new_screen.dart';
 import '../features/money/money_screen.dart';
 import '../features/review/review_screen.dart';
 
@@ -52,6 +53,7 @@ abstract final class AurixRoutes {
   static const String routines = '/routines';
   static const String problems = '/problems';
   static const String help = '/help';
+  static const String whatsNew = '/whats-new';
   static const String money = '/money';
   static const String review = '/review';
 }
@@ -187,6 +189,11 @@ GoRouter buildRouter({
         path: AurixRoutes.audit,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const AuditScreen(),
+      ),
+      GoRoute(
+        path: AurixRoutes.whatsNew,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const WhatsNewScreen(),
       ),
       GoRoute(
         path: AurixRoutes.goals,

@@ -2,13 +2,21 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 391–400 — 2026-12-13 (What's new, V2 notes)
+
+Built:
+- More → What's new: every feature V2 has added so far (18 of them), each with one line on what it does and where to find it.
+- docs/RELEASE_NOTES_V2.md: the same list for the GitHub release page, with what still needs a phone check.
+
+Status: waiting for CI.
+
 ## V2, Days 381–390 — 2026-12-13 (add exams by chat)
 
 Built:
 - Chat understands "English exam on 4 January", "maths ka paper 10 jan ko hai", "hindi exam 20/12", "geography exam December 18th" and "computer test kal hai". It saves the exam in Study (the next such date if no year is given) with the two 8 PM reminders, and says when it is.
 - The same exam said twice is not added twice. A message with no subject, like "my exam starts on 4 January", is still kept as a memory, and questions ("when is the maths exam?") still get an answer instead.
 
-Status: waiting for CI.
+Status: Built. CI build 54 published AURIX-1.0.54 (398 tests, coverage 91.9%). Not yet verified on a phone.
 
 ## V2, Days 371–380 — 2026-12-12 (exam reminders)
 

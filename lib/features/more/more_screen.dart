@@ -110,6 +110,13 @@ const List<_MoreItem> _items = [
     route: AurixRoutes.routines,
   ),
   _MoreItem(
+    id: 'whats-new',
+    title: 'What\'s new',
+    subtitle: 'Everything V2 added, and where to find it',
+    icon: Icons.new_releases_outlined,
+    route: AurixRoutes.whatsNew,
+  ),
+  _MoreItem(
     id: 'help',
     title: 'Help',
     subtitle: 'How to use each part of AURIX, with things to try',
