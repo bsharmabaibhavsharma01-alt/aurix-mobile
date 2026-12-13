@@ -135,6 +135,11 @@ const helpTopics = <HelpTopic>[
       'Study → Marks keeps your test results, the average per subject, and '
           'how close you are to your target. Tap the target to change it.',
       ['maths mein 42/50 aaye', 'mera average kya hai']),
+  HelpTopic('Exams', Icons.event_note_outlined,
+      'Add exams in Study or tell AURIX the subject and date. It counts down, '
+          'reminds you a week before and the evening before, and can make a '
+          'revision plan.',
+      ['English exam on 4 January', 'next exam kab hai?']),
   HelpTopic('Homework', Icons.menu_book_outlined,
       'Study → Homework, or tell AURIX in Chat. It is due at your next '
           'class of that subject, from the timetable.',

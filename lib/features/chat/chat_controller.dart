@@ -171,6 +171,16 @@ class ChatController extends Notifier<ChatState> {
       _answerMarkAdded(mark);
       return;
     }
+    final examAdd = parseExamAdd(
+      limited,
+      studySubjects(
+          ref.read(examsProvider), ref.read(timetableProvider), _now()),
+      _now(),
+    );
+    if (examAdd != null) {
+      _answerExamAdded(examAdd);
+      return;
+    }
     if (asksMarks(limited) && ref.read(marksProvider).isNotEmpty) {
       _answerMarks();
       return;
@@ -637,6 +647,35 @@ class ChatController extends Notifier<ChatState> {
     }
     _localAnswer(
         '${_say('Syllabus so far:', 'Syllabus ab tak:', 'अब तक का सिलेबस:')}\n${lines.join('\n')}');
+  }
+
+  /// "English exam on 4 January": saves it in Study → Exams with the two
+  /// reminders, unless that exam is already there.
+  Future<void> _answerExamAdded((String, DateTime) add) async {
+    final (subject, date) = add;
+    final now = _now();
+    final control = ref.read(examsProvider.notifier);
+    final existing = ref.read(examsProvider).where((e) =>
+        e.subject.toLowerCase() == subject.toLowerCase() && e.day == date);
+    if (existing.isNotEmpty) {
+      _localAnswer(_say(
+          '$subject exam on ${date.day}/${date.month} is already in Study.',
+          '$subject exam ${date.day}/${date.month} pehle se Study mein hai.',
+          '$subject परीक्षा ${date.day}/${date.month} पहले से Study में है।'));
+      return;
+    }
+    final exam = await control.add(subject, date);
+    final n = await control.addReminders(exam);
+    if (!ref.mounted) return;
+    _localAnswer([
+      _say('Exam added: **$subject** on ${date.day}/${date.month}/${date.year} (${whenExam(exam, now)}).',
+          'Exam add kiya: **$subject**, ${date.day}/${date.month}/${date.year} (${whenExam(exam, now)}).',
+          'परीक्षा जोड़ी: **$subject**, ${date.day}/${date.month}/${date.year} (${whenExam(exam, now)})।'),
+      if (n > 0)
+        _say('I will remind you ${n == 2 ? 'a week before and ' : ''}the evening before at 8 PM.',
+            '${n == 2 ? 'Ek hafte pehle aur ' : ''}ek din pehle raat 8 baje yaad dilaunga.',
+            '${n == 2 ? 'एक हफ़्ते पहले और ' : ''}एक दिन पहले रात 8 बजे याद दिलाऊँगा।'),
+    ].join(' '));
   }
 
   /// "maths mein 42/50 aaye": saves the result in Study → Marks.

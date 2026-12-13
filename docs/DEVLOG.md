@@ -2,13 +2,21 @@
 
 Status words: **Planned** → **Built** (CI tests pass) → **Verified** (checked on a phone).
 
+## V2, Days 381–390 — 2026-12-13 (add exams by chat)
+
+Built:
+- Chat understands "English exam on 4 January", "maths ka paper 10 jan ko hai", "hindi exam 20/12", "geography exam December 18th" and "computer test kal hai". It saves the exam in Study (the next such date if no year is given) with the two 8 PM reminders, and says when it is.
+- The same exam said twice is not added twice. A message with no subject, like "my exam starts on 4 January", is still kept as a memory, and questions ("when is the maths exam?") still get an answer instead.
+
+Status: waiting for CI.
+
 ## V2, Days 371–380 — 2026-12-12 (exam reminders)
 
 Built:
 - Adding an exam now has "Remind me a week before and the evening before (8 PM)", ticked by default. It puts two reminders in Planner ("Hindi exam in a week", "Hindi exam tomorrow") that ring like other reminders; times already past are skipped.
 - Removing an exam removes its reminders too.
 
-Status: waiting for CI.
+Status: Built. CI build 53 published AURIX-1.0.53 (396 tests, coverage 91.9%). Not yet verified on a phone.
 
 ## V2, Days 361–370 — 2026-12-12 (shareable study report)
 

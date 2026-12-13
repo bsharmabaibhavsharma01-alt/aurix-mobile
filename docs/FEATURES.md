@@ -55,6 +55,7 @@
 | Daily study goal, study streak, study line on the home widget | V2, Days 341–350 | Built (CI passed, awaiting phone check) |
 | Spaced revision after 3 days, and AI quiz for any chapter | V2, Days 351–360 | Built (CI passed, awaiting phone check) |
 | Shareable study report from the weekly review | V2, Days 361–370 | Built (CI passed, awaiting phone check) |
-| Exam reminders a week before and the evening before | V2, Days 371–380 | Built (CI pending) |
+| Exam reminders a week before and the evening before | V2, Days 371–380 | Built (CI passed, awaiting phone check) |
+| Add exams by chat, with reminders | V2, Days 381–390 | Built (CI pending) |
 | iPhone home-screen widget | V2 | Planned (needs a WidgetKit part and a signed build) |
 | Smart home | V3 | Planned |

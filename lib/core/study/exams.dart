@@ -48,9 +48,10 @@ String whenExam(Exam e, DateTime today) {
 }
 
 /// Exams from today on, soonest first.
-List<Exam> upcomingExams(List<Exam> all, DateTime today) =>
-    [for (final e in all) if (daysUntil(e, today) >= 0) e]
-      ..sort((a, b) => a.day.compareTo(b.day));
+List<Exam> upcomingExams(List<Exam> all, DateTime today) => [
+      for (final e in all)
+        if (daysUntil(e, today) >= 0) e
+    ]..sort((a, b) => a.day.compareTo(b.day));
 
 /// A day-by-day revision plan up to the last exam: the day before an exam
 /// is for that subject alone; other days take the [perDay] nearest
@@ -66,7 +67,9 @@ List<(DateTime, String)> revisionPlan(
   final start = _day(today);
   final last = coming.last.day;
   var turn = 0;
-  for (var d = start; d.isBefore(last); d = DateTime(d.year, d.month, d.day + 1)) {
+  for (var d = start;
+      d.isBefore(last);
+      d = DateTime(d.year, d.month, d.day + 1)) {
     if (coming.any((e) => e.day == d)) continue; // exam day
     final tomorrow = DateTime(d.year, d.month, d.day + 1);
     final next = coming.where((e) => e.day == tomorrow).toList();
@@ -76,7 +79,10 @@ List<(DateTime, String)> revisionPlan(
       }
       continue;
     }
-    final left = [for (final e in coming) if (e.day.isAfter(d)) e];
+    final left = [
+      for (final e in coming)
+        if (e.day.isAfter(d)) e
+    ];
     if (left.isEmpty) break;
     // Nearer exams first, but rotate so later ones are not forgotten.
     final pool = left.take(perDay + 1).toList();
@@ -204,4 +210,127 @@ bool isExamQuestion(String message) {
   return RegExp(r'\b(exams?|paper|pariksha)\b').hasMatch(t) &&
       RegExp(r'\b(kab|when|next|agla|agli|kitne din|how many days|my exams|mere exams|list)\b')
           .hasMatch(t);
+}
+
+const _months = {
+  'jan': 1,
+  'january': 1,
+  'feb': 2,
+  'february': 2,
+  'mar': 3,
+  'march': 3,
+  'apr': 4,
+  'april': 4,
+  'may': 5,
+  'jun': 6,
+  'june': 6,
+  'jul': 7,
+  'july': 7,
+  'aug': 8,
+  'august': 8,
+  'sep': 9,
+  'sept': 9,
+  'september': 9,
+  'oct': 10,
+  'october': 10,
+  'nov': 11,
+  'november': 11,
+  'dec': 12,
+  'december': 12,
+};
+
+/// The next date on or after [today] for a day and month.
+DateTime _nextDate(int day, int month, DateTime today) {
+  final t = DateTime(today.year, today.month, today.day);
+  var d = DateTime(t.year, month, day);
+  if (d.isBefore(t)) d = DateTime(t.year + 1, month, day);
+  return d;
+}
+
+/// "English exam on 4 January", "maths ka paper 10 jan ko hai",
+/// "hindi exam 6/1". Needs a subject (one of [subjects] or a common one),
+/// an exam word and a date. Null otherwise.
+(String, DateTime)? parseExamAdd(
+  String message,
+  List<String> subjects,
+  DateTime today,
+) {
+  final t = message.toLowerCase();
+  if (!RegExp(r'\b(exam|paper|pariksha|test)\b').hasMatch(t)) return null;
+  if (isExamQuestion(message) && !RegExp(r'\d').hasMatch(t)) return null;
+  if (RegExp(r'\?\s*$').hasMatch(t)) return null;
+
+  DateTime? date;
+  final a = RegExp(
+          r'\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b')
+      .firstMatch(t);
+  final b = RegExp(
+          r'\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?\b')
+      .firstMatch(t);
+  final c =
+      RegExp(r'\b(\d{1,2})[/\-.](\d{1,2})(?:[/\-.](\d{2,4}))?\b').firstMatch(t);
+  int? day, month, year;
+  if (a != null) {
+    day = int.parse(a.group(1)!);
+    month = _months[a.group(2)!];
+  } else if (b != null) {
+    day = int.parse(b.group(2)!);
+    month = _months[b.group(1)!];
+  } else if (c != null) {
+    day = int.parse(c.group(1)!);
+    month = int.parse(c.group(2)!);
+    if (c.group(3) != null) {
+      year = int.parse(c.group(3)!);
+      if (year < 100) year += 2000;
+    }
+  } else if (RegExp(r'\b(tomorrow|kal)\b').hasMatch(t)) {
+    date = DateTime(today.year, today.month, today.day + 1);
+  }
+  if (date == null) {
+    if (day == null || month == null) return null;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    final d = year != null
+        ? DateTime(year, month, day)
+        : _nextDate(day, month, today);
+    if (d.month != month) return null; // 31 February and the like
+    date = d;
+  }
+
+  String? subject;
+  for (final s in [...subjects]..sort((x, y) => y.length.compareTo(x.length))) {
+    if (RegExp('\\b${RegExp.escape(s.toLowerCase())}\\b').hasMatch(t)) {
+      subject = s;
+      break;
+    }
+  }
+  if (subject == null) {
+    const common = {
+      'maths': 'Maths',
+      'math': 'Maths',
+      'english': 'English',
+      'hindi': 'Hindi',
+      'science': 'Science',
+      'physics': 'Physics',
+      'chemistry': 'Chemistry',
+      'biology': 'Biology',
+      'history': 'History',
+      'geography': 'Geography',
+      'civics': 'Civics',
+      'computer': 'Computer',
+      'economics': 'Economics',
+      'commerce': 'Commerce',
+      'sanskrit': 'Sanskrit',
+      'odia': 'Odia',
+      'evs': 'EVS',
+      'cst': 'CST',
+    };
+    for (final e in common.entries) {
+      if (RegExp('\\b${e.key}\\b').hasMatch(t)) {
+        subject = e.value;
+        break;
+      }
+    }
+  }
+  if (subject == null) return null;
+  return (subject, date);
 }

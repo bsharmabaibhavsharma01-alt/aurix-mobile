@@ -162,4 +162,38 @@ void main() {
     expect(find.textContaining('English', findRichText: true), findsWidgets);
     expect(find.textContaining('in 7 days', findRichText: true), findsWidgets);
   });
+
+  testWidgets('"English exam on 4 January" adds it with reminders',
+      (tester) async {
+    final planner = InMemoryPlannerStore();
+    await pumpScreen(
+      tester,
+      const ChatScreen(),
+      planner: planner,
+      extra: [
+        clockProvider.overrideWithValue(() => now),
+        studyClockProvider.overrideWithValue(() => now),
+        plannerClockProvider.overrideWithValue(() => now),
+        aiGatewayProvider.overrideWithValue(FakeGateway()),
+      ],
+    );
+    Future<void> say(String text) async {
+      await tester.enterText(find.byKey(const Key('chat-input')), text);
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('chat-send')));
+      await _flush(tester);
+      await settle(tester);
+    }
+
+    await say('English exam on 4 January');
+    final c =
+        ProviderScope.containerOf(tester.element(find.byType(ChatScreen)));
+    expect(c.read(examsProvider).single.day, DateTime(2027, 1, 4));
+    expect(planner.items, hasLength(2));
+    expect(find.textContaining('in 7 days', findRichText: true), findsWidgets);
+    await say('English exam on 4 January');
+    expect(c.read(examsProvider), hasLength(1));
+    expect(find.textContaining('already in Study', findRichText: true),
+        findsWidgets);
+  });
 }

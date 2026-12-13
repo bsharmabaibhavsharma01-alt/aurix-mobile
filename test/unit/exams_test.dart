@@ -51,4 +51,25 @@ void main() {
     expect(isExamQuestion('exam tips for maths'), isFalse);
     expect(isExamQuestion('when is the movie'), isFalse);
   });
+
+  test('Exams said in chat are found with their date', () {
+    final t = DateTime(2026, 12, 14, 18);
+    expect(parseExamAdd('English exam on 4 January', const [], t),
+        ('English', DateTime(2027, 1, 4)));
+    expect(parseExamAdd('maths ka paper 10 jan ko hai', const [], t),
+        ('Maths', DateTime(2027, 1, 10)));
+    expect(parseExamAdd('hindi exam 20/12', const [], t),
+        ('Hindi', DateTime(2026, 12, 20)));
+    expect(parseExamAdd('Computer Applications test kal hai',
+            const ['Computer Applications'], t),
+        ('Computer Applications', DateTime(2026, 12, 15)));
+    expect(parseExamAdd('geography exam December 18th', const [], t),
+        ('Geography', DateTime(2026, 12, 18)));
+    expect(parseExamAdd('My exam starts on 4 January', const [], t), isNull,
+        reason: 'no subject, so it stays a memory');
+    expect(parseExamAdd('next exam kab hai?', const [], t), isNull);
+    expect(parseExamAdd('english exam 31 feb', const [], t), isNull);
+    expect(parseExamAdd('when is the maths exam on 4 jan?', const [], t),
+        isNull);
+  });
 }
